@@ -494,6 +494,33 @@ body.map-open{overflow:hidden}
 #map a.leaflet-popup-close-button{color:var(--muted)}
 #map .leaflet-tooltip{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.45);font-weight:600}
 #map .leaflet-tooltip-top:before{border-top-color:var(--line)}
+
+/* Listing cards stay short; the detail sheet has Overview + Details tabs. */
+.spot .blurb,.stop-main .blurb,.gm-card .blurb{font-size:.8rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.spot .meta.openish,.sd-hours-today{color:var(--accent);font-weight:700}
+dialog#spot-detail{overflow:auto;overscroll-behavior:contain}
+.sd{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.sd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:4px}
+.sd-tabs[role="tablist"]{justify-items:stretch}
+.sd-tabs [role="tab"]{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--body);font-weight:700;font-size:.95rem;min-height:44px;padding:10px 12px;border-radius:11px;cursor:pointer;line-height:1.2}
+.sd-tabs [role="tab"][aria-selected="true"]{background:var(--sel);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sd-tabs [role="tab"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sd-panel{width:100%;min-width:0;display:grid;gap:12px;justify-items:start}
+.sd-panel[hidden]{display:none!important}
+.sd-panel p{margin:0;overflow-wrap:anywhere;max-width:100%}
+#sd-blurb{font-size:.98rem;line-height:1.5}
+.sd-sec{width:100%;min-width:0;display:grid;gap:6px;justify-items:start}
+.sd-sec h3{font-family:var(--body);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+.sd-sec ul{margin:0;padding-left:1.15em;display:grid;gap:4px}
+.sd-sec li{overflow-wrap:anywhere}
+.sd-hours{list-style:none;margin:0;padding:0;display:grid;gap:2px;width:100%}
+.sd-hours li{display:grid;grid-template-columns:minmax(6.5em,28%) 1fr;gap:8px;align-items:baseline;font-size:.92rem;padding:4px 0;border-top:1px solid var(--line)}
+.sd-hours li:first-child{border-top:0}
+.sd-hours .d{color:var(--muted)}
+.sd-hours li.today{font-weight:700}
+.sd-hours li.today .d,.sd-hours li.today .h{color:var(--accent)}
+.sd-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;width:100%}
+.sd-photos img{width:100%;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 </style>
 
 <style>
@@ -754,10 +781,18 @@ Lounge name | $$$ | Downtown | low key | grown</pre>
     <span class="badge" id="sd-cat"></span><span class="soon" id="sd-soon" hidden>Opening soon</span>
     <h2 id="sd-name"></h2>
     <p class="hint" id="sd-meta"></p>
-    <p id="sd-gem" hidden></p>
-    <p id="sd-note" hidden></p>
-    <div class="links" id="sd-links"></div>
-    <p class="hint" id="sd-fit"></p>
+    <div class="sd-tabs" role="tablist" aria-label="Listing sections">
+      <button type="button" class="sd-tab" role="tab" id="sd-tab-overview" aria-controls="sd-panel-overview" aria-selected="true" tabindex="0">Overview</button>
+      <button type="button" class="sd-tab" role="tab" id="sd-tab-details" aria-controls="sd-panel-details" aria-selected="false" tabindex="-1">Details</button>
+    </div>
+    <div class="sd-panel" id="sd-panel-overview" role="tabpanel" aria-labelledby="sd-tab-overview">
+      <p id="sd-blurb"></p>
+      <p id="sd-gem" hidden></p>
+      <p class="hint sd-hours-today" id="sd-hours-today" hidden></p>
+      <div class="links" id="sd-links"></div>
+      <p class="hint" id="sd-fit"></p>
+    </div>
+    <div class="sd-panel" id="sd-panel-details" role="tabpanel" aria-labelledby="sd-tab-details" hidden></div>
     <div class="row"><button type="button" class="btn primary" id="detail-add">Add to my plan</button><button type="button" class="btn ghost" id="detail-close">Close</button></div>
   </div>
 </dialog>
@@ -1023,7 +1058,7 @@ function renderBuild(){
     const word = slot.cats.map(c => CATS[c].plural.toLowerCase()).join(" or ");
     const body = list.length
       ? list.map(s => `<button class="spot" style="--c:${color(s.category)}" data-slot="${slot.id}" data-id="${esc(s.id)}" aria-pressed="${P()[slot.id]===s.id}">
-          <b>${esc(s.name)}</b>${soonTag(s)}<span class="meta">${metaLine(s)}</span></button>`).join("")
+          <b>${esc(s.name)}</b>${soonTag(s)}${spotBlurb(s) ? `<span class="blurb">${esc(spotBlurb(s))}</span>` : ""}<span class="meta">${cardMeta(s)}</span></button>`).join("")
       : `<div class="empty-rail">${all.length ? (all.every(s => taken.has(s.id)) ? `Add more ${word} so this stop has its own pick.` : "Nothing here fits your filters.") : `No ${word} yet. Add some in <b>My spots</b>.`}</div>`;
     return `<div class="cat"><div class="cat-head"><span class="dot" style="background:${color(slot.cats[0])}"></span><h3>${slot.label}</h3><span class="count">${list.length} to pick from</span></div><div class="rail" data-rail="${outing}-${slot.id}">${body}</div></div>`;
   }).join("");
@@ -1054,7 +1089,7 @@ function renderPlan(){
     if (!s) return `<li class="stop skipped" style="--c:${c}"><span class="badge">${slot.label}</span><div class="stop-main"><b>${tab==="surprise"?"Roll to fill":"Skipped"}</b></div><span></span></li>`;
     const q = encodeURIComponent(`${s.name} ${s.address || s.area || ""} Birmingham AL`);
     return `<li class="stop ${fresh.has(slot.id)?"fresh":""}" style="--c:${c}"><span class="badge">${slot.label}</span>
-      <div class="stop-main">${nameLink(s)}${soonTag(s)}<span class="meta">${metaLine(s)}${s.address?` · ${esc(s.address)}`:""}</span>${s.note?`<span class="meta">${esc(s.note)}</span>`:""}
+      <div class="stop-main">${nameLink(s)}${soonTag(s)}<span class="meta">${cardMeta(s)}</span>${spotBlurb(s)?`<span class="blurb">${esc(spotBlurb(s))}</span>`:""}
       <span class="links"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Directions ↗</a>${linkRow(s)}</span></div>${side}</li>`;
   }).join("");
   fresh.clear();
@@ -1222,7 +1257,7 @@ const norm = v => String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 function haystack(s){
   const c = CATS[s.category] || {};
   const extra = (Array.isArray(s.also) ? s.also : []).map(k => CATS[k] ? `${CATS[k].label} ${CATS[k].plural}` : "").join(" ");
-  return norm([s.name, s.area, c.label, c.plural, extra, s.soon ? "opening soon new" : "", cuisineWord(s), s.cuisine === "asian" ? "japanese sushi hibachi ramen" : s.cuisine === "chinese" ? "chinese asian" + (tagsOf(s).includes("szechuan") ? " sichuan szechwan" : "") + (tagsOf(s).includes("dim sum") ? " dumplings" : "") : s.cuisine === "bbq" ? "barbecue bar-b-q bbq ribs" : "", dietWord(s), mealsOf(s).join(" "), placeTags(s).join(" "), foodKeys(s).includes("vegan") ? "vegan plant-based plant based" : "", foodKeys(s).includes("health") ? "healthy health salad smoothie juice bowl" : "", s.note, moodWord(s.mood), dressWord(s.dress), s.grown ? "grown & sexy" : "", isGem(s) ? "hidden gem hidden gems gem secret off the radar hole in the wall " + (s.gem || "") : "", actWords(s), s.setting !== "both" ? s.setting : ""].join(" | "));
+  return norm([s.name, s.area, c.label, c.plural, extra, s.soon ? "opening soon new" : "", cuisineWord(s), s.cuisine === "asian" ? "japanese sushi hibachi ramen" : s.cuisine === "chinese" ? "chinese asian" + (tagsOf(s).includes("szechuan") ? " sichuan szechwan" : "") + (tagsOf(s).includes("dim sum") ? " dumplings" : "") : s.cuisine === "bbq" ? "barbecue bar-b-q bbq ribs" : "", dietWord(s), mealsOf(s).join(" "), placeTags(s).join(" "), foodKeys(s).includes("vegan") ? "vegan plant-based plant based" : "", foodKeys(s).includes("health") ? "healthy health salad smoothie juice bowl" : "", s.note, spotBlurb(s), detailsSearch(s), moodWord(s.mood), dressWord(s.dress), s.grown ? "grown & sexy" : "", isGem(s) ? "hidden gem hidden gems gem secret off the radar hole in the wall " + (s.gem || "") : "", actWords(s), s.setting !== "both" ? s.setting : ""].join(" | "));
 }
 // Extra search words for activities, so "museums", "galleries", "black arts", "parks" or "putt putt" find them.
 function actWords(s){
@@ -1303,9 +1338,12 @@ function openSpotDetail(id){
   cat.style.setProperty("--c", color(s.category));
   $("#sd-name").textContent = s.name;
   $("#sd-soon").hidden = !s.soon;
-  $("#sd-meta").innerHTML = metaLine(s) + (s.address ? ` · ${esc(s.address)}` : "");
+  $("#sd-meta").innerHTML = [cuisineWord(s), money(s.price), s.area ? s.area : ""].filter(Boolean).map(esc).join(" · ");
+  const blurb = spotBlurb(s);
+  $("#sd-blurb").hidden = !blurb; $("#sd-blurb").textContent = blurb || "";
   $("#sd-gem").hidden = !(isGem(s) && s.gem); $("#sd-gem").textContent = isGem(s) && s.gem ? `💎 Why it's a gem: ${s.gem}` : "";
-  $("#sd-note").hidden = !s.note; $("#sd-note").textContent = s.note || "";
+  const today = hoursTodayLine(s);
+  $("#sd-hours-today").hidden = !today; $("#sd-hours-today").textContent = today || "";
   const q = encodeURIComponent(`${s.name} ${s.address || s.area || ""} Birmingham AL`);
   $("#sd-links").innerHTML = `<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Directions ↗</a>${linkRow(s)}`;
   const f = fitSlot(s), add = $("#detail-add");
@@ -1314,6 +1352,8 @@ function openSpotDetail(id){
     : f.already ? `Already in your plan as ${f.already.label}.`
     : f.replaces ? `Goes in your ${f.slot.label} stop, replacing ${f.replaces.name}.`
     : `Goes in your ${f.slot.label} stop.`;
+  fillDetailsPanel(s, q);
+  setSdTab("overview");
   const d = $("#spot-detail");
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
 }
@@ -2011,6 +2051,133 @@ function tonightLine(s){
   const week = knownHours(s), str = typeof s.hours === "string" && s.hours ? s.hours : NIGHT_HOURS[s.id];
   return week && /\d:\d\d-\d/.test(str) ? `Open until ${clock(span[1])}` : "Likely open tonight";
 }
+const PHONE_AT_END = /(?:^|[·•,])\s*(?:tel:?\s*)?((?:\+?1[-.\s]*)?\(?\d{3}\)?[-.\s]*\d{3}[-.\s]*\d{4})\s*$/i;
+function noteWithoutPhone(note){
+  return String(note || "").replace(/\s*[·•]\s*(?:tel:?\s*)?(?:\+?1[-.\s]*)?\(?\d{3}\)?[-.\s]*\d{3}[-.\s]*\d{4}\s*$/i, "").replace(/\s*(?:[·•]\s*)?Reservations?\s*$/i, "").trim();
+}
+function spotPhone(s){
+  const direct = String((s && s.phone) || (s && s.details && s.details.phone) || "").trim();
+  if (direct) return direct;
+  const m = String((s && s.note) || "").match(PHONE_AT_END);
+  return m ? m[1].trim() : "";
+}
+function firstSentence(text){
+  let t = noteWithoutPhone(String(text || "")).trim();
+  if (!t) return "";
+  const m = t.match(/^([^.!?]+[.!?])(?=\s|$)/);
+  let out = (m ? m[1] : t).trim();
+  if (out.length > 140) {
+    const cut = out.slice(0, 120);
+    const i = cut.lastIndexOf(" ");
+    out = (i > 60 ? cut.slice(0, i) : cut).trim() + "…";
+  }
+  return out;
+}
+function spotBlurb(s){
+  const b = String((s && s.blurb) || "").trim();
+  return b || firstSentence((s && s.note) || "");
+}
+function spotDetails(s){
+  const d = s && s.details && typeof s.details === "object" ? s.details : {};
+  const desc = String(d.description || "").trim();
+  return {
+    description: desc || noteWithoutPhone((s && s.note) || ""),
+    included: Array.isArray(d.included) ? d.included.map(x => String(x).trim()).filter(Boolean) : [],
+    expect: Array.isArray(d.expect) ? d.expect.map(x => String(x).trim()).filter(Boolean) : [],
+    booking: String(d.booking || "").trim(),
+    shop: String(d.shop || "").trim(),
+    photos: Array.isArray(d.photos) ? d.photos : []
+  };
+}
+function detailsSearch(s){
+  const d = spotDetails(s);
+  return [d.description, d.included.join(" "), d.expect.join(" "), d.booking, d.shop].filter(Boolean).join(" ");
+}
+function hoursTodayLine(s){
+  if (s.soon) return "Opening soon";
+  const week = knownHours(s), nn = nightNow();
+  if (!week) return Array.isArray(s.closed) && s.closed.includes(nn.day) ? "Closed today" : "";
+  const spans = week[nn.day] || [];
+  if (!spans.length) return "Closed today";
+  const openNow = spans.find(sp => nn.min >= sp[0] && nn.min < sp[1]);
+  if (openNow) return "Open until " + clock(openNow[1]);
+  const later = spans.find(sp => nn.min < sp[0]);
+  if (later) return "Opens at " + clock(later[0]);
+  return "Closed today";
+}
+const WEEKDAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function formatHourSpan(sp){
+  const a = clock(sp[0]), b = clock(sp[1]);
+  const [at, ap] = a.split(" "), [bt, bp] = b.split(" ");
+  if (ap === bp && sp[1] <= 1440) return at + "–" + bt + " " + bp;
+  return a + "–" + b;
+}
+function hoursWeekHtml(s){
+  const week = knownHours(s);
+  if (!week) return "";
+  const today = nightNow().day;
+  const rows = week.map((spans, d) => {
+    const when = spans.length ? spans.map(formatHourSpan).join(", ") : "Closed";
+    return `<li${d === today ? ' class="today"' : ""}><span class="d">${esc(WEEKDAY_NAMES[d])}</span><span class="h">${esc(when)}</span></li>`;
+  }).join("");
+  return `<ul class="sd-hours">${rows}</ul>`;
+}
+function cardMeta(s){
+  return [hoursTodayLine(s), cuisineWord(s), money(s.price), s.area ? s.area : ""].filter(Boolean).map(esc).join(" · ");
+}
+function photoSrc(p){ return typeof p === "string" ? p : (p && p.src) || ""; }
+function photoAlt(p, name){ return typeof p === "string" ? (name || "") : ((p && p.alt) || name || ""); }
+function fillDetailsPanel(s, q){
+  const d = spotDetails(s);
+  const parts = [];
+  const sec = (title, body) => `<section class="sd-sec"><h3>${title}</h3>${body}</section>`;
+  if (d.description) parts.push(sec("About", `<p>${esc(d.description)}</p>`));
+  const hours = hoursWeekHtml(s);
+  if (hours) parts.push(sec("Hours", hours));
+  if (d.included.length) parts.push(sec("What's included", `<ul>${d.included.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`));
+  if (d.expect.length) parts.push(sec("What to expect", `<ul>${d.expect.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`));
+  if (d.shop) parts.push(sec("Shop", `<p>${esc(d.shop)}</p>`));
+  if (s.address) parts.push(sec("Address", `<p>${esc(s.address)}</p>`));
+  const phone = spotPhone(s);
+  if (phone) {
+    const tel = phone.replace(/[^\d+]/g, "");
+    parts.push(sec("Phone", `<p>${tel ? `<a href="tel:${esc(tel)}">${esc(phone)}</a>` : esc(phone)}</p>`));
+  }
+  const links = `<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Directions ↗</a>${linkRow(s)}`;
+  if (s.address || safeUrl(s.website) || safeUrl(s.reserve)) parts.push(sec("Links", `<div class="links">${links}</div>`));
+  if (d.booking) parts.push(sec("Booking", `<p>${esc(d.booking)}</p>`));
+  const pics = d.photos.map(p => ({src: safeUrl(photoSrc(p)), alt: photoAlt(p, s.name)})).filter(p => p.src);
+  if (pics.length) parts.push(sec("Photos", `<div class="sd-photos">${pics.map(p => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">`).join("")}</div>`));
+  $("#sd-panel-details").innerHTML = parts.join("");
+}
+let sdTab = "overview";
+function setSdTab(which, focusTab){
+  sdTab = which === "details" ? "details" : "overview";
+  const ov = sdTab === "overview";
+  const tOv = $("#sd-tab-overview"), tDe = $("#sd-tab-details");
+  const pOv = $("#sd-panel-overview"), pDe = $("#sd-panel-details");
+  if (!tOv || !tDe) return;
+  tOv.setAttribute("aria-selected", ov ? "true" : "false");
+  tDe.setAttribute("aria-selected", ov ? "false" : "true");
+  tOv.tabIndex = ov ? 0 : -1;
+  tDe.tabIndex = ov ? -1 : 0;
+  pOv.hidden = !ov;
+  pDe.hidden = ov;
+  if (focusTab) (ov ? tOv : tDe).focus();
+}
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if (!t || !t.closest || !t.closest(".sd-tabs") || t.getAttribute("role") !== "tab") return;
+  const tabs = [$("#sd-tab-overview"), $("#sd-tab-details")];
+  const i = tabs.indexOf(t);
+  if (i < 0) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    const k = 1 - i;
+    setSdTab(tabs[k].id === "sd-tab-details" ? "details" : "overview", true);
+  } else if (e.key === "Home") { e.preventDefault(); setSdTab("overview", true); }
+  else if (e.key === "End") { e.preventDefault(); setSdTab("details", true); }
+});
 // Featured and coming-up events whose day (Birmingham time) is tonight and that haven't ended.
 function eventsTonight(now = new Date()){
   const nn = nightNow(now);
@@ -2056,7 +2223,7 @@ function renderGems(){
     const line = tonight ? tonightLine(s) : "";
     return `<article class="gm-card" style="--c:${color(s.category)}"><b>${esc(s.name)}</b>${soonTag(s)}
       <span class="meta">${[CATS[s.category] ? CATS[s.category].label : "", s.area ? esc(s.area) : "", money(s.price)].filter(Boolean).join(" · ")}</span>
-      <span class="why">${esc(s.gem || s.note || "")}</span>${line ? `<span class="open">${esc(line)}</span>` : ""}
+      <span class="why blurb">${esc(s.gem || spotBlurb(s) || "")}</span>${line ? `<span class="open">${esc(line)}</span>` : ""}
       <div class="gm-links"><button type="button" class="btn primary small" data-qpick="${esc(s.id)}">Details &#38; add</button>
       <a class="btn ghost small" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Directions ↗</a></div></article>`;
   };
@@ -2084,7 +2251,7 @@ function renderActs(){
     const line = tonight ? tonightLine(s) : "";
     return `<article class="gm-card" style="--c:${color(s.category)}"><b>${esc(s.name)}</b>${soonTag(s)}
       <span class="meta">${[s.area ? esc(s.area) : "", money(s.price), placeTags(s).slice(0, 3).map(esc).join(", ")].filter(Boolean).join(" · ")}</span>
-      <span class="why">${esc(s.note || "")}</span>${line ? `<span class="open">${esc(line)}</span>` : ""}
+      <span class="why blurb">${esc(spotBlurb(s) || "")}</span>${line ? `<span class="open">${esc(line)}</span>` : ""}
       <div class="gm-links"><button type="button" class="btn primary small" data-qpick="${esc(s.id)}">Details &#38; add</button>
       <a class="btn ghost small" href="https://www.google.com/maps/search/?api=1&#38;query=${q}" target="_blank" rel="noopener">Directions ↗</a></div></article>`;
   };
@@ -2518,6 +2685,8 @@ document.addEventListener("click", async e => {
   if (t.dataset.clear) { P()[t.dataset.clear] = null; render(); return; }
   if (t.id === "q-clear") { $("#q").value = ""; renderResults(); $("#q").focus(); return; }
   if (t.dataset.qpick) { openSpotDetail(t.dataset.qpick); return; }
+  if (t.id === "sd-tab-overview") { setSdTab("overview"); return; }
+  if (t.id === "sd-tab-details") { setSdTab("details"); return; }
   if (t.id === "detail-add") { addDetailToPlan(); return; }
   if (t.id === "detail-close") { closeSpotDetail(); return; }
   if (t.id === "invite-open") { openInvite(); return; }
@@ -2605,6 +2774,9 @@ render();
             if (Array.isArray(f.also)) { const u = [...new Set([...(Array.isArray(sp.also) ? sp.also : []), ...f.also])]; if (JSON.stringify(u) !== JSON.stringify(sp.also || [])) { sp.also = u; changed = true; } }
             // Meal tags (breakfast, brunch, lunch, dinner) come from the starter list's hours.
             if (Array.isArray(f.meals) ? JSON.stringify(sp.meals || null) !== JSON.stringify(f.meals) : sp.meals !== undefined) { if (Array.isArray(f.meals)) sp.meals = [...f.meals]; else delete sp.meals; changed = true; }
+            // Short blurbs and structured Details follow the starter list so returning visitors get new fields (e.g. Candle Cow Bar).
+            if (f.blurb && f.blurb !== sp.blurb) { sp.blurb = f.blurb; changed = true; }
+            if (f.details && JSON.stringify(sp.details || null) !== JSON.stringify(f.details)) { sp.details = f.details; changed = true; }
             // Grown & sexy, closed days and "opening soon" follow the starter list. mcn-starter-v1 keeps the starter
             // values this phone last took, so a field the person changed themselves stays as they set it.
             const b = base[sp.id], now = starterSnap(f);
