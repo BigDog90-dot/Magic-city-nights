@@ -496,7 +496,7 @@ body.map-open{overflow:hidden}
 #map .leaflet-tooltip-top:before{border-top-color:var(--line)}
 
 /* Listing cards stay short; the detail sheet has Overview + Details tabs. */
-.spot .blurb,.stop-main .blurb,.gm-card .blurb{font-size:.8rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.spot .blurb,.stop-main .blurb,.gm-card .blurb{font-size:.8rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word;word-break:normal}
 .spot .meta.openish,.sd-hours-today{color:var(--accent);font-weight:700}
 dialog#spot-detail{overflow:auto;overscroll-behavior:contain}
 .sd{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
@@ -2053,7 +2053,7 @@ function tonightLine(s){
 }
 const PHONE_AT_END = /(?:^|[·•,])\s*(?:tel:?\s*)?((?:\+?1[-.\s]*)?\(?\d{3}\)?[-.\s]*\d{3}[-.\s]*\d{4})\s*$/i;
 function noteWithoutPhone(note){
-  return String(note || "").replace(/\s*[·•]\s*(?:tel:?\s*)?(?:\+?1[-.\s]*)?\(?\d{3}\)?[-.\s]*\d{3}[-.\s]*\d{4}\s*$/i, "").replace(/\s*(?:[·•]\s*)?Reservations?\s*$/i, "").trim();
+  return String(note || "").replace(/\s*[·•]\s*(?:tel:?\s*)?(?:\+?1[-.\s]*)?\(?\d{3}\)?[-.\s]*\d{3}[-.\s]*\d{4}\s*$/i, "").replace(/\s*(?:[·•]\s*)?Reserve(?:ations?)?\s*$/i, "").trim();
 }
 function spotPhone(s){
   const direct = String((s && s.phone) || (s && s.details && s.details.phone) || "").trim();
