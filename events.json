@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "timezone": "America/Chicago",
  "about": "Magic City Nights dated events. date is the Central-time show date; startTime/endTime are 24-hour Central time (endTime earlier than startTime means after midnight). Runs with no show time use date + endDate. calendars are calendar-only listings with no published date.",
  "events": [
@@ -252,6 +252,24 @@
    "price": null,
    "note": "Live at Iron City.",
    "url": "https://ironcitybham.com/events/"
+  },
+  {
+   "id": "ev-christmas-at-candle-cow-bar-2026-12-05",
+   "series": "christmas-at-candle-cow-bar",
+   "title": "Christmas at Candle Cow Bar",
+   "venue": "Candle Cow Bar",
+   "address": "4052 Helena Rd, Helena, AL 35080",
+   "area": "Helena",
+   "date": "2026-12-05",
+   "startTime": "15:00",
+   "endTime": "17:00",
+   "timeLabel": "Sat, Dec 5 · 3 PM",
+   "category": "party",
+   "price": null,
+   "note": "A magical Christmas celebration with holiday cheer, festive vibes, and the Candle Cow Bar experience. Shop holiday gifts, enjoy the vibes, create something special, and get in the Christmas spirit. Starts right after the Annual Helena Christmas Parade.",
+   "url": "https://www.candlecowbar.com",
+   "cta": "Website",
+   "spot": "s-candle-cow-bar"
   },
   {
    "id": "ev-yamayas-creative-sips-2026-12-05",
