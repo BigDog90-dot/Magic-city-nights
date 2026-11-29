@@ -81,6 +81,7 @@ function verifyJwt(jwt, publicKeyB64) {
   return { ok, header: JSON.parse(Buffer.from(h, "base64url")), claims: JSON.parse(Buffer.from(c, "base64url")) };
 }
 
+const dec11Hits = () => eventsTonight(EVENTS, "2026-12-11");
 const EVENTS = [
   { id: "motown-christmas-2026", title: "Motown Christmas", venue: "Alabama Theatre", date: "2026-12-07", time: "19:30", url: "https://alabamatheatre.com/" },
   { id: "holiday-films", title: "Holiday Film Series", venue: "Alabama Theatre", dates: ["2026-12-11", "2026-12-12", "2026-12-13"], time: "7:00 PM" },
@@ -176,7 +177,8 @@ test("Central-time matcher: Motown Christmas on 2026-12-07 at the Alabama Theatr
   const alert = formatAlert([hits[0]]);
   assert.equal(alert.title, "Tonight in Birmingham");
   assert.equal(alert.body, "Motown Christmas is tonight at the Alabama Theatre \u00b7 7:30 PM");
-  assert.equal(alert.url, "https://magiccitynights.com/?view=events");
+  assert.equal(alert.url, "https://magiccitynights.com/?view=events&event=motown-christmas-2026");
+  assert.equal(formatAlert(dec11Hits()).url, "https://magiccitynights.com/?view=events", "several events open the Events list");
   assert.equal(alert.venue, "Alabama Theatre");
 });
 
@@ -214,6 +216,9 @@ test("scheduled run: delivers decryptable alert, dedups in KV with 48h TTL, prun
     const r = await worker.fetch(req("/subscribe", { body: b.subscription }), env, {});
     assert.equal(r.status, 201);
   }
+  // The expired one was subscribed long ago (fresh subscriptions are protected from FCM's warm-up 410s).
+  const goneKey = "sub:" + await sha256Hex(gone.subscription.endpoint);
+  await env.PUSH_SUBS.put(goneKey, JSON.stringify({ ...JSON.parse(await env.PUSH_SUBS.get(goneKey)), createdAt: "2026-01-01T00:00:00Z" }));
   const pushes = mockFetch({ statusFor: (u) => (u.includes("mozilla") ? 410 : 201) });
 
   const r1 = await runTonight(env, { date: "2026-12-07" });
@@ -353,4 +358,38 @@ test("real Magic City Nights events.json shape ({ events: [...] }, startTime, so
   assert.equal(opening.length, 1);
   assert.equal(formatAlert(opening).body, "The Sound of Music is tonight at the BJCC Concert Hall");
   assert.deepEqual(eventsTonight(real.events, "2027-02-04"), [], "multi-night runs alert on opening night only");
+});
+
+test("/api/push/subscribe and /api/push/unsubscribe aliases", async () => {
+  const { env } = makeEnv();
+  const b = fakeBrowser("web.push.apple.com");
+  let r = await worker.fetch(req("/api/push/subscribe", { body: b.subscription }), env, {});
+  assert.equal(r.status, 201);
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://magiccitynights.com");
+  const key = "sub:" + await sha256Hex(b.subscription.endpoint);
+  assert.ok(await env.PUSH_SUBS.get(key));
+  r = await worker.fetch(req("/api/push/subscribe", { method: "OPTIONS" }), env, {});
+  assert.equal(r.status, 204);
+  r = await worker.fetch(req("/api/push/unsubscribe", { body: { endpoint: b.subscription.endpoint } }), env, {});
+  assert.equal(r.status, 200);
+  assert.equal(await env.PUSH_SUBS.get(key), null);
+});
+
+test("a brand-new subscription that gets 410 (FCM warm-up) is kept; an older one is pruned", async () => {
+  const { env } = makeEnv();
+  const b = fakeBrowser();
+  await worker.fetch(req("/subscribe", { body: b.subscription }), env, {});
+  mockFetch({ statusFor: () => 410 });
+  let r = await worker.fetch(req("/admin/send-test", { body: {}, token: env.ADMIN_TOKEN }), env, {});
+  let j = await r.json();
+  assert.equal(j.stats.pruned, 0);
+  assert.match(j.stats.errors[0].detail, /Just subscribed/);
+  const key = "sub:" + await sha256Hex(b.subscription.endpoint);
+  const rec = JSON.parse(await env.PUSH_SUBS.get(key));
+  rec.createdAt = new Date(Date.now() - 11 * 60 * 1000).toISOString();
+  await env.PUSH_SUBS.put(key, JSON.stringify(rec));
+  r = await worker.fetch(req("/admin/send-test", { body: {}, token: env.ADMIN_TOKEN }), env, {});
+  j = await r.json();
+  assert.equal(j.stats.pruned, 1);
+  assert.equal(await env.PUSH_SUBS.get(key), null);
 });
