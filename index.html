@@ -3159,6 +3159,15 @@ dialog.mcn-ios::backdrop{background:rgb(5 10 20 / .78)}
 <style>
 /* Same-night event alerts (Web Push): "Get alerts" pill, info dialog, post-install offer */
 .mcn-alerts-row{display:flex;justify-content:center;margin:10px 0 0}
+.mcn-alerts-set{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:14px 0 6px;padding:12px 14px;background:#16213A;color:#F5F1E8;border:1px solid #2A3654;border-left:3px solid #D4AF37;border-radius:16px;font-family:var(--body);box-sizing:border-box;min-width:0}
+.mcn-alerts-set .mcn-as-txt{flex:1 1 210px;min-width:0;display:grid;gap:2px;line-height:1.35}
+.mcn-alerts-set .mcn-as-txt b{font-family:var(--display);font-weight:700;font-size:1rem}
+.mcn-alerts-set .mcn-as-txt span{font-size:.86rem;color:#A9B0C2;overflow-wrap:anywhere}
+.mcn-alerts-set .mcn-as-btn{flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#D4AF37;color:#0B1426;font-family:var(--display);font-weight:800;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.mcn-alerts-set[data-state="on"] .mcn-as-btn,.mcn-alerts-set[data-state="blocked"] .mcn-as-btn,.mcn-alerts-set[data-state="ios-old"] .mcn-as-btn{background:#0B1426;color:#F5F1E8;border:1px solid #2A3654}
+.mcn-alerts-set .mcn-as-btn[hidden]{display:none}
+.mcn-alerts-set .mcn-as-btn:focus-visible{outline:2px solid #F5F1E8;outline-offset:2px}
+.mcn-ev-hit{outline:2px solid #D4AF37;outline-offset:3px;border-radius:12px;transition:outline-color 1.2s ease}
 .mcn-alerts{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid #2A3654;background:#16213A;color:#F5F1E8;font-family:var(--body);font-weight:700;font-size:.86rem;line-height:1.2;cursor:pointer;white-space:nowrap;max-width:100%}
 .mcn-alerts .onoff{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid #2A3654;color:#A9B0C2;font-size:.66rem;font-weight:800;letter-spacing:.08em}
 .mcn-alerts[aria-pressed="true"]{background:#2A2410;border-color:#D4AF37;color:#D4AF37}
@@ -3241,12 +3250,31 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
   var pill = null, dlg = null, offer = null, busy = false;
   function state() {
     if (isIOS && !isStandalone()) return "ios-install";
+    if (isIOS && !hasPush) return "ios-old";
     if (!hasPush) return "unsupported";
     if (Notification.permission === "denied") return "blocked";
     if (lsGet(LS.on) === "1" && Notification.permission === "granted") return "on";
     return "off";
   }
+  var SET_TXT = {
+    "ios-install": ["Add Magic City Nights to your Home Screen first. iPhone only allows alerts from Home Screen apps (iOS 16.4+).", "How to"],
+    "ios-old": ["Alerts need iOS 16.4 or newer. Update your iPhone in Settings \u203a General \u203a Software Update.", "Learn more"],
+    "unsupported": ["This browser can\u2019t show alerts. Try Chrome, Edge, Firefox, or Safari from your Home Screen.", ""],
+    "blocked": ["Blocked. Browsers can\u2019t ask again, so turn it back on in your settings.", "How to fix"],
+    "on": ["On. We\u2019ll ping you when a Birmingham show is happening tonight.", "Turn off"],
+    "off": ["Off. Get a heads-up when a Birmingham show is happening tonight.", "Turn on alerts"]
+  };
+  function paintSettings() {
+    var box = document.getElementById("mcn-alerts-set");
+    if (!box) return;
+    var s = state(), t = SET_TXT[s] || SET_TXT.off, btn = box.querySelector(".mcn-as-btn");
+    box.dataset.state = s;
+    box.querySelector(".mcn-as-txt span").textContent = t[0];
+    btn.textContent = t[1]; btn.hidden = !t[1];
+    if (busy) btn.setAttribute("aria-busy", "true"); else btn.removeAttribute("aria-busy");
+  }
   function paint() {
+    paintSettings();
     if (!pill) return;
     var s = state();
     pill.hidden = s === "unsupported";
@@ -3268,7 +3296,21 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
     row.appendChild(pill);
     header.appendChild(row);
     pill.addEventListener("click", onPill);
+    mountSettings();
     paint();
+  }
+  function mountSettings() {
+    if (document.getElementById("mcn-alerts-set")) return;
+    var wrap = document.querySelector(".wrap");
+    if (!wrap) return;
+    var box = document.createElement("section");
+    box.className = "mcn-alerts-set"; box.id = "mcn-alerts-set";
+    box.setAttribute("aria-label", "Show-night alerts");
+    box.innerHTML = '<div class="mcn-as-txt"><b>\ud83d\udd14 Show-night alerts</b><span role="status"></span></div><button type="button" class="mcn-as-btn"></button>';
+    var after = wrap.querySelector(":scope > .social") || null;
+    var before = after ? after.nextSibling : wrap.querySelector(":scope > #feedback-home");
+    if (before) wrap.insertBefore(box, before); else wrap.appendChild(box);
+    box.querySelector(".mcn-as-btn").addEventListener("click", onPill);
   }
 
   function toast(msg) {
@@ -3323,18 +3365,24 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
         [{ label: "Show me how", run: function () { if (window.mcnShowInstallHelp) window.mcnShowInstallHelp(); } }, { label: "Maybe later" }]);
       return;
     }
+    if (s === "ios-old") {
+      showDialog("Update to <em>iOS 16.4+</em>",
+        "Apple added alerts for Home Screen apps in iOS 16.4. Update your iPhone (Settings \u203a General \u203a Software Update), then open Magic City Nights from your Home Screen and tap <b>Turn on alerts</b>.",
+        [{ label: "Got it" }]);
+      return;
+    }
     if (s === "blocked") { blockedHelp(); return; }
     if (s === "on") { turnOff(); return; }
     if (!configured()) {
       showDialog("Same-night alerts are <em>almost here</em>",
-        "We\u2019re wiring up alerts for Birmingham shows happening tonight \u2014 Alabama Theatre, the Symphony, Alabama Ballet, Iron City and touring Broadway. Check back soon and tap <b>Get alerts</b> to turn them on.",
+        "We\u2019re wiring up alerts for Birmingham shows happening tonight \u2014 Alabama Theatre, the Symphony, Alabama Ballet, Iron City and touring Broadway. Check back soon and tap <b>Turn on alerts</b>.",
         [{ label: "Sounds good" }]);
       return;
     }
     turnOn();
   }
 
-  function setBusy(b) { busy = b; if (pill) { if (b) pill.setAttribute("aria-busy", "true"); else pill.removeAttribute("aria-busy"); } }
+  function setBusy(b) { busy = b; if (pill) { if (b) pill.setAttribute("aria-busy", "true"); else pill.removeAttribute("aria-busy"); } paintSettings(); }
 
   function turnOn() {
     if (!hasPush || !configured()) return Promise.resolve(false);
@@ -3414,7 +3462,7 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
     offer.className = "mcn-push-offer mcn-out"; offer.id = "mcn-push-offer";
     offer.setAttribute("role", "region"); offer.setAttribute("aria-label", "Turn on event alerts");
     offer.innerHTML = '<div class="mcn-po-txt"><b>\ud83d\udd14 Get show-night alerts?</b><span>A heads-up when a Birmingham show is happening tonight</span></div>' +
-      '<button type="button" class="mcn-po-on">Turn on</button><button type="button" class="mcn-po-x" aria-label="No thanks">\u00d7</button>';
+      '<button type="button" class="mcn-po-on">Turn on alerts</button><button type="button" class="mcn-po-x" aria-label="No thanks">\u00d7</button>';
     document.body.appendChild(offer);
     var el = offer;
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove("mcn-out"); }); });
@@ -3433,8 +3481,19 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
       var view = document.getElementById("view-events");
       if (btn && !(document.body.classList.contains("events-mode") || (view && !view.hidden))) btn.click();
       else if (!btn && ++tries < 20) { setTimeout(go, 150); return; }
-      var target = view || btn;
-      if (target && target.scrollIntoView) setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 60);
+      var target = view || btn, evId = "";
+      try { evId = new URLSearchParams(location.search).get("event") || ""; } catch (e) {}
+      setTimeout(function () {
+        var hit = null;
+        if (evId && window.CSS && CSS.escape) {
+          var q = CSS.escape(evId);
+          hit = document.querySelector('[data-evdate="' + q + '"],[data-upcoming="' + q + '"],[data-evfeat="' + q + '"]');
+          if (hit && hit.matches("[data-evfeat]")) hit = hit.closest("article") || hit;
+        }
+        var el = hit || target;
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: hit ? "center" : "start" });
+        if (hit) { hit.classList.add("mcn-ev-hit"); setTimeout(function () { hit.classList.remove("mcn-ev-hit"); }, 4000); }
+      }, 260);
     })();
   }
 

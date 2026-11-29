@@ -1,11 +1,11 @@
 /* Magic City Nights service worker: basic offline support.
    - Pages (navigations, incl. ?plan= share links), spots.json and events.json: network-first, cache fallback.
-   - Push: shows same-night event alerts and opens /?view=events when tapped.
+   - Push: shows same-night event alerts; a tap opens the alert's own link (one event or the Events list), else the homepage.
    - Manifests (manifest.json, manifest.webmanifest): network-first, cache fallback.
    - Same-origin static assets (icons, images): cache-first.
    - Google Fonts: stale-while-revalidate.
    - Everything else cross-origin (Kit, GoatCounter, ticket APIs, etc.) is left alone. */
-const VERSION = "mcn-v3"; // bump to clear old caches when this file changes
+const VERSION = "mcn-v4"; // bump to clear old caches when this file changes
 const CACHE = VERSION + "-core";
 const FONT_CACHE = VERSION + "-fonts";
 
@@ -145,7 +145,7 @@ self.addEventListener("push", (event) => {
     renotify: true,
     lang: "en-US",
     timestamp: Date.now(),
-    data: { url: data.url || "/?view=events" }
+    data: { url: data.url || "/" }
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
@@ -154,10 +154,10 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   let target;
   try {
-    const u = new URL((event.notification.data && event.notification.data.url) || "/?view=events", self.location.origin);
-    target = u.origin === self.location.origin ? u.href : new URL("/?view=events", self.location.origin).href;
+    const u = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin);
+    target = u.origin === self.location.origin ? u.href : new URL("/", self.location.origin).href;
   } catch (err) {
-    target = new URL("/?view=events", self.location.origin).href;
+    target = new URL("/", self.location.origin).href;
   }
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });

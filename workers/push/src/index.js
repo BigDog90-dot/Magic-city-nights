@@ -122,9 +122,13 @@ export async function deliver(env, subs, payload, opts = {}) {
       stats.attempted++;
       if (r.ok) { stats.sent++; continue; }
       stats.failed++;
-      if (r.gone) {
+      // FCM briefly answers 410 for brand-new subscriptions, so only prune ones older than 10 minutes.
+      const fresh = chunk[j].createdAt && Date.now() - Date.parse(chunk[j].createdAt) < 10 * 60 * 1000;
+      if (r.gone && !fresh) {
         await env.PUSH_SUBS.delete(chunk[j].key || SUB_PREFIX + await sha256Hex(chunk[j].endpoint));
         stats.pruned++;
+      } else if (r.gone && stats.errors.length < 5) {
+        stats.errors.push({ status: r.status, host: safeHost(r.endpoint), detail: "Just subscribed; the push service isn't ready yet. Try again in a minute." });
       } else if (stats.errors.length < 5) {
         stats.errors.push({ status: r.status, host: safeHost(r.endpoint), detail: r.detail || r.error });
       }
@@ -251,12 +255,14 @@ export function formatAlert(hits, siteUrl = "https://magiccitynights.com/") {
   };
   if (hits.length === 1) {
     const h = hits[0];
+    // A single event opens straight to its card on the Events list.
+    const oneUrl = new URL("/?view=events&event=" + encodeURIComponent(h.id), siteUrl).toString();
     const at = h.venue ? ` at ${withArticle(h.venue)}` : "";
     return {
       title: "Tonight in Birmingham",
       body: `${h.title} is tonight${at}${h.time ? " \u00b7 " + h.time : ""}`,
       eventTitle: h.title, venue: h.venue, time: h.time,
-      url: eventsUrl, tag: `mcn-${hits[0].id}`.slice(0, 64)
+      url: oneUrl, tag: `mcn-${hits[0].id}`.slice(0, 64)
     };
   }
   const first = hits[0];
@@ -301,7 +307,9 @@ export async function runTonight(env, { date, dryRun = false, force = false, fet
 // ---------- routes ----------
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
-  const path = url.pathname.replace(/\/+$/, "") || "/";
+  let path = url.pathname.replace(/\/+$/, "") || "/";
+  // Aliases: /api/push/subscribe and /api/push/unsubscribe work the same as /subscribe and /unsubscribe.
+  if (path === "/api/push/subscribe" || path === "/api/push/unsubscribe") path = path.slice("/api/push".length);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request, env) });
 
   if (request.method === "GET" && (path === "/health" || path === "/")) return json({ ok: true, service: "magic-city-nights-push" }, 200, request, env);

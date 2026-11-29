@@ -10,6 +10,36 @@ A free Cloudflare Worker that stores push subscriptions and, once a day, sends a
   sent once per night (`sent:<date>:<eventId>` in KV, kept 48 hours), and dead subscriptions (404/410) are deleted.
 - **Works with:** iPhone/iPad (iOS 16.4+, installed to the Home Screen), Android Chrome, desktop Chrome/Edge/Firefox.
 
+## iPhone (iOS Safari) push: what's in place (Nov 29, 2026 update)
+
+- **No GitHub Pages setting is needed.** Pages only serves the site files; push goes from this Worker straight to
+  Apple/Google, so there is nothing to switch on in GitHub.
+- **Backend:** GitHub Pages can't run `/api/push/subscribe`, so this Worker is the backend (subscriptions live in
+  Cloudflare KV). `POST /api/push/subscribe` and `/api/push/unsubscribe` also work, as aliases of `/subscribe` and `/unsubscribe`.
+- **Service worker (`sw.js`, cache `mcn-v4`):** shows the alert; tapping it opens that event's card
+  (`/?view=events&event=<id>`), the Events list when several shows are on, or the homepage if a push has no link.
+  An open Magic City Nights window is reused instead of opening a new one.
+- **Site (`index.html`):** besides the **🔔 Get alerts** pill under the headline, a **Show-night alerts** box sits
+  near the bottom of the page (under "Follow us on Facebook") and is always there, even after someone dismisses
+  the "Get show-night alerts?" banner (that dismissal is remembered on the device). It explains every state:
+  - iPhone Safari tab: "Add to Home Screen first" (Apple only allows web push from Home Screen apps, iOS 16.4+), with a How to button.
+  - iPhone older than 16.4: asks to update iOS.
+  - Not asked yet: **Turn on alerts** (the permission prompt only ever opens from that tap, as iOS requires).
+  - Blocked: browsers can't ask twice, so it shows where to re-enable (iPhone: Settings › Notifications › Magic City Nights).
+  - On: **Turn off** unsubscribes.
+- **Manifest:** already correct (`display: standalone`, `start_url`/`scope` `/`, 192, 512 and 180×180 icons,
+  `apple-touch-icon` link). Nothing changed there.
+
+### Houston's steps for iPhone (iOS 16.4 or newer)
+1. Deploy the Worker once (next section): keys stored as Cloudflare secrets, then `wrangler deploy`.
+2. Put the Worker URL into `PUSH_CONFIG.workerUrl` in `index.html` (or send the URL to the bot and it'll do it).
+3. On the iPhone, open magiccitynights.com in **Safari** → **Share** → **Add to Home Screen** → **Add**.
+4. Open Magic City Nights **from the Home Screen icon**, scroll to **Show-night alerts**, tap **Turn on alerts** → **Allow**.
+5. From a computer run `curl -X POST $W/admin/send-test -H "Authorization: Bearer $T"`. The alert should show on the
+   lock screen; tapping it opens Magic City Nights on Events.
+   If the reply says "Just subscribed; the push service isn't ready yet", wait a minute and run it again
+   (push services take a few seconds to activate a new subscription; the Worker keeps it).
+
 | File | What it does |
 | --- | --- |
 | `src/index.js` | Routes, CORS, KV storage, same-night matcher, cron handler |
@@ -65,7 +95,7 @@ T=<your ADMIN_TOKEN>
 ### iPhone / iPad (iOS 16.4 or newer)
 1. Open **magiccitynights.com in Safari** → **Share** → **Add to Home Screen** → **Add**.
 2. Open Magic City Nights **from the new Home Screen icon** (alerts never work in a Safari tab; Apple's rule).
-3. Tap **🔔 Get alerts** under the headline → **Allow**. The pill flips to **🔔 Alerts ON**.
+3. Tap **🔔 Get alerts** under the headline (or **Turn on alerts** in the Show-night alerts box) → **Allow**. The pill flips to **🔔 Alerts ON**.
 4. Send yourself a test:
 
 ```bash
@@ -73,7 +103,7 @@ curl -X POST $W/admin/send-test -H "Authorization: Bearer $T"
 ```
 
    You should see **Tonight in Birmingham — A Motown Christmas is tonight at the Alabama Theatre · 7:00 PM**.
-   Tapping it opens the app on Events.
+   Tapping it opens the app on Events (a real one-event alert scrolls to that event's card).
 
 ### Android (Chrome)
 1. Open magiccitynights.com in Chrome (installing with **Install App** is optional on Android).
@@ -105,8 +135,8 @@ curl -X POST $W/admin/stats -H "Authorization: Bearer $T"
 | --- | --- | --- | --- |
 | `GET /health` | – | – | `{ ok: true }` |
 | `GET /vapid-public-key` | – | – | `{ publicKey }` |
-| `POST /subscribe` | – | `PushSubscription` JSON (or `{ subscription, platform }`) | stores it (201) |
-| `POST /unsubscribe` | – | `{ endpoint }` | deletes it |
+| `POST /subscribe` (alias `/api/push/subscribe`) | – | `PushSubscription` JSON (or `{ subscription, platform }`) | stores it (201) |
+| `POST /unsubscribe` (alias `/api/push/unsubscribe`) | – | `{ endpoint }` | deletes it |
 | `POST /admin/send-test` | Bearer | optional `title`, `body`, `url`, `endpoint` | delivery stats |
 | `POST /admin/trigger-tonight` | Bearer | optional `date` (YYYY-MM-DD), `dryRun`, `force` | matches + stats |
 | `POST /admin/stats` | Bearer | – | subscriber counts by push service |
