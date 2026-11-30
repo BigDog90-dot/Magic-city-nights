@@ -5,7 +5,7 @@
    - Same-origin static assets (icons, images): cache-first.
    - Google Fonts: stale-while-revalidate.
    - Everything else cross-origin (Kit, GoatCounter, ticket APIs, etc.) is left alone. */
-const VERSION = "mcn-v4"; // bump to clear old caches when this file changes
+const VERSION = "mcn-v5"; // bump to clear old caches when this file changes
 const CACHE = VERSION + "-core";
 const FONT_CACHE = VERSION + "-fonts";
 
@@ -14,6 +14,7 @@ const CORE = [
   "/index.html",
   "/spots.json",
   "/events.json",
+  "/accounts-config.js",
   "/manifest.json",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
@@ -98,9 +99,11 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Page loads, including share links like /?plan=...: always try fresh HTML first,
-  // fall back to the cached app shell when offline.
+  // fall back to the cached app shell when offline. Other pages (privacy.html, signin.html) are cached
+  // under their own address, so they never replace the cached home page.
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request, "/index.html"));
+    const isHome = url.pathname === "/" || url.pathname === "/index.html";
+    event.respondWith(networkFirst(request, isHome ? "/index.html" : url.pathname));
     return;
   }
 
@@ -109,8 +112,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Spot data and the manifest change over time: fresh when online, cached copy when offline.
-  if (url.pathname === "/events.json" || url.pathname === "/spots.json" || url.pathname === "/manifest.json" || url.pathname === "/manifest.webmanifest") {
+  // Spot data, the manifest and the accounts setting change over time: fresh when online, cached copy when offline.
+  if (url.pathname === "/events.json" || url.pathname === "/spots.json" || url.pathname === "/accounts-config.js" || url.pathname === "/manifest.json" || url.pathname === "/manifest.webmanifest") {
     event.respondWith(networkFirst(request, url.pathname));
     return;
   }

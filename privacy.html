@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
   <header>
     <p class="brand">Magic City Nights</p>
     <h1>Privacy Policy</h1>
-    <p class="sub">Effective November 30, 2026 &#183; Updated November 30, 2026 (added Magic City Rewards)</p>
+    <p class="sub">Effective November 30, 2026 &#183; Updated November 30, 2026 (added Magic City Rewards and optional Rewards accounts)</p>
   </header>
 
   <div class="card">
@@ -79,7 +79,9 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
     <h3>Show-night alerts (push notifications)</h3>
     <p>Alerts are off unless you tap <b>Turn on alerts</b> and allow notifications. When you do, your browser creates a push subscription: a web address at your browser&#8217;s push service (such as Apple, Google or Mozilla) plus encryption keys. We store that subscription, the time you subscribed, and a short device type (like &#8220;ios&#8221;) on our alert server, which runs on Cloudflare Workers. It contains no name, email or location. We use it only to send same-night event alerts. It is deleted when you tap <b>Turn off</b>, or automatically when the push service tells us it no longer works (for example after you remove the app or block notifications).</p>
     <h3 id="rewards">Magic City Rewards</h3>
-    <p>Rewards points, the list of what earned them, and a random claim code are counted and stored only on your device (see below). They are not sent to us. If you reach the goal and tap <b>Claim</b>, your own email app opens a message to <a href="mailto:magiccitynightsbhm@gmail.com">magiccitynightsbhm@gmail.com</a> with the quarter, your points total and your claim code. If you send it, we also receive whatever you add, such as your name, the email for the gift card and your city, plus your email address. We use it only to verify the claim, prevent duplicate or fraudulent claims, and send the reward.</p>
+    <p>If you don&#8217;t sign in, rewards points, the list of what earned them, and a random claim code are counted and stored only on your device (see below). They are not sent to us. If you reach the goal and tap <b>Claim</b>, your own email app opens a message to <a href="mailto:magiccitynightsbhm@gmail.com">magiccitynightsbhm@gmail.com</a> with the quarter, your points total and your claim code. If you send it, we also receive whatever you add, such as your name, the email for the gift card and your city, plus your email address. We use it only to verify the claim, prevent duplicate or fraudulent claims, and send the reward.</p>
+    <h3 id="accounts">Optional Rewards accounts</h3>
+    <p>An account is optional; the whole site works without one. If you create one on the <a href="signin.html">sign-in page</a>, our Rewards server (on Cloudflare Workers) stores your email address, a salted, one-way hash of your password (never the password itself), a record of each point you earn or we award or remove (what it was for, such as a saved spot or a share; searches are kept as a scrambled code, not the words), whether we&#8217;ve confirmed your email, and a sign-in session that expires after 30 days. Past quarters&#8217; records stay as history after points reset. Your email is used only for the Magic City Rewards program: to sign you in, keep your points with your account and match a claim to it. It isn&#8217;t added to our newsletter. To stop people guessing passwords, the server briefly counts sign-in attempts by IP address and email; those counts delete themselves within an hour. We keep your account until you ask us to delete it. Email <a href="mailto:magiccitynightsbhm@gmail.com?subject=Delete%20my%20Rewards%20account">magiccitynightsbhm@gmail.com</a> from the address on your account and we&#8217;ll delete your account and its points.</p>
     <h3>Emails you send us</h3>
     <p>The feedback and &#8220;Suggest a spot&#8221; buttons open your own email app. If you send the message, we receive whatever you write and your email address, and we use it to reply and improve the site.</p>
   </section>
@@ -92,7 +94,8 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
       <li>Your picks, filters and tab choices (<code>bdb-ui2</code>)</li>
       <li>Whether you dismissed a banner, like the holiday banner, the install prompt or the alerts offer</li>
       <li>Whether alerts are on, and when they last synced</li>
-      <li>Your rewards points, what earned them, and your claim code for the quarter (<code>mcn-rewards-v1</code>)</li>
+      <li>Your rewards points, what earned them, and your claim code for the quarter (<code>mcn-rewards-v1</code>). If you sign in, this is a copy of what&#8217;s on your account.</li>
+      <li>If you sign in to a Rewards account, your email and sign-in session (<code>mcn-account-v1</code>), until you sign out or it expires</li>
     </ul>
     <p>The site&#8217;s service worker also keeps a copy of pages, listings, icons and fonts on your device so it loads fast and works offline. Clearing your browser&#8217;s site data, or deleting the Home Screen app, removes all of it.</p>
   </section>
@@ -111,7 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
       <li><b>Maps:</b> the map view loads Leaflet from unpkg and map tiles from <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap</a>.</li>
       <li><b>Event listings:</b> the Events section asks SeatGeek&#8217;s public API for upcoming Birmingham events.</li>
       <li><b>Kit</b> loads the signup form, and <b>GoatCounter</b> counts visits (above).</li>
-      <li><b>Cloudflare</b> runs our alert server, if you turn on alerts (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare&#8217;s privacy policy</a>).</li>
+      <li><b>Cloudflare</b> runs our alert server, if you turn on alerts, and our Rewards account server, if you sign in (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare&#8217;s privacy policy</a>).</li>
     </ul>
     <p>Links to Facebook, venues, ticket sellers and booking sites take you to sites with their own privacy policies.</p>
   </section>
@@ -139,6 +142,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
       <li><b>Push subscriptions:</b> until you turn alerts off or the push service reports them expired.</li>
       <li><b>Visit counts:</b> kept in GoatCounter as page-view statistics.</li>
       <li><b>Emails to us:</b> kept in our inbox as long as needed to reply and keep a record.</li>
+      <li><b>Rewards accounts and points history:</b> until you ask us to delete your account. Sign-in sessions expire after 30 days, and sign-in attempt counts within an hour.</li>
       <li><b>Rewards claims:</b> kept as long as needed to verify and pay the reward and keep a record of it.</li>
       <li><b>On-device data:</b> until you clear it.</li>
     </ul>

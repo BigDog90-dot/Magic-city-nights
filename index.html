@@ -3563,8 +3563,19 @@ dialog.mcn-rw-dlg .mcn-rw-terms{margin:0;padding-left:18px;font-size:.78rem;line
 dialog.mcn-rw-dlg a{color:#D4AF37}
 .mcn-rw-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:1002;max-width:calc(100% - 32px);box-sizing:border-box;background:#0B1426;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:8px 16px;font-family:var(--body);font-size:.9rem;font-weight:800;box-shadow:0 10px 28px rgb(0 0 0 / .5);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcn-rw-toast.mcn-rw-show{opacity:1;transform:translate(-50%,0)}
+.mcn-acct-link{display:inline-flex;align-items:center;min-height:36px;padding:6px 6px;color:#A9B0C2;font-family:var(--body);font-weight:600;font-size:.86rem;line-height:1.2;text-decoration:underline;text-decoration-color:rgb(212 175 55 / .5);text-underline-offset:3px;white-space:nowrap}
+.mcn-acct-link:hover{color:#D4AF37}
+.mcn-acct-link:focus-visible{outline:2px solid #F5F1E8;outline-offset:2px;border-radius:6px}
+.mcn-rw-join{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:10px 44px 10px 12px;border-radius:12px;background:#0B1426;border:1px dashed rgb(212 175 55 / .45)}
+.mcn-rw-join[hidden]{display:none}
+.mcn-rw-join p{flex:1 1 200px;margin:0;font-size:.86rem;line-height:1.4;color:#A9B0C2;min-width:0}
+.mcn-rw-join p b{color:#D4AF37}
+.mcn-rw-joinbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #D4AF37;color:#D4AF37;font-family:var(--display);font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap}
+.mcn-rw-joinx{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:#A9B0C2;font-size:1.3rem;line-height:1;cursor:pointer}
+.mcn-rw-joinbtn:focus-visible,.mcn-rw-joinx:focus-visible{outline:2px solid #F5F1E8;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mcn-rw-toast{transition:none;transform:translate(-50%,0)}.mcn-rw-bar span{transition:none}.mcn-rw-pill.mcn-rw-bump{animation:none}}
 </style>
+<script src="accounts-config.js"></script>
 <script>
 /* ---------- Magic City Rewards (v1, on-device) ----------
    Points are stored in this browser only (localStorage "mcn-rewards-v1"). Claims are emailed and checked by hand before any payout.
@@ -3591,6 +3602,7 @@ var REWARDS_CONFIG = {
     { id: "2028-01", start: "2027-10-16", end: "2028-01-15", claimOpen: "2028-01-09", claimClose: "2028-01-15" }
   ]
 };
+/* Optional Rewards accounts (signin.html, profile.html): the API address is ACCOUNTS_CONFIG.apiUrl in accounts-config.js. */
 (function () {
   "use strict";
   var C = REWARDS_CONFIG, KEY = "mcn-rewards-v1";
@@ -3639,7 +3651,7 @@ var REWARDS_CONFIG = {
     var q = quarterFor(today()), s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     if (!s || s.v !== 1 || typeof s.points !== "number") s = fresh(q);
-    if (s.quarterId !== q.id) s = fresh(q); // new quarter: back to zero, no banking
+    if (s.quarterId !== q.id) { var wasAcct = s.acct; s = fresh(q); if (wasAcct && signedIn()) s.acct = wasAcct; } // new quarter: back to zero, no banking
     if (s.day !== today()) { s.day = today(); s.searchQs = []; s.saveN = 0; s.shareKeys = []; }
     if (!Array.isArray(s.saved)) s.saved = [];
     if (!Array.isArray(s.log)) s.log = [];
@@ -3647,6 +3659,59 @@ var REWARDS_CONFIG = {
     return s;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  /* ---- optional account: when signed in (signin.html), points follow the account; this device keeps a synced copy ---- */
+  var SESS = "mcn-account-v1";
+  function accountApi() { var o = null; try { o = localStorage.getItem("mcn-accounts-api"); } catch (e) {} return String(o || (window.ACCOUNTS_CONFIG && ACCOUNTS_CONFIG.apiUrl) || "").trim().replace(/\/+$/, ""); }
+  function session() {
+    try { var x = JSON.parse(localStorage.getItem(SESS) || "null"); if (x && x.token && x.email && (!x.expires || Date.parse(x.expires) > Date.now())) return x; } catch (e) {}
+    return null;
+  }
+  function signedIn() { return !!(accountApi() && session()); }
+  var syncing = false, syncTimer = null;
+  function adopt(r, email) {
+    if (!r || typeof r.points !== "number") return;
+    var pend = (state.pending || []).slice(r._sent || 0);
+    delete r._sent;
+    r.acct = email; r.pending = pend;
+    if (!Array.isArray(r.saved)) r.saved = [];
+    state = r; save();
+    try { load(); } catch (e) {}
+    paint();
+  }
+  function signedOut() {
+    try { localStorage.removeItem(SESS); localStorage.removeItem(KEY); } catch (e) {}
+    load(); save(); paint();
+    toast("Signed out of Rewards. Sign in again to see your points.");
+  }
+  function api(method, path, body) {
+    var s = session(), h = { Authorization: "Bearer " + s.token };
+    if (body) h["Content-Type"] = "application/json";
+    return fetch(accountApi() + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, mode: "cors", credentials: "omit", cache: "no-store" })
+      .then(function (r) { if (r.status === 401) { signedOut(); throw new Error("signed out"); } return r.json(); });
+  }
+  // Pull the account's points (moving this device's points in once if it was never synced), and send any queued earnings.
+  function sync() {
+    if (!signedIn() || syncing) return;
+    load();
+    var s = session(), q = quarterFor(today()).id, pend = (state.pending || []).slice(), call;
+    syncing = true;
+    if (pend.length) call = api("POST", "/api/points/earn", { quarterId: q, events: pend });
+    else if (state.acct !== s.email && state.points > 0) call = api("POST", "/api/points/migrate", { quarterId: q, local: state });
+    else call = api("GET", "/api/points/me?quarter=" + encodeURIComponent(q));
+    call.then(function (j) { if (j && j.ok && j.rewards) { load(); j.rewards._sent = pend.length; adopt(j.rewards, s.email); } })
+      .catch(function () { /* offline or server down: keep the device copy, try again later */ })
+      .then(function () { syncing = false; if ((state.pending || []).length > pend.length && signedIn()) queueSync(); });
+  }
+  function queueSync() { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 400); }
+  function queue(kind, arg) {
+    if (!signedIn()) return;
+    if (!Array.isArray(state.pending)) state.pending = [];
+    state.acct = session().email;
+    state.pending.push({ action: kind, ref: arg, day: today() });
+    if (state.pending.length > 25) state.pending = state.pending.slice(-25);
+    save(); queueSync();
+  }
+
   function add(kind, pts, label) {
     state.points += pts;
     state.log.unshift({ t: new Date().toISOString(), a: kind, p: pts, l: label });
@@ -3666,10 +3731,10 @@ var REWARDS_CONFIG = {
     if (kind === "search") {
       var q = String(arg || "").toLowerCase().replace(/\s+/g, " ").trim();
       if (q.length < C.searchMinChars) return 0;
-      if (state.searchQs.indexOf(q) !== -1) return 0;
+      if (state.searchQs.indexOf(q) !== -1 || state.searchQs.indexOf("h:" + hash(q)) !== -1) return 0; // an account copy keeps searches as "h:" + hash
       if (state.searchQs.length >= C.caps.searchPerDay) { maxed("search", C.caps.searchPerDay); return 0; }
       state.searchQs.push(q);
-      add("search", C.points.search, "Search");
+      add("search", C.points.search, "Search"); queue("search", q);
       return C.points.search;
     }
     if (kind === "save") {
@@ -3679,7 +3744,7 @@ var REWARDS_CONFIG = {
         if (state.saveN >= C.caps.savePerDay) { blocked++; continue; }
         state.saved.push(ids[i]); state.saveN++; got++;
       }
-      if (got) add("save", got * C.points.save, got === 1 ? "Saved a spot" : "Saved " + got + " spots");
+      if (got) { add("save", got * C.points.save, got === 1 ? "Saved a spot" : "Saved " + got + " spots"); queue("save", ids); }
       else { save(); if (blocked) maxed("save", C.caps.savePerDay); }
       return got * C.points.save;
     }
@@ -3689,7 +3754,7 @@ var REWARDS_CONFIG = {
       if (state.shareKeys.length >= C.caps.sharePerDay) { maxed("share", C.caps.sharePerDay); return 0; }
       if (state.shareKeys.indexOf(k) !== -1) return 0;
       state.shareKeys.push(k);
-      add("share", C.points.share, "Shared a plan");
+      add("share", C.points.share, "Shared a plan"); queue("share", k);
       return C.points.share;
     }
     return 0;
@@ -3713,7 +3778,7 @@ var REWARDS_CONFIG = {
   }
 
   /* ---- UI ---- */
-  var pill = null, card = null, dlg = null, tst = null, tstTimer = null;
+  var pill = null, card = null, dlg = null, tst = null, tstTimer = null, acctLink = null, join = null;
   function status() {
     var q = quarterFor(today()), d = today(), pts = state.points, need = Math.max(0, C.goal - pts);
     var open = d >= q.claimOpen && d <= q.claimClose;
@@ -3721,7 +3786,7 @@ var REWARDS_CONFIG = {
   }
   function statusLine(st) {
     if (st.ready && st.open) return "You hit " + num(C.goal) + "! Claiming is open through " + fmt(st.q.claimClose) + ".";
-    if (st.ready) return "You hit " + num(C.goal) + "! Claiming opens " + fmt(st.q.claimOpen) + ". Keep this device until then.";
+    if (st.ready) return "You hit " + num(C.goal) + "! Claiming opens " + fmt(st.q.claimOpen) + ". " + (signedIn() ? "Your points are saved to your account." : "Keep this device until then.");
     if (st.open) return "Claiming is open through " + fmt(st.q.claimClose) + ". You need " + num(st.need) + " more points.";
     return num(st.need) + " points to go. This quarter ends " + fmt(st.q.end) + "; claiming opens " + fmt(st.q.claimOpen) + ".";
   }
@@ -3735,6 +3800,9 @@ var REWARDS_CONFIG = {
       pill.setAttribute("aria-haspopup", "dialog");
       pill.addEventListener("click", function () { openSheet(pill); });
       row.appendChild(pill);
+      acctLink = document.createElement("a");
+      acctLink.id = "mcn-acct-link"; acctLink.className = "mcn-acct-link"; acctLink.href = "signin.html";
+      row.appendChild(acctLink);
     }
     var wrap = document.querySelector(".wrap");
     if (wrap && !document.getElementById("rewards")) {
@@ -3750,6 +3818,16 @@ var REWARDS_CONFIG = {
       else { var fb = document.getElementById("feedback-home"); if (fb) wrap.insertBefore(card, fb); else wrap.appendChild(card); }
       card.querySelector(".mcn-rw-more").addEventListener("click", function (e) { openSheet(e.currentTarget); });
       card.querySelector(".mcn-rw-claim").addEventListener("click", claim);
+      join = document.createElement("div");
+      join.className = "mcn-rw-join"; join.id = "mcn-rw-join";
+      join.innerHTML = '<p><b>Join Rewards</b> \u00b7 Optional free account so your points follow you to any phone or computer.</p>' +
+        '<a class="mcn-rw-joinbtn" href="signin.html?mode=signup">Join Rewards</a>' +
+        '<button type="button" class="mcn-rw-joinx" aria-label="Dismiss Join Rewards">\u00d7</button>';
+      join.querySelector(".mcn-rw-joinx").addEventListener("click", function () {
+        try { localStorage.setItem("mcn-join-dismissed", "1"); } catch (e) {}
+        join.hidden = true;
+      });
+      card.appendChild(join);
     }
     tst = document.createElement("div");
     tst.className = "mcn-rw-toast"; tst.id = "mcn-rw-toast";
@@ -3770,6 +3848,13 @@ var REWARDS_CONFIG = {
       card.querySelector(".mcn-rw-line").innerHTML = "Earn points when you search, save and share. <b>" + num(C.goal) + " points = a " + C.reward + "</b>. " + statusLine(st);
       card.querySelector(".mcn-rw-claim").hidden = !(st.ready && st.open);
     }
+    var inNow = signedIn();
+    if (acctLink) {
+      acctLink.textContent = inNow ? "Account" : "Sign in";
+      acctLink.href = inNow ? "profile.html" : "signin.html";
+      acctLink.setAttribute("aria-label", inNow ? "Signed in as " + session().email + ". Rewards account" : "Sign in to Magic City Rewards (optional)");
+    }
+    if (join) { var off = false; try { off = localStorage.getItem("mcn-join-dismissed") === "1"; } catch (e) {} join.hidden = inNow || off; }
     if (dlg && dlg.open) fillSheet();
   }
   function toast(msg) {
@@ -3810,13 +3895,17 @@ var REWARDS_CONFIG = {
       '<p class="mcn-rw-p">Reach <b>' + num(C.goal) + ' points</b> in one quarter to claim a <b>' + C.reward + '</b>. There are 4 payout windows a year. <b>Points reset to zero when each quarter ends</b>, whether or not you claim, and don\u2019t carry over.</p>' +
       '<ul class="mcn-rw-dates">' + rows + '</ul>' +
       '<h3>Good to know</h3>' +
-      '<p class="mcn-rw-p">Points are stored on this device only. Clearing your browser data, deleting the Home Screen app or switching phones or browsers loses them. Rewards are a thank-you; every feature on the site stays free.</p>' +
+      (signedIn()
+        ? '<p class="mcn-rw-p">You\u2019re signed in as <b>' + session().email.replace(/[<>&"]/g, "") + '</b>, so your points are saved to your account and follow you to any device where you sign in. <a href="profile.html">Your profile</a></p>'
+        : '<p class="mcn-rw-p">Points are stored on this device unless you sign in. Clearing your browser data, deleting the Home Screen app or switching phones or browsers loses them. <a href="signin.html?mode=signup">Join Rewards</a> with an optional free account so your points follow you.</p>') +
+      '<p class="mcn-rw-p">Rewards are a thank-you; every feature on the site stays free, with or without an account.</p>' +
       (log ? '<h3>Recent points</h3><ul class="mcn-rw-log">' + log + '</ul>' : "") +
       '<h3>Terms</h3><ul class="mcn-rw-terms">' +
         '<li>No purchase necessary. Open to legal US residents 18 and older.</li>' +
         '<li>One reward per person per quarter. Claims are reviewed and verified before any gift card is sent, and we may ask you questions to confirm a claim.</li>' +
         '<li>Magic City Nights may verify, adjust or void points or claims that look automated, duplicated or otherwise suspicious.</li>' +
         '<li>Points have no cash value and can\u2019t be sold or transferred. Magic City Nights may change, pause or end the program at any time.</li>' +
+        '<li>Accounts are optional. Without one, points stay on this device. When you sign in, this device\u2019s points for the current quarter move into your account once, within the daily limits, and then follow your account. One account per person.</li>' +
         '<li>Amazon is not a sponsor of this program.</li>' +
         '<li>See our <a href="privacy.html#rewards">Privacy Policy</a> for how rewards info is handled.</li>' +
       '</ul>' +
@@ -3855,7 +3944,7 @@ var REWARDS_CONFIG = {
       "Hi Magic City Nights,", "",
       "I'd like to claim the " + C.reward + " for this quarter.", "",
       "Quarter: " + range(q.start, q.end),
-      "Points on my device: " + num(state.points),
+      (signedIn() ? "Points on my Rewards account (" + session().email + "): " : "Points on my device: ") + num(state.points),
       "Claim code: " + state.code,
       "Points since: " + fmt(state.started),
       "Claim date: " + fmt(today()), "",
@@ -3865,6 +3954,7 @@ var REWARDS_CONFIG = {
       "I confirm I'm a US resident, 18 or older, and this is my only claim this quarter. I understand claims are reviewed and verified before payout.", ""
     ].join("\n");
     state.claimStarted = today(); save();
+    if (signedIn()) api("POST", "/api/points/claim", { quarterId: q.id }).catch(function () {}); // logs the claim on the account; the email is still the claim
     var a = document.createElement("a");
     a.href = "mailto:" + C.claimEmail + "?subject=" + encodeURIComponent("Rewards claim " + q.id + " \u00b7 " + state.code) + "&body=" + encodeURIComponent(body);
     a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
@@ -3873,10 +3963,10 @@ var REWARDS_CONFIG = {
 
   load(); save();
   window.mcnRewards = { earn: earn, state: function () { return load(); }, quarter: function () { return quarterFor(today()); }, open: openSheet, config: C };
-  function start() { mount(); hookSearch(); }
+  function start() { mount(); hookSearch(); sync(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  window.addEventListener("storage", function (e) { if (e.key === KEY) { load(); paint(); } });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); paint(); } });
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === SESS) { load(); paint(); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); paint(); sync(); } });
 })();
 </script>
 </body></html>
