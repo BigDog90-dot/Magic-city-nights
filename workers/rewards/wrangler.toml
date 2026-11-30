@@ -1,0 +1,39 @@
+# Magic City Nights optional accounts + Magic City Rewards points: Cloudflare Workers FREE plan (Workers + KV + D1).
+# Spec: docs/points-system.md section 1. Deploy steps: README.md in this folder.
+name = "mcn-rewards"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Accounts, sessions and rate-limit counters (always KV).
+# Run `npx wrangler kv namespace create ACCOUNTS` and paste the id it prints below.
+[[kv_namespaces]]
+binding = "ACCOUNTS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Points ledger (recommended). Run `npx wrangler d1 create mcn-points`, paste the id below, then apply schema.sql:
+#   npx wrangler d1 execute mcn-points --remote --file=schema.sql
+# To launch on KV instead (no D1): delete this block, or set POINTS_STORE = "kv" below.
+[[d1_databases]]
+binding = "POINTS"
+database_name = "mcn-points"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+TIMEZONE = "America/Chicago"
+# "d1" (default when POINTS is bound) or "kv".
+POINTS_STORE = ""
+# Extra comma-separated origins allowed to call the API. https://magiccitynights.com and https://www.magiccitynights.com are built in.
+ALLOWED_ORIGINS = ""
+# PBKDF2-SHA256 iterations for NEW passwords (10000-100000; default 100000). Existing passwords keep their own count.
+# Measured ~14 ms CPU per hash at 100000 on a desktop CPU; the free plan allows 10 ms CPU per request. See README.
+PBKDF2_ITERATIONS = ""
+# Optional JSON override of the rules in src/points.js (DEFAULT_RULES). Leave blank for the defaults, which match
+# REWARDS_CONFIG in index.html. If you change points or caps there, put the same numbers here, e.g.
+# REWARDS_RULES = '{"points":{"search":5,"save":10,"share":25},"caps":{"searchPerDay":5,"savePerDay":5,"sharePerDay":1}}'
+# "proposed" amounts (newsletter_open 10, event_checkin 50, referral 100) are NOT approved; they only prefill the admin page.
+# "checkinEnabled": true turns on member check-in codes, only after Houston approves check-in points.
+REWARDS_RULES = ""
+
+# Secret (set with `npx wrangler secret put ADMIN_TOKEN`, never committed):
+#   ADMIN_TOKEN - long random password (16+ characters) for admin.html and every /admin/* route
