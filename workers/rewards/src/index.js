@@ -2,11 +2,12 @@
    Spec: docs/points-system.md section 1 (implementation contract).
      Identity  : email + password accounts and sessions in KV (accounts.js).
      Points    : append-only ledger keyed by account uid, in D1 (binding POINTS) or KV, behind one interface (points-store.js).
-     Rules     : points.js (site actions search/save/share live; newsletter_open/event_checkin/referral/share_post PROPOSED,
-                 admin awards only).
+     Rules     : points.js (site actions search/save/share live; referral live: 25 to each side at signup with a referral
+                 link; newsletter_open/event_checkin/share_post PROPOSED, admin awards only).
 
    Member routes (JSON; "Authorization: Bearer <session token>" except signup/login):
-     POST /api/accounts/signup  { email, password, quarterId?, ref?, first_name? } -> { ok, email, token, expires, member, rewards }
+     POST /api/accounts/signup  { email, password, quarterId?, ref?, referral_code?, first_name? } -> { ok, email, token, expires, member, rewards, referral }
+                                ref = the referral code from the link they came in on; referral_code = this device's own code to keep
      POST /api/accounts/login   { email, password, quarterId? }                     -> { ok, email, token, expires, member, rewards }
      POST /api/accounts/logout
      GET  /api/points/me        ?quarter=YYYY-MM   (aliases: /api/accounts/me, /api/rewards)
@@ -25,7 +26,7 @@
 import { allowedOrigin, corsHeaders, json, fail, readJson, timingSafeEqual, normalizeEmail, validateCredentials, hashPassword, verifyPassword, pbkdf2Iterations, b64url, randomBytes, randomCode, EMAIL_RE, LIMITS } from "./util.js";
 import { makeAccountStore } from "./accounts.js";
 import { makePointsStore } from "./points-store.js";
-import { rules, localDate, pickQuarter, ensureMember, earn, migrateDevice, validateAward, award, memberView, claim, checkin } from "./points.js";
+import { rules, localDate, pickQuarter, ensureMember, earn, migrateDevice, validateAward, award, memberView, claim, checkin, creditReferral, referralView } from "./points.js";
 
 const STATUSES = ["active", "held", "banned"];
 const REDEMPTION_STATUSES = ["requested", "approved", "sent", "denied"];
@@ -63,10 +64,13 @@ export default {
         const user = { uid: b64url(randomBytes(12)), email, created: new Date().toISOString(), ...(await hashPassword(b.password, null, pbkdf2Iterations(env))) };
         await acc.putUser(user);
         const referrer = typeof b.ref === "string" && b.ref ? await ps.getMemberByReferral(b.ref.trim().toUpperCase().slice(0, 12)) : null;
-        const m = await ensureMember(ps, user, { first_name: typeof b.first_name === "string" ? b.first_name.trim().slice(0, 40) : null, referred_by: referrer ? referrer.uid : null });
+        const okRef = referrer && referrer.email !== email && referrer.status === "active" ? referrer : null;
+        const m = await ensureMember(ps, user, { first_name: typeof b.first_name === "string" ? b.first_name.trim().slice(0, 40) : null, referred_by: okRef ? okRef.uid : null, referral_code: typeof b.referral_code === "string" ? b.referral_code.trim().toUpperCase() : "" });
+        const sq = pickQuarter(b.quarterId, day);
+        const credit = okRef ? await creditReferral(ps, okRef, m, R, sq, day) : { referee: 0, referrer: 0, reason: referrer ? (referrer.email === email ? "self" : "referrer-not-active") : (b.ref ? "unknown-code" : "none") };
         const sess = await acc.createSession(user);
-        const v = await memberView(ps, m, R, pickQuarter(b.quarterId, day), day);
-        return ok({ email, ...sess, member: v, rewards: v.rewards }, 201);
+        const v = await memberView(ps, m, R, sq, day);
+        return ok({ email, ...sess, member: v, rewards: v.rewards, referral: { gained: credit.referee, referrer_credited: credit.referrer > 0, reason: credit.reason } }, 201);
       }
       if (request.method === "POST" && path === "/api/accounts/login") {
         const b = await readJson(request), email = normalizeEmail(b.email), slow = { "Retry-After": String(LIMITS.windowLogin) };
@@ -137,7 +141,10 @@ export default {
         if (request.method === "GET" && path === "/admin/points/member") {
           const m = await byEmail(url.searchParams.get("email"));
           if (!m) return no("No account with that email.", 404);
-          return ok({ quarter: q, member: { ...m, email_verified: !!m.email_verified }, balance: await ps.balance(m.uid, q), ledger: (await ps.rows(m.uid, { quarter: q, limit: 500 })), redemptions: await ps.listRedemptions({ uid: m.uid }), proposed: R.proposed });
+          const by = m.referred_by ? await ps.getMember(m.referred_by) : null;
+          const referrals = { ...(await referralView(ps, m, q)), points_each: R.referral.points, perQuarter: R.referral.referralsPerQuarter, referred_by: by ? { email: by.email, referral_code: by.referral_code } : null,
+            people: (await ps.rows(m.uid, { action: "referral", limit: 200 })).filter((r) => r.source === "referral").map((r) => ({ day: r.day, quarter_id: r.quarter_id, points: r.points, note: r.note, voided: !!r.voided, ledger_id: r.id })) };
+          return ok({ quarter: q, member: { ...m, email_verified: !!m.email_verified }, balance: await ps.balance(m.uid, q), ledger: (await ps.rows(m.uid, { quarter: q, limit: 500 })), redemptions: await ps.listRedemptions({ uid: m.uid }), proposed: R.proposed, referrals });
         }
         if (request.method === "GET" && path === "/admin/checkin-codes") return ok({ codes: await ps.listCodes({ active: url.searchParams.get("active") === "1" }) });
         if (request.method === "GET" && path === "/admin/redemptions") return ok({ redemptions: await ps.listRedemptions({ status: url.searchParams.get("status") || "", quarter: url.searchParams.get("quarter") || "" }) });

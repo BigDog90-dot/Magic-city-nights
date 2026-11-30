@@ -10,9 +10,14 @@ export const DEFAULT_RULES = {
   points: { search: 5, save: 10, share: 25 },          // live in v1 (site actions)
   caps: { searchPerDay: 2, savePerDay: 3, sharePerDay: 1 },     // daily max 10 + 30 + 25 = 65
   searchMinChars: 3,
-  // PROPOSED, NOT APPROVED by Houston. Used only as suggested amounts in the admin page; these actions are
-  // manual/admin awards only. Nothing earns them automatically.
-  proposed: { newsletter_open: 10, event_checkin: 50, referral: 100 },
+  // Referral bonus (approved by Houston): when a new member signs up with someone's referral link, BOTH get 25.
+  // One credit per new account, ever. Referral points sit outside the 65-a-day site max. The referrer is paid for at most
+  // referralsPerQuarter new members a quarter (the 5 comes from docs/points-system.md 1.4; HOUSTON DECISION, change here);
+  // the new member always gets theirs.
+  referral: { points: 25, referralsPerQuarter: 5 },
+  // newsletter_open and event_checkin are PROPOSED, NOT APPROVED by Houston: suggested amounts in the admin page only,
+  // manual/admin awards. referral here is only the admin page's suggestion for a manual fix; real referrals pay at signup.
+  proposed: { newsletter_open: 10, event_checkin: 50, referral: 25 },
   // Member self check-in with a door code (POST /api/points/checkin). Off until Houston approves check-in points.
   checkinEnabled: false
 };
@@ -20,7 +25,7 @@ export function rules(env) {
   try {
     if (env && env.REWARDS_RULES) {
       const r = JSON.parse(env.REWARDS_RULES), D = DEFAULT_RULES;
-      return { ...D, ...r, points: { ...D.points, ...(r.points || {}) }, caps: { ...D.caps, ...(r.caps || {}) }, proposed: { ...D.proposed, ...(r.proposed || {}) } };
+      return { ...D, ...r, points: { ...D.points, ...(r.points || {}) }, caps: { ...D.caps, ...(r.caps || {}) }, referral: { ...D.referral, ...(r.referral || {}) }, proposed: { ...D.proposed, ...(r.proposed || {}) } };
     }
   } catch (e) { /* bad JSON: defaults */ }
   return DEFAULT_RULES;
@@ -32,7 +37,7 @@ export const ADMIN_ACTIONS = ["admin_adjust", "newsletter_open", "event_checkin"
 export const ACTION_LABELS = {
   search: "Search", save: "Saved a spot", share: "Shared a plan", migration: "Moved from a device",
   admin_adjust: "Points adjustment", newsletter_open: "Opened the newsletter", event_checkin: "Event check-in",
-  referral: "Referred a friend", share_post: "Shared a Magic City Nights post"
+  referral: "Referred a friend", referral_join: "Joined with a referral link", share_post: "Shared a Magic City Nights post"
 };
 
 /* ---------- dates and quarters (America/Chicago) ---------- */
@@ -62,13 +67,16 @@ export async function claimCodeFor(uid, quarter) {
   return "MCN-" + s.slice(0, 4) + "-" + s.slice(4);
 }
 export function newReferralCode() { return "MCN-" + randomCode(4); }
+export const REFERRAL_RE = /^MCN-[A-Z2-9]{4}$/;
 
 /* ---------- members ---------- */
 export async function ensureMember(ps, user, extra = {}) {
   let m = await ps.getMember(user.uid);
   if (m) return m;
+  // A referral code the site already gave this device (and its owner may have shared) is kept if it's free.
+  const wanted = typeof extra.referral_code === "string" && REFERRAL_RE.test(extra.referral_code) && !(await ps.getMemberByReferral(extra.referral_code)) ? extra.referral_code : "";
   for (let i = 0; i < 5 && !m; i++) {
-    const code = newReferralCode();
+    const code = i === 0 && wanted ? wanted : newReferralCode();
     if (await ps.getMemberByReferral(code)) continue;
     m = await ps.createMember({ uid: user.uid, email: user.email, first_name: extra.first_name, referral_code: code, referred_by: extra.referred_by, created_at: user.created });
   }
@@ -77,6 +85,31 @@ export async function ensureMember(ps, user, extra = {}) {
 
 function row(m, action, points, quarter, day, extra) {
   return { uid: m.uid, email: m.email, action, points, quarter_id: quarter, day, source: "site", ...extra };
+}
+
+/* ---------- referrals: 25 to the new member and 25 to the referrer, once per new account ---------- */
+/** Called once, right after a new account is created with a referral code. Both rows are idempotent on the new uid. */
+export async function creditReferral(ps, referrer, m, R, quarter, day) {
+  const P = R.referral.points, out = { referee: 0, referrer: 0, reason: "" };
+  if (!referrer || !m) return { ...out, reason: "no-referrer" };
+  if (referrer.uid === m.uid || referrer.email === m.email) return { ...out, reason: "self" };
+  if (referrer.status !== "active") return { ...out, reason: "referrer-not-active" };
+  if (m.referred_by !== referrer.uid) return { ...out, reason: "not-referred" };
+  const j = await ps.insert({ uid: m.uid, email: m.email, action: "referral_join", points: P, quarter_id: quarter, day, ref: referrer.referral_code, source: "referral", note: "joined with " + referrer.referral_code + " (" + referrer.email + ")", idem_key: "ref:new:" + m.uid, created_by: "system" });
+  if (j.inserted) out.referee = P;
+  const paid = (await ps.rows(referrer.uid, { quarter, action: "referral", limit: 1000 })).filter((r) => r.source === "referral" && !r.voided && r.points > 0).length;
+  if (paid >= R.referral.referralsPerQuarter) return { ...out, reason: "referrer-quarter-cap" };
+  const k = await ps.insert({ uid: referrer.uid, email: referrer.email, action: "referral", points: P, quarter_id: quarter, day, ref: m.uid, source: "referral", note: "referred " + m.email, idem_key: "ref:by:" + m.uid, created_by: "system" });
+  if (k.inserted) out.referrer = P;
+  return { ...out, reason: "credited" };
+}
+/** Referral totals for the sheet and profile: credited referrals ever, this quarter, and this quarter's referral points. */
+export async function referralView(ps, m, quarter) {
+  const all = (await ps.rows(m.uid, { action: "referral", limit: 1000 })).filter((r) => r.source === "referral" && !r.voided && r.points > 0);
+  const mine = (await ps.rows(m.uid, { action: "referral_join", limit: 5 })).filter((r) => !r.voided && r.points > 0);
+  const inQ = all.filter((r) => r.quarter_id === quarter);
+  const joinQ = mine.filter((r) => r.quarter_id === quarter);
+  return { code: m.referral_code, count: all.length, quarterCount: inQ.length, points: inQ.reduce((s, r) => s + r.points, 0) + joinQ.reduce((s, r) => s + r.points, 0), joinedWithReferral: mine.length > 0 };
 }
 
 /* ---------- site earning: search, save, share (same caps as the site) ---------- */
@@ -138,7 +171,10 @@ export async function migrateDevice(ps, m, local, R, quarter, day) {
   const isToday = local.day === day;
   const lq = isToday ? strs(local.searchQs, 50) : [], lk = isToday ? strs(local.shareKeys, 50) : [];
   const lsN = isToday ? Math.max(0, Math.min(Number(local.saveN) || 0, 50)) : 0;
-  const total = Math.max(0, Math.floor(local.points));
+  // The site gives a referred newcomer 25 on the device when they join the email list from a referral link. If this
+  // account already got its referral bonus at signup, that device bonus doesn't move in a second time.
+  const devRef = Math.max(0, Math.min(Number(local.refBonus) || 0, R.referral.points));
+  const total = Math.max(0, Math.floor(local.points) - (devRef && (await ps.hasIdem("ref:new:" + m.uid)) ? devRef : 0));
   const localToday = lq.length * P.search + lsN * P.save + lk.length * P.share;
   const started = DAY_RE.test(local.started || "") ? local.started : day;
   const earlier = Math.min(Math.max(0, total - localToday), Math.max(0, daysBetween(started, day)) * dayMax(R));
@@ -207,19 +243,20 @@ export async function memberView(ps, m, R, quarter, day) {
   const live = todayRows.filter((r) => !r.voided && r.points > 0);
   const cnt = (a) => live.filter((r) => r.action === a).length;
   const code = await claimCodeFor(m.uid, quarter);
+  const referral = { ...(await referralView(ps, m, quarter)), points_each: R.referral.points, perQuarter: R.referral.referralsPerQuarter };
   return {
     uid: m.uid, email: m.email, first_name: m.first_name || null, quarterId: quarter, balance, goal: R.goal, dayMax: dayMax(R),
     today: { search: cnt("search"), save: cnt("save"), share: cnt("share") },
     recent: recent.filter((r) => r.points !== 0).slice(0, 20).map(publicRow), referral_code: m.referral_code, kit_state: m.kit_state || null,
     email_verified: !!m.email_verified, status: m.status, claim_code: code,
-    claim: claim ? { status: claim.status, created_at: claim.created_at } : null,
+    claim: claim ? { status: claim.status, created_at: claim.created_at } : null, referral,
     // Same shape as the site's on-device state (mcn-rewards-v1), so the site can keep a synced copy.
     rewards: {
       v: 1, quarterId: quarter, points: balance, code, started: String(m.created_at || "").slice(0, 10) || day, day,
       searchQs: live.filter((r) => r.action === "search").map((r) => r.ref), saveN: cnt("save"),
       shareKeys: live.filter((r) => r.action === "share").map((r) => r.ref), saved: qRows.map((r) => r.ref).filter(Boolean),
       log: recent.filter((r) => !r.voided && r.points !== 0).map((r) => ({ t: r.created_at, a: r.action, p: r.points, l: ACTION_LABELS[r.action] || r.action })),
-      claimStarted: claim ? String(claim.created_at).slice(0, 10) : ""
+      claimStarted: claim ? String(claim.created_at).slice(0, 10) : "", referral
     }
   };
 }

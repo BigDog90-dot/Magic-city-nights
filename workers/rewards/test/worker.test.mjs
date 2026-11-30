@@ -3,7 +3,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 import { hashPassword, verifyPassword, validateCredentials, PBKDF2_DEFAULT, LIMITS } from "../src/util.js";
-import { quarterIdFor, pickQuarter, validateAward, DEFAULT_RULES, ADMIN_ACTIONS, localDate, migrateDevice, earn, ensureMember, claimCodeFor } from "../src/points.js";
+import { quarterIdFor, pickQuarter, validateAward, DEFAULT_RULES, ADMIN_ACTIONS, localDate, migrateDevice, earn, ensureMember, claimCodeFor, creditReferral, rules } from "../src/points.js";
 import { D1PointsStore, KVPointsStore } from "../src/points-store.js";
 import { makeD1 } from "./d1-shim.mjs";
 
@@ -54,7 +54,8 @@ test("quarters follow the site (end on the 15th of Jan/Apr/Jul/Oct); a far-off q
 });
 test("award validation: admin actions only, proposed values marked, negative only for admin_adjust, note required", () => {
   assert.deepEqual(ADMIN_ACTIONS, ["admin_adjust", "newsletter_open", "event_checkin", "referral", "share_post"]);
-  assert.deepEqual(DEFAULT_RULES.proposed, { newsletter_open: 10, event_checkin: 50, referral: 100 });
+  assert.deepEqual(DEFAULT_RULES.proposed, { newsletter_open: 10, event_checkin: 50, referral: 25 });
+  assert.deepEqual(DEFAULT_RULES.referral, { points: 25, referralsPerQuarter: 5 });
   assert.equal(DEFAULT_RULES.checkinEnabled, false);
   assert.match(validateAward({ action: "search", points: 5, note: "nope" }), /action must be/);
   assert.match(validateAward({ action: "referral", points: -5, note: "friend" }), /Only admin_adjust/);
@@ -228,6 +229,51 @@ for (const kind of Object.keys(STORES)) describe("points store: " + kind, () => 
     assert.equal((await call(on, "POST", "/api/points/checkin", { code: c.body.code }, T)).status, 409);
     assert.equal((await call(on, "POST", "/api/points/checkin", { code: "NOPE22" }, T)).status, 404);
     assert.equal((await call(env, "GET", "/admin/checkin-codes?active=1", undefined, A)).body.codes[0].uses, 1);
+  });
+
+  test("referrals: 25 to both at signup with a link, once per new account, active referrer only, 5 paid a quarter, outside the daily caps", async () => {
+    const env = mkEnv(kind), a = await signup(env, "host@example.com"), code = a.member.referral_code;
+    assert.equal(a.referral.gained, 0); assert.equal(a.referral.reason, "none");
+    const b = await signup(env, "friend@example.com", { ref: code.toLowerCase() + " " });
+    assert.equal(b.referral.gained, 25); assert.equal(b.referral.referrer_credited, true); assert.equal(b.member.balance, 25);
+    assert.equal(b.member.referral.joinedWithReferral, true); assert.equal(b.member.referral.points, 25); assert.equal(b.rewards.referral.count, 0);
+    let me = (await call(env, "GET", "/api/points/me?quarter=" + Q, undefined, { token: a.token })).body;
+    assert.equal(me.balance, 25); assert.deepEqual([me.referral.count, me.referral.quarterCount, me.referral.points, me.referral.code], [1, 1, 25, code]);
+    assert.deepEqual(me.rewards.referral, me.referral, "the site's synced copy carries the referral totals");
+    assert.ok(me.recent.some((r) => r.action === "referral" && r.label === "Referred a friend" && !("note" in r) && !("ref" in r)), "member view hides who was referred");
+    // once per new account: running the credit again pays nothing
+    const ps = new (kind === "d1" ? D1PointsStore : KVPointsStore)(kind === "d1" ? env.POINTS : env.ACCOUNTS);
+    const am = await ps.getMemberByEmail("host@example.com"), bm = await ps.getMemberByEmail("friend@example.com");
+    assert.deepEqual(await creditReferral(ps, am, bm, rules(env), Q, TODAY), { referee: 0, referrer: 0, reason: "credited" });
+    assert.equal((await creditReferral(ps, am, am, rules(env), Q, TODAY)).reason, "self");
+    assert.equal(await ps.balance(am.uid, Q), 25); assert.equal(await ps.balance(bm.uid, Q), 25);
+    // unknown code and a held referrer: nobody is paid
+    const u = await signup(env, "nocode@example.com", { ref: "MCN-ZZZZ" }); assert.equal(u.referral.gained, 0); assert.equal(u.referral.reason, "unknown-code");
+    await call(env, "POST", "/admin/points/status", { email: "host@example.com", status: "held" }, A);
+    const h = await signup(env, "late@example.com", { ref: code }); assert.equal(h.referral.gained, 0); assert.equal(h.referral.reason, "referrer-not-active"); assert.equal(h.member.balance, 0);
+    await call(env, "POST", "/admin/points/status", { email: "host@example.com", status: "active" }, A);
+    // the referrer is paid for 5 new members a quarter; new members past that still get theirs
+    for (let i = 2; i <= 6; i++) { const x = await signup(env, "f" + i + "@example.com", { ref: code }); assert.equal(x.referral.gained, 25); assert.equal(x.referral.referrer_credited, i <= 5, "friend " + i); }
+    me = (await call(env, "GET", "/api/points/me?quarter=" + Q, undefined, { token: a.token })).body;
+    assert.deepEqual([me.balance, me.referral.count, me.referral.points], [125, 5, 125]);
+    // referral points don't use up the daily site caps
+    const e = await call(env, "POST", "/api/points/earn", { quarterId: Q, events: [{ action: "search", ref: "jazz" }, { action: "search", ref: "tacos" }, { action: "share", ref: "k1" }] }, { token: b.token });
+    assert.equal(e.body.gained, 35); assert.equal(e.body.balance, 60);
+    // a device that already gave its 25 for joining the email list doesn't move that 25 in again
+    const dev = await call(env, "POST", "/api/points/migrate", { quarterId: Q, local: { v: 1, quarterId: Q, points: 25, refBonus: 25, code: "MCN-REFB-ONUS", started: TODAY, day: TODAY, searchQs: [], saveN: 0, shareKeys: [], saved: [] } }, { token: b.token });
+    assert.equal(dev.body.imported, 0, JSON.stringify(dev.body));
+    const fresh = await signup(env, "plain@example.com");
+    const dev2 = await call(env, "POST", "/api/points/migrate", { quarterId: Q, local: { v: 1, quarterId: Q, points: 25, refBonus: 25, code: "MCN-REFB-ONU2", started: localDate(new Date(Date.now() - 86400000)), day: "2000-01-01", searchQs: [], saveN: 0, shareKeys: [], saved: [] } }, { token: fresh.token });
+    assert.equal(dev2.body.imported, 25, "no account referral bonus: the device's 25 moves in like other device points");
+    // a device's own referral code is kept at signup when it's free, so links shared before accounts still work
+    const k = await signup(env, "keeper@example.com", { referral_code: "mcn-k2p9" }); assert.equal(k.member.referral_code, "MCN-K2P9");
+    const k2 = await signup(env, "copycat@example.com", { referral_code: "MCN-K2P9" }); assert.notEqual(k2.member.referral_code, "MCN-K2P9");
+    const viaKept = await signup(env, "viakept@example.com", { ref: "MCN-K2P9" }); assert.equal(viaKept.referral.referrer_credited, true);
+    // admin sees who referred whom
+    const look = (await call(env, "GET", "/admin/points/member?email=host@example.com", undefined, A)).body;
+    assert.equal(look.referrals.count, 5); assert.equal(look.referrals.people.length, 5); assert.ok(look.referrals.people.every((p) => /^referred f?\w*@example\.com$/.test(p.note)));
+    const lb = (await call(env, "GET", "/admin/points/member?email=friend@example.com", undefined, A)).body;
+    assert.deepEqual(lb.referrals.referred_by, { email: "host@example.com", referral_code: code });
   });
 
   test("delete account removes identity, points and claims; its sessions stop working", async () => {
