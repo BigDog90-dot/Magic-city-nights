@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Join Magic City Rewards (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&#38;family=Source+Sans+3:wght@400;600;700;800&#38;display=swap">
+<style>
+:root{--bg:#0B1426;--surface:#16213A;--fg:#F5F1E8;--muted:#A9B0C2;--line:#2A3654;--accent:#D4AF37;--accent-fg:#0B1426;--err:#FF9B8F;color-scheme:dark;
+  --display:"Bodoni Moda",Georgia,"Times New Roman",serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px 40px}
+.wide{max-width:1040px}
+.mock{background:#3a2f0b;color:#f3dd8a;border:1px dashed var(--accent);border-radius:10px;padding:8px 12px;font-size:.85rem;margin:0 0 16px}
+.eyebrow{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0 0 8px}
+h1{font-size:clamp(1.6rem,6vw,2.2rem)}
+h2{font-size:1.2rem}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:800 1rem var(--body);cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 6px}
+input,select{width:100%;min-height:48px;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:16px var(--body)}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0 0}
+.check input{width:22px;min-height:22px;height:22px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.err{color:var(--err);font-size:.88rem;margin:6px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row > *{min-width:0}
+.bar{height:12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.bar > span{display:block;height:100%;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.pill.ok{border-color:#3d6b4a;color:#9fe0b0}
+.pill.warn{border-color:#7a5a1a;color:#f3dd8a}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{flex:1 1 auto;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:700 .95rem var(--body);cursor:pointer;padding:0 14px}
+.tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
+ul.perks{list-style:none;padding:0;margin:14px 0 0}
+ul.perks li{display:flex;gap:10px;margin:0 0 10px}
+ul.perks li span:first-child{color:var(--accent);flex:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="mock">MOCKUP ONLY (docs/mockups). Not linked from the live site and not wired to anything. Perk lines marked PROPOSED need Houston&#8217;s OK.</p>
+  <a href="#" class="home">&#8592; Back to Magic City Nights</a>
+
+  <header style="margin:18px 0 14px">
+    <span class="eyebrow">Magic City Rewards</span>
+    <h1>Earn your way to a <span style="color:var(--accent)">$50 Amazon gift card</span></h1>
+    <p class="muted" style="margin:0">Free and optional. Everything on the site works without an account.</p>
+  </header>
+
+  <section class="card" aria-labelledby="why">
+    <h2 id="why">What you get</h2>
+    <ul class="perks">
+      <li><span aria-hidden="true">&#9733;</span><span><strong>Points follow you</strong>: phone, laptop, any browser.</span></li>
+      <li><span aria-hidden="true">&#9733;</span><span><strong>More ways to earn</strong>: event check-ins and inviting friends.</span></li>
+      <li><span aria-hidden="true">&#9733;</span><span><strong>1,000 points = $50 Amazon gift card</strong>, claimed each quarter. First claims Jan 9&#8211;15, 2027.</span></li>
+      <li><span aria-hidden="true">&#9733;</span><span>Early heads-up on Birmingham events <em class="muted">(PROPOSED)</em></span></li>
+      <li><span aria-hidden="true">&#9733;</span><span>Ticket deals when our partners offer them <em class="muted">(PROPOSED)</em></span></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-label="Join or sign in">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Join</button>
+      <button role="tab" aria-selected="false">Sign in</button>
+    </div>
+    <form novalidate onsubmit="return false">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <p class="err" id="email-err">Enter an email like name@example.com.</p>
+
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="new-password" minlength="8" placeholder="8 or more characters" required>
+      <label class="check"><input type="checkbox"> Show password</label>
+
+      <label for="fn">First name <span class="muted">(optional)</span></label>
+      <input id="fn" type="text" autocomplete="given-name" maxlength="60">
+
+      <label for="ref">Referral code <span class="muted">(optional)</span></label>
+      <input id="ref" type="text" value="MCN-7KQ2" autocapitalize="characters" maxlength="12">
+
+      <label class="check"><input type="checkbox"> <span>Also send me the Magic City Nights newsletter <span class="muted">(weekly-ish, unsubscribe anytime)</span></span></label>
+
+      <div style="margin:18px 0 0"><button class="btn primary full" type="submit">Join Rewards</button></div>
+    </form>
+    <p class="muted" style="font-size:.85rem;margin:14px 0 0">We use your email only for Magic City Rewards, plus the newsletter if you tick the box. We don&#8217;t sell it. <a href="#">Privacy policy</a> &#183; <a href="#">Rewards terms</a></p>
+  </section>
+
+  <p style="text-align:center"><a href="#">Not now, keep browsing &#8594;</a></p>
+</main>
+</body>
+</html>
