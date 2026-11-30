@@ -164,8 +164,8 @@ The first three match `REWARDS_CONFIG` in `index.html` and `DEFAULT_RULES` in `w
 
 | `action` | Points | Cap | `idem_key` | Source | Status |
 |---|---|---|---|---|---|
-| `search` | 5 | 5 per day (distinct, 3+ chars) | `search:<uid>:<day>:<hash(q)>` | site | **Live in v1** |
-| `save` | 10 per spot | 5 spots per day; each spot once per quarter | `save:<uid>:<quarter>:<spotId>` | site | **Live in v1** |
+| `search` | 5 | 2 per day (distinct, 3+ chars) | `search:<uid>:<day>:<hash(q)>` | site | **Live in v1** |
+| `save` | 10 per spot | 3 spots per day; each spot once per quarter | `save:<uid>:<quarter>:<spotId>` | site | **Live in v1** |
 | `share` (sharing a plan or post) | 25 | 1 per day | `share:<uid>:<day>` | site | **Live in v1** |
 | `newsletter_open` | **10 (PROPOSED)** | 1 per day, max 4 per week (**PROPOSED**) | `open:<uid>:<day>` | kit (cron) | New |
 | `event_checkin` | **50 (PROPOSED)** | 1 per event; code must be in its window | `checkin:<uid>:<event_id>` | checkin | New |
@@ -173,7 +173,7 @@ The first three match `REWARDS_CONFIG` in `index.html` and `DEFAULT_RULES` in `w
 | `migration` | whatever `mergeDevice` allows | once per device code | `dev:<deviceCode>` | migration | New table, same rule |
 | `admin_adjust` | any (+/-) | n/a, note required | `admin:<uuid>` | admin | New |
 
-Daily max from site actions stays **100** (25 + 50 + 25). New actions sit outside that cap, so Houston must accept that 1,000 points can come faster (see Open decisions).
+Daily max from site actions is **65** (10 + 30 + 25), about 16 active days to 1,000. New actions sit outside that cap, so Houston must accept that 1,000 points can come faster (see Open decisions).
 
 Balance query:
 
@@ -404,7 +404,7 @@ A static page that asks for `ADMIN_TOKEN` once, keeps it in `sessionStorage` onl
 
 ## 8. Fraud and abuse controls
 
-- **Caps everywhere.** Site actions keep v1 caps (100 a day max). New actions each have a per-day, per-event or per-quarter cap (1.4).
+- **Caps everywhere.** Site actions keep v1 caps (65 a day max). New actions each have a per-day, per-event or per-quarter cap (1.4).
 - **Duplicate-proof writes.** A `UNIQUE idem_key` on every ledger row means retries, double taps and Kit webhook retries can't double-pay.
 - **Server decides points.** The client sends what happened (`action`, `ref`); the Worker looks up the point value. The client never sends a points number, except admin.
 - **Rate limits already in the account Worker:** 20 logins per IP per 15 minutes, 5 failed logins per email per 15 minutes, 5 signups per IP per hour. Add a check-in limit, for example 10 attempts per member per hour (**PROPOSED**).
@@ -420,7 +420,7 @@ A static page that asks for `ADMIN_TOKEN` once, keeps it in `sessionStorage` onl
 ## 9. Open decisions for Houston
 
 1. **Approve the storage choice:** D1 in the account Worker (recommended) vs. launching on KV first and moving later.
-2. **Point values for the new actions** (all PROPOSED): newsletter open 10, event check-in 50, referral 100. Also whether these count toward the 100-a-day max. If they don't, 1,000 points can come faster than about 10 days.
+2. **Point values for the new actions** (all PROPOSED): newsletter open 10, event check-in 50, referral 100. Also whether these count toward the 65-a-day max. If they don't, 1,000 points can come faster than about 16 days.
 3. **Budget:** a cap on gift cards per quarter (for example "first N claims" or a total dollar amount) and what happens if more people qualify. The terms should say it before the Jan 9, 2027 window.
 4. **Legal review:** have someone check the Rewards terms (eligibility such as age and US-only, the right to change or end the program, no cash value, how fraud is handled), and get tax advice on gift card payouts. This doc doesn't give legal or tax advice.
 5. **How he buys and sends the Amazon gift cards** (manual purchase vs. a bulk or rewards service).

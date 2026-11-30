@@ -12,8 +12,8 @@ A Cloudflare Worker (free plan, no runtime dependencies) for the site's optional
 
 | action | points | how it's earned | status |
 |---|---|---|---|
-| `search` | 5 | site, up to 5 different searches a day (the text is stored as a hash) | live (same as on-device v1) |
-| `save` | 10 per spot | site, up to 5 spots a day, each spot once a quarter | live |
+| `search` | 5 | site, up to 2 different searches a day (the text is stored as a hash) | live (same as on-device v1) |
+| `save` | 10 per spot | site, up to 3 spots a day, each spot once a quarter | live |
 | `share` | 25 | site, 1 a day | live |
 | `migration` | what the device had, within the rules below | first sign-in on a device, once per device | live |
 | `admin_adjust` | any, + or − (balance never goes below 0) | admin page only, note required | live |
