@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in &#38; Join Rewards | Magic City Nights</title>
+<meta name="description" content="Optional Magic City Nights account. Sign in so your Magic City Rewards points follow you to any phone or computer.">
+<meta name="theme-color" content="#0B1426">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Magic City Nights">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="canonical" href="https://magiccitynights.com/signin.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,800&#38;family=Source+Sans+3:wght@400;500;700;800&#38;family=Playfair+Display:wght@600;700&#38;display=swap">
+<style>
+:root{--bg:#0B1426;--surface:#16213A;--fg:#F5F1E8;--muted:#A9B0C2;--line:#2A3654;--accent:#D4AF37;--err:#FF9B8F;color-scheme:dark;
+  --display:"Bodoni Moda",Georgia,"Times New Roman",serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.wrap{max-width:460px;margin:0 auto;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none}
+header{text-align:center;margin:6px 0 18px}
+header img{display:block;margin:0 auto 6px;border-radius:14px}
+header .brand{font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;letter-spacing:.05em;margin:0;color:var(--accent)}
+h1{font-family:var(--display);font-size:clamp(1.8rem,7vw,2.3rem);line-height:1.1;margin:4px 0 8px}
+h1 em{color:var(--accent);font-style:italic}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.soon{border-left:3px solid var(--accent);display:grid;gap:4px}
+.soon b{font-family:var(--display);font-size:1.05rem}
+.soon span{color:var(--muted);font-size:.93rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;margin:0 0 16px}
+.tabs button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:var(--body);font-weight:700;font-size:.95rem;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--bg)}
+.field{display:grid;gap:4px;margin:0 0 14px}
+.field label{font-weight:700;font-size:.92rem}
+.field input{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px}
+.field input:focus{border-color:var(--accent);outline:none}
+.field input[aria-invalid="true"]{border-color:var(--err)}
+.field .hint{color:var(--muted);font-size:.82rem}
+.field .err{color:var(--err);font-size:.86rem;font-weight:600;min-height:0}
+.field .err:empty{display:none}
+.show{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;color:var(--muted);font-size:.9rem;min-height:32px}
+.show input{width:18px;height:18px;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.second{background:var(--bg);color:var(--fg);border:1px solid var(--line);font-weight:700}
+.status{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:.92rem;line-height:1.4;background:var(--bg);border:1px solid var(--line)}
+.status:empty{display:none}
+.status.bad{border-color:var(--err);color:var(--err)}
+.status.good{border-color:rgb(212 175 55 / .6);color:var(--fg)}
+.pts{display:flex;align-items:baseline;gap:8px;margin:4px 0 10px}
+.pts b{font-family:var(--display);font-size:2rem;color:var(--accent);line-height:1}
+.pts span{color:var(--muted);font-size:.92rem}
+.acts{display:grid;gap:10px;margin-top:14px}
+.note{color:var(--muted);font-size:.86rem;margin:14px 0 0}
+.note b{color:var(--fg)}
+.perks{margin:0;padding-left:20px;color:var(--muted);font-size:.93rem}
+.perks li{margin:0 0 4px}
+.perks b{color:var(--fg)}
+footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="/">&#8592; Back to Magic City Nights</a>
+  <header>
+    <img src="icons/icon-192.png" width="64" height="64" alt="">
+    <p class="brand">Magic City Nights</p>
+    <h1 id="title">Join <em>Rewards</em></h1>
+    <p class="sub" id="lead">An account is optional. Everything on the site works without one. Sign in so your Magic City Rewards points follow you to any phone or computer.</p>
+  </header>
+
+  <div class="card soon" id="soon" role="status" hidden>
+    <b>Accounts are coming soon.</b>
+    <span>Your points are saved on this device. Keep earning: search, save and share like always.</span>
+  </div>
+
+  <div class="card" id="local-card" hidden>
+    <div class="pts"><b id="local-pts">0</b><span>Rewards points on this device</span></div>
+    <p class="sub" id="local-line" style="font-size:.92rem">When you sign in, they move into your account once, within the daily limits.</p>
+  </div>
+
+  <section class="card" id="form-card" aria-labelledby="title">
+    <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+      <button type="button" role="tab" id="tab-in" aria-selected="true" aria-controls="acct-form">Sign in</button>
+      <button type="button" role="tab" id="tab-up" aria-selected="false" aria-controls="acct-form">Create account</button>
+    </div>
+    <form id="acct-form" role="tabpanel" aria-labelledby="tab-in" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="email-err">
+        <span class="err" id="email-err" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" aria-describedby="password-hint password-err">
+        <span class="hint" id="password-hint">At least 8 characters.</span>
+        <span class="err" id="password-err" aria-live="polite"></span>
+      </div>
+      <div class="field" id="confirm-field" hidden>
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" aria-describedby="confirm-err">
+        <span class="err" id="confirm-err" aria-live="polite"></span>
+      </div>
+      <label class="show"><input type="checkbox" id="showpw"> Show password</label>
+      <button type="submit" class="btn" id="submit">Sign in</button>
+      <p class="status" id="form-status" role="alert"></p>
+    </form>
+    <p class="note" id="privacy-note"><b>Your email is only used for the Magic City Rewards program.</b> It isn&#8217;t added to our newsletter. See our <a href="privacy.html#accounts">Privacy Policy</a>.</p>
+    <p class="note" id="forgot">Forgot your password? Email <a href="mailto:magiccitynightsbhm@gmail.com?subject=Rewards%20account%20help">magiccitynightsbhm@gmail.com</a> from the email on your account.</p>
+  </section>
+
+  <section class="card" id="in-card" aria-labelledby="in-title" hidden>
+    <h2 id="in-title" style="font-family:var(--display);font-size:1.25rem;margin:0 0 6px;color:var(--accent)">You&#8217;re in</h2>
+    <p class="sub" id="in-email" style="color:var(--fg)"></p>
+    <div class="pts"><b id="acct-pts">0</b><span>points on your account this quarter</span></div>
+    <p class="sub" id="in-line" style="font-size:.92rem">Your points now follow your account. Sign in with the same email on any device to keep earning.</p>
+    <div class="acts">
+      <a class="btn" href="profile.html">See your points and history</a>
+      <a class="btn second" href="/#rewards">Back to Magic City Nights</a>
+      <button type="button" class="btn second" id="signout">Sign out</button>
+    </div>
+    <p class="status" id="in-status" role="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="why-title">
+    <h2 id="why-title" style="font-family:var(--display);font-size:1.05rem;margin:0 0 8px">Why sign in?</h2>
+    <ul class="perks">
+      <li><b>Optional.</b> Browse, plan, save and share without an account.</li>
+      <li><b>Points follow you.</b> Without an account, points live on this device only.</li>
+      <li><b>Same rewards.</b> 1,000 points in a quarter = a $50 Amazon gift card. <a href="/#rewards">How Rewards work</a></li>
+    </ul>
+  </section>
+
+  <footer><a href="privacy.html">Privacy Policy</a> &#183; <a href="/">magiccitynights.com</a></footer>
+</div>
+<script data-goatcounter="https://mcn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="accounts-config.js"></script>
+<script>
+/* Optional accounts for Magic City Rewards. The API address is ACCOUNTS_CONFIG.apiUrl in accounts-config.js. */
+(function () {
+  "use strict";
+  var SESS = "mcn-account-v1", RW = "mcn-rewards-v1", OVERRIDE = "mcn-accounts-api";
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function api() { return String(lsGet(OVERRIDE) || (window.ACCOUNTS_CONFIG && ACCOUNTS_CONFIG.apiUrl) || "").trim().replace(/\/+$/, ""); }
+  function session() {
+    try { var s = JSON.parse(lsGet(SESS) || "null"); if (s && s.token && s.email && (!s.expires || Date.parse(s.expires) > Date.now())) return s; } catch (e) {}
+    return null;
+  }
+  function localRw() { try { var s = JSON.parse(lsGet(RW) || "null"); return s && s.v === 1 && typeof s.points === "number" ? s : null; } catch (e) { return null; } }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("acct-form"), email = $("email"), pw = $("password"), confirm = $("confirm"), submit = $("submit"), status = $("form-status");
+  var mode = "in";
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setMode(m) {
+    mode = m;
+    $("tab-in").setAttribute("aria-selected", m === "in" ? "true" : "false");
+    $("tab-up").setAttribute("aria-selected", m === "up" ? "true" : "false");
+    form.setAttribute("aria-labelledby", m === "in" ? "tab-in" : "tab-up");
+    $("confirm-field").hidden = m !== "up";
+    confirm.required = m === "up";
+    pw.setAttribute("autocomplete", m === "up" ? "new-password" : "current-password");
+    submit.textContent = m === "up" ? "Create account" : "Sign in";
+    $("forgot").hidden = m === "up";
+    clearErrors(); status.textContent = ""; status.className = "status";
+  }
+  function fieldErr(input, msg) {
+    var el = $(input.id + "-err");
+    el.textContent = msg || "";
+    if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+  function clearErrors() { fieldErr(email); fieldErr(pw); fieldErr(confirm); }
+  function validate() {
+    clearErrors();
+    var ok = true, first = null;
+    var e = email.value.trim();
+    if (!e) { fieldErr(email, "Enter your email."); ok = false; first = first || email; }
+    else if (!EMAIL_RE.test(e) || e.length > 254) { fieldErr(email, "That doesn\u2019t look like an email. Try name@example.com."); ok = false; first = first || email; }
+    if (!pw.value) { fieldErr(pw, "Enter a password."); ok = false; first = first || pw; }
+    else if (pw.value.length < 8) { fieldErr(pw, "Password must be at least 8 characters."); ok = false; first = first || pw; }
+    if (mode === "up") {
+      if (!confirm.value) { fieldErr(confirm, "Type your password again."); ok = false; first = first || confirm; }
+      else if (confirm.value !== pw.value) { fieldErr(confirm, "Passwords don\u2019t match."); ok = false; first = first || confirm; }
+    }
+    if (first) first.focus();
+    return ok;
+  }
+  function say(el, msg, kind) { el.textContent = msg; el.className = "status" + (kind ? " " + kind : ""); }
+
+  function post(path, body, token) {
+    var h = { "Content-Type": "application/json" };
+    if (token) h.Authorization = "Bearer " + token;
+    return fetch(api() + path, { method: "POST", headers: h, body: JSON.stringify(body || {}), mode: "cors", credentials: "omit" })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
+  }
+  // After signing in: this device's points move into the account once, then the device keeps a synced copy.
+  function adopt(rewards, emailAddr) {
+    if (rewards && rewards.quarterId) { rewards.acct = emailAddr; rewards.pending = []; lsSet(RW, JSON.stringify(rewards)); }
+    else lsDel(RW);
+  }
+
+  function paint() {
+    var on = !!api(), s = session(), loc = localRw();
+    $("soon").hidden = on;
+    var showLocal = !s && loc && !loc.acct && loc.points > 0;
+    $("local-card").hidden = !showLocal;
+    if (showLocal) {
+      $("local-pts").textContent = num(loc.points);
+      $("local-line").textContent = on ? "When you sign in, they move into your account once, within the daily limits." : "They\u2019re saved on this device. When accounts open, signing in will move them into your account.";
+    }
+    $("form-card").hidden = !!(on && s);
+    $("in-card").hidden = !(on && s);
+    if (on && s) {
+      $("title").innerHTML = "You\u2019re <em>signed in</em>";
+      $("lead").textContent = "Your Magic City Rewards points are saved to your account.";
+      $("in-email").textContent = "Signed in as " + s.email;
+      var r = localRw();
+      $("acct-pts").textContent = num(r && r.acct === s.email ? r.points : 0);
+    } else {
+      $("title").innerHTML = "Join <em>Rewards</em>";
+    }
+  }
+
+  $("tab-in").addEventListener("click", function () { setMode("in"); });
+  $("tab-up").addEventListener("click", function () { setMode("up"); });
+  document.querySelector(".tabs").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var next = mode === "in" ? "up" : "in"; setMode(next); $(next === "in" ? "tab-in" : "tab-up").focus(); e.preventDefault(); }
+  });
+  $("showpw").addEventListener("change", function (e) { var t = e.target.checked ? "text" : "password"; pw.type = t; confirm.type = t; });
+  [email, pw, confirm].forEach(function (el) { el.addEventListener("input", function () { if (el.getAttribute("aria-invalid")) fieldErr(el); }); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    say(status, "");
+    if (!validate()) return;
+    if (!api()) { say(status, "Accounts are coming soon. Your points are saved on this device.", "good"); return; }
+    var addr = email.value.trim().toLowerCase(), loc = localRw();
+    submit.disabled = true; submit.textContent = mode === "up" ? "Creating account\u2026" : "Signing in\u2026";
+    post(mode === "up" ? "/api/accounts/signup" : "/api/accounts/login", { email: addr, password: pw.value, quarterId: loc && loc.quarterId })
+      .then(function (j) {
+        if (!j.ok) {
+          if (j.status === 409) { setMode("in"); email.value = addr; }
+          throw new Error(j.error || "Something went wrong. Try again.");
+        }
+        lsSet(SESS, JSON.stringify({ email: j.email, token: j.token, expires: j.expires }));
+        if (loc && !loc.acct && loc.points > 0) {
+          return post("/api/points/migrate", { quarterId: loc.quarterId, local: loc }, j.token).then(function (m) {
+            if (!m.ok) throw new Error(m.error || "Signed in, but your points didn\u2019t sync. Reload to try again.");
+            adopt(m.rewards, j.email);
+            return m.imported;
+          });
+        }
+        adopt(j.rewards, j.email);
+        return 0;
+      })
+      .then(function (moved) {
+        pw.value = ""; confirm.value = "";
+        paint();
+        say($("in-status"), moved > 0 ? num(moved) + " points moved from this device into your account." : "", moved > 0 ? "good" : "");
+        $("in-title").focus && $("in-title").setAttribute("tabindex", "-1");
+        $("in-title").focus();
+      })
+      .catch(function (err) {
+        var msg = err && err.message && !/Failed to fetch|NetworkError|Load failed/i.test(err.message) ? err.message : "Couldn\u2019t reach the Rewards server. Check your connection and try again.";
+        say(status, msg, "bad");
+      })
+      .then(function () { submit.disabled = false; submit.textContent = mode === "up" ? "Create account" : "Sign in"; });
+  });
+
+  $("signout").addEventListener("click", function () {
+    var s = session(), btn = this;
+    btn.disabled = true;
+    var done = function () {
+      lsDel(SESS);
+      lsDel(RW); // the account keeps the points; this device starts a fresh on-device count
+      btn.disabled = false;
+      paint(); setMode("in");
+      say(status, "Signed out. Your points are safe in your account. Sign in again to see them.", "good");
+    };
+    if (s && api()) post("/api/accounts/logout", {}, s.token).then(done, done); else done();
+  });
+
+  if (/[?&]mode=signup\b/.test(location.search)) setMode("up"); else setMode("in");
+  paint();
+  window.addEventListener("storage", function (e) { if (e.key === SESS || e.key === RW) paint(); });
+})();
+</script>
+</body>
+</html>
