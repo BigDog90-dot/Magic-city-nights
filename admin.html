@@ -189,6 +189,10 @@ textarea{min-height:70px;resize:vertical}
     <h2 class="t" style="margin-top:18px">Ledger this quarter</h2>
     <ul class="hist adm" id="ledger"></ul>
     <p class="sub" id="ledger-empty" hidden>No points yet this quarter.</p>
+    <h2 class="t" style="margin-top:18px">Referrals</h2>
+    <p class="sub" id="r-sum"></p>
+    <ul class="hist" id="refs"></ul>
+    <p class="sub" id="refs-empty" hidden>No one has joined with this member&#8217;s link yet.</p>
     <h2 class="t" style="margin-top:18px">Gift card claims</h2>
     <ul class="hist" id="claims"></ul>
     <p class="sub" id="claims-empty" hidden>No claims.</p>
@@ -264,6 +268,14 @@ textarea{min-height:70px;resize:vertical}
     var cl = $("claims"); cl.textContent = "";
     (j.redemptions || []).forEach(function (r) { li(cl, r.points, r.quarter_id + " \u00b7 " + r.reward + " \u00b7 " + r.status + " \u00b7 " + r.claim_code + (r.admin_note ? " \u00b7 " + r.admin_note : ""), when(r.created_at)); });
     $("claims-empty").hidden = (j.redemptions || []).length > 0;
+    var rf = j.referrals || {}, by = rf.referred_by, rl = $("refs"), ppl = rf.people || [];
+    $("r-sum").textContent = "Referred by: " + (by ? by.email + " (" + (by.referral_code || "\u2014") + ")" : "nobody") +
+      " \u00b7 joined with a referral bonus: " + (rf.joinedWithReferral ? "yes" : "no") +
+      " \u00b7 referrals credited: " + (rf.count || 0) + " total, " + (rf.quarterCount || 0) + " this quarter" + (rf.perQuarter ? " (sharer paid for up to " + rf.perQuarter + " a quarter)" : "") +
+      " \u00b7 referral points this quarter: " + (rf.points || 0);
+    rl.textContent = "";
+    ppl.forEach(function (r) { li(rl, r.points, (r.note || "referral") + " \u00b7 " + r.quarter_id + " \u00b7 ledger #" + r.ledger_id + (r.voided ? " \u00b7 VOIDED" : ""), r.day, r.voided ? "void" : ""); });
+    $("refs-empty").hidden = ppl.length > 0;
     prefill();
   }
   function prefill() {

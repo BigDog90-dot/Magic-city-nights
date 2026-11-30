@@ -3561,6 +3561,13 @@ dialog.mcn-rw-dlg p.mcn-rw-p b{color:#F5F1E8}
 dialog.mcn-rw-dlg .mcn-rw-log{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.84rem;color:#A9B0C2}
 dialog.mcn-rw-dlg .mcn-rw-terms{margin:0;padding-left:18px;font-size:.78rem;line-height:1.45;color:#A9B0C2;display:grid;gap:4px}
 dialog.mcn-rw-dlg a{color:#D4AF37}
+dialog.mcn-rw-dlg .mcn-rw-member{font-size:.88rem;color:#A9B0C2}
+dialog.mcn-rw-dlg .mcn-rw-member b{color:#F5F1E8}
+dialog.mcn-rw-dlg .mcn-rw-linkbtn{background:none;border:0;padding:0;margin:0;color:#D4AF37;font:inherit;text-decoration:underline;cursor:pointer}
+dialog.mcn-rw-dlg .mcn-rw-ref{display:grid;gap:8px;background:#0B1426;border:1px solid #2A3654;border-radius:14px;padding:12px;margin:0 0 10px;min-width:0}
+dialog.mcn-rw-dlg .mcn-rw-reflabel{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A9B0C2}
+dialog.mcn-rw-dlg .mcn-rw-reflink{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;color:#F5F1E8;overflow-wrap:anywhere;user-select:all}
+dialog.mcn-rw-dlg .mcn-rw-refbtn{width:100%}
 .mcn-rw-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:1002;max-width:calc(100% - 32px);box-sizing:border-box;background:#0B1426;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:8px 16px;font-family:var(--body);font-size:.9rem;font-weight:800;box-shadow:0 10px 28px rgb(0 0 0 / .5);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcn-rw-toast.mcn-rw-show{opacity:1;transform:translate(-50%,0)}
 .mcn-acct-link{display:inline-flex;align-items:center;min-height:36px;padding:6px 6px;color:#A9B0C2;font-family:var(--body);font-weight:600;font-size:.86rem;line-height:1.2;text-decoration:underline;text-decoration-color:rgb(212 175 55 / .5);text-underline-offset:3px;white-space:nowrap}
@@ -3777,6 +3784,80 @@ var REWARDS_CONFIG = {
     if (res) res.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".q-item")) commitSearch(); });
   }
 
+  /* ---- referrals: a stable code per device (mcn-ref-v1, kept across quarters and account syncs) ----
+     The 25 + 25 bonus is ONLY for becoming a member through a referral link: creating a Rewards account with it (the
+     Rewards server pays both sides), or, while accounts aren't live, joining the email list with the form on this site
+     after arriving from the link (this device gets its 25; checked against the Kit list at claim time). Opening the link
+     or earning points on a device pays nothing. */
+  var RKEY = "mcn-ref-v1", REF_RE = /^MCN-[A-Z2-9]{4}$/, REF_PTS = 25, SITE = "https://magiccitynights.com/";
+  function newRefCode() {
+    var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(4), s = "";
+    try { crypto.getRandomValues(b); } catch (e) { for (var i = 0; i < 4; i++) b[i] = Math.floor(Math.random() * 256); }
+    for (var j = 0; j < 4; j++) s += abc[b[j] % abc.length];
+    return "MCN-" + s;
+  }
+  function refData() {
+    var r = null;
+    try { r = JSON.parse(localStorage.getItem(RKEY) || "null"); } catch (e) {}
+    if (!r || !REF_RE.test(r.code || "")) { r = { v: 1, code: newRefCode(), from: "", fromAt: "", member: "", bonus: "" }; refSave(r); }
+    return r;
+  }
+  function refSave(r) { try { localStorage.setItem(RKEY, JSON.stringify(r)); } catch (e) {} }
+  function acctRef() { return state && state.referral && REF_RE.test(state.referral.code || "") ? state.referral : null; }
+  function myRefCode() { var a = signedIn() && acctRef(); return a ? a.code : refData().code; }
+  function refLink() { return SITE + "?ref=" + myRefCode(); }
+  // Arriving with ?ref=CODE: remember it (first link wins) so joining can credit it. Your own code is ignored.
+  function readRefParam() {
+    var raw = "";
+    try { raw = new URLSearchParams(location.search).get("ref") || ""; } catch (e) {}
+    if (!raw) return;
+    try { var u = new URL(location.href); u.searchParams.delete("ref"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    var c = raw.trim().toUpperCase(), r = refData(), a = acctRef();
+    if (!REF_RE.test(c)) return;
+    if (c === r.code || (a && c === a.code)) { toast("That\u2019s your own referral link. Share it with friends instead."); return; }
+    if (r.from || r.bonus || r.member || signedIn()) return; // already referred, or already a member: links can't add a referral later
+    r.from = c; r.fromAt = today(); refSave(r);
+    toast("Welcome! Become a member to get your " + REF_PTS + " bonus points.");
+  }
+  // Device mode "member": the site's email signup form (Kit) finished with its success message. The 25 is paid once.
+  function onListJoined() {
+    var r = refData();
+    if (!r.member) { r.member = today(); refSave(r); }
+    if (r.from && !r.bonus && !signedIn()) {
+      r.bonus = today(); refSave(r);
+      load(); state.refBonus = REF_PTS; add("referral", REF_PTS, "Referral bonus");
+    }
+    paint();
+  }
+  function hookListSignup() {
+    var box = document.getElementById("signup"); if (!box) return;
+    var sent = false, done = false;
+    box.addEventListener("submit", function (e) { if (e.target && e.target.closest && e.target.closest("form")) sent = true; }, true);
+    var check = function () {
+      if (!sent || done) return;
+      var ok = box.querySelector(".formkit-alert-success, [data-element=\"success\"]");
+      if (ok && ok.textContent.trim()) { done = true; onListJoined(); }
+    };
+    new MutationObserver(check).observe(box, { childList: true, subtree: true, characterData: true });
+  }
+  function shareRefLink() {
+    var url = refLink(), text = "Plan your Birmingham night with Magic City Nights. Join with my link and we both get " + REF_PTS + " bonus Rewards points:";
+    var copied = function () { toast("Referral link copied"); }, failed = function () { toast("Copy this link: " + url); };
+    var copy = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, failed);
+      else failed();
+    };
+    if (navigator.share) navigator.share({ title: "Magic City Nights", text: text, url: url }).then(function () { toast("Referral link shared"); }, function (e) { if (!e || e.name !== "AbortError") copy(); });
+    else copy();
+  }
+  function goJoinList() {
+    if (dlg && dlg.open) dlg.close();
+    var box = document.getElementById("signup");
+    if (!box) return;
+    box.scrollIntoView({ block: "center" });
+    setTimeout(function () { var i = box.querySelector("input[name=\"email_address\"]"); if (i) try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } }, 60); // after the dialog hands focus back
+  }
+
   /* ---- UI ---- */
   var pill = null, card = null, dlg = null, tst = null, tstTimer = null, acctLink = null, join = null;
   function status() {
@@ -3866,6 +3947,29 @@ var REWARDS_CONFIG = {
     clearTimeout(tstTimer);
     tstTimer = setTimeout(function () { tst.classList.remove("mcn-rw-show"); }, 2400);
   }
+  function refCap() { var a = acctRef(); return a && a.perQuarter ? a.perQuarter : 5; }
+  function esc2(t) { return String(t).replace(/[<>&"]/g, ""); }
+  function memberLine() {
+    if (signedIn()) return "You\u2019re a member: signed in as " + esc2(session().email) + ".";
+    var r = refData();
+    if (r.member) return "You joined the email list from this device on " + fmt(r.member) + ". At claim time we check your email against the list.";
+    return accountApi()
+      ? 'Become a member: <a href="signin.html?mode=signup">create a free Rewards account</a>.'
+      : 'Become a member: <button type="button" class="mcn-rw-linkbtn" data-rw-join>join the Magic City Nights email list</button> (Rewards accounts are coming soon).';
+  }
+  function refSection() {
+    var a = signedIn() && acctRef(), r = refData(), link = refLink();
+    var stats = a
+      ? '<p class="mcn-rw-p"><b>' + num(a.count || 0) + '</b> referral' + (a.count === 1 ? "" : "s") + ' credited so far \u00b7 <b>' + num(a.quarterCount || 0) + '</b> this quarter \u00b7 <b>+' + num(a.points || 0) + '</b> referral points this quarter.</p>'
+      : '<p class="mcn-rw-p">Your referral count and your ' + REF_PTS + '-point sharer bonuses are tracked on the Magic City Rewards server, which isn\u2019t live yet, so nothing is counted for you here. Keep this device: when accounts open, create your account on it to keep this same link.</p>';
+    var got = (a && a.joinedWithReferral) || r.bonus
+      ? '<p class="mcn-rw-p">You got ' + REF_PTS + ' bonus points for becoming a member from a friend\u2019s link' + (r.bonus && !a ? " on " + fmt(r.bonus) : "") + '.</p>'
+      : r.from && !r.member ? '<p class="mcn-rw-p">You came from a friend\u2019s link (' + esc2(r.from) + '). Become a member to get your ' + REF_PTS + ' bonus points.</p>' : "";
+    return '<h3>Refer a friend</h3>' +
+      '<div class="mcn-rw-ref"><span class="mcn-rw-reflabel">Your referral link</span><code class="mcn-rw-reflink" id="mcn-rw-reflink">' + esc2(link) + '</code>' +
+      '<button type="button" class="mcn-rw-btn mcn-rw-refbtn" id="mcn-rw-refshare">' + (navigator.share ? "Share link" : "Copy link") + '</button></div>' +
+      stats + got;
+  }
   function fillSheet() {
     var st = status(), q = st.q;
     var dayMax = C.points.search * C.caps.searchPerDay + C.points.save * C.caps.savePerDay + C.points.share * C.caps.sharePerDay;
@@ -3877,7 +3981,7 @@ var REWARDS_CONFIG = {
     }).join("");
     var claimBtn = st.ready && st.open
       ? '<button type="button" class="mcn-ios-done mcn-rw-claim" id="mcn-rw-claim">Claim your ' + C.reward + '</button>' +
-        '<p class="mcn-rw-p" style="margin-top:8px">Opens an email to Magic City Nights with your points and claim code. Claims are reviewed and verified before payout. One reward per person per quarter.</p>' +
+        '<p class="mcn-rw-p" style="margin-top:8px">Opens an email to Magic City Nights with your points and claim code. It asks for your member email, which we check against our member list. Claims are reviewed and verified before payout. One reward per person per quarter.</p>' +
         (state.claimStarted ? '<p class="mcn-rw-p" style="margin-top:8px">You started a claim email on ' + fmt(state.claimStarted) + '. Didn\u2019t send it? Tap again.</p>' : "")
       : "";
     dlg.innerHTML = '<button type="button" class="mcn-ios-close" aria-label="Close">\u00d7</button>' +
@@ -3885,12 +3989,15 @@ var REWARDS_CONFIG = {
       '<div class="mcn-rw-big"><b>' + num(state.points) + '</b><span>of ' + num(C.goal) + ' points this quarter</span></div>' +
       '<div class="mcn-rw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + C.goal + '" aria-valuenow="' + Math.min(state.points, C.goal) + '" aria-label="Progress to a ' + C.reward + '"><span style="width:' + st.pct + '%"></span></div>' +
       '<p class="mcn-rw-status' + (st.ready ? " mcn-rw-ok" : "") + '" id="mcn-rw-lead">' + statusLine(st) + '</p>' + claimBtn +
+      '<p class="mcn-rw-status mcn-rw-member" id="mcn-rw-member"><b>Anyone can earn points. Only members can claim a gift card or get referral bonuses.</b> ' + memberLine() + '</p>' +
       '<h3>How to earn</h3><ul class="mcn-rw-earn">' +
         '<li><span class="mcn-rw-pts">+' + C.points.search + '</span><b>Search</b><small>A search that finds a spot or event, when you press Enter, tap a result or pause typing. Up to ' + C.caps.searchPerDay + ' different searches a day.</small></li>' +
         '<li><span class="mcn-rw-pts">+' + C.points.save + '</span><b>Save a spot</b><small>Each spot in a night you keep with Save this night. Each spot earns once per quarter, up to ' + C.caps.savePerDay + ' spots a day.</small></li>' +
+        '<li><span class="mcn-rw-pts">+' + REF_PTS + '</span><b>Refer a friend</b><small>You and your friend each get ' + REF_PTS + ' bonus points when your friend becomes a member through your link. Opening the link alone doesn’t count.</small></li>' +
         '<li><span class="mcn-rw-pts">+' + C.points.share + '</span><b>Share a plan</b><small>Send the invite or copy your plan to text. ' + (C.caps.sharePerDay === 1 ? 'One share a day earns points.' : 'Each plan earns once a day, up to ' + C.caps.sharePerDay + ' shares a day.') + '</small></li>' +
       '</ul>' +
-      '<p class="mcn-rw-p" style="margin-top:8px">Most you can earn in a day: <b>' + num(dayMax) + ' points</b>, so ' + num(C.goal) + ' takes about ' + Math.ceil(C.goal / dayMax) + ' active days.</p>' +
+      '<p class="mcn-rw-p" style="margin-top:8px">Most you can earn in a day: <b>' + num(dayMax) + ' points</b>, so ' + num(C.goal) + ' takes about ' + Math.ceil(C.goal / dayMax) + ' active days. Referral bonuses are extra and don’t count toward the daily max.</p>' +
+      refSection() +
       '<h3>Goal and payouts</h3>' +
       '<p class="mcn-rw-p">Reach <b>' + num(C.goal) + ' points</b> in one quarter to claim a <b>' + C.reward + '</b>. There are 4 payout windows a year. <b>Points reset to zero when each quarter ends</b>, whether or not you claim, and don\u2019t carry over.</p>' +
       '<ul class="mcn-rw-dates">' + rows + '</ul>' +
@@ -3906,6 +4013,10 @@ var REWARDS_CONFIG = {
         '<li>Magic City Nights may verify, adjust or void points or claims that look automated, duplicated or otherwise suspicious.</li>' +
         '<li>Points have no cash value and can\u2019t be sold or transferred. Magic City Nights may change, pause or end the program at any time.</li>' +
         '<li>Accounts are optional. Without one, points stay on this device. When you sign in, this device\u2019s points for the current quarter move into your account once, within the daily limits, and then follow your account. One account per person.</li>' +
+        '<li>Members only: gift cards and referral bonuses are for members. Until Rewards accounts are live, a member is someone whose email is on the Magic City Nights list (joined with the signup form on this site); once accounts are live, it’s someone with a Rewards account. We check your email against our member list before paying a claim. Anyone can earn points.</li>' +
+        '<li>Referrals: you and the person you refer each get ' + REF_PTS + ' bonus points only when that person becomes a member through your unique referral link: by creating a Rewards account with it, or, until accounts are live, by joining the email list on this site after opening it. Clicking or opening the link, or earning points on a device, doesn’t count. While accounts aren’t live, only the new member’s ' + REF_PTS + ' can be added on their device; the sharer’s ' + REF_PTS + ' is paid by the Rewards server once accounts are live and the friend creates an account with the link.</li>' +
+        '<li>Referral limits: one referral credit per new member, ever. No referring yourself, and no duplicate, fake or throwaway emails or accounts. The sharer is paid for up to ' + refCap() + ' new members a quarter; each new member still gets theirs. The person sharing must be a member in good standing.</li>' +
+        '<li>Referral bonus points count toward the ' + num(C.goal) + ' goal, reset to zero each quarter like other points, have no cash value, and are reviewed with the rest of your points when you claim. Magic City Nights may void referral points that look automated, duplicated or fake.</li>' +
         '<li>Amazon is not a sponsor of this program.</li>' +
         '<li>See our <a href="privacy.html#rewards">Privacy Policy</a> for how rewards info is handled.</li>' +
       '</ul>' +
@@ -3914,6 +4025,8 @@ var REWARDS_CONFIG = {
     dlg.querySelector(".mcn-ios-close").addEventListener("click", function () { dlg.close(); });
     dlg.querySelector(".mcn-rw-done").addEventListener("click", function () { dlg.close(); });
     var cb = dlg.querySelector("#mcn-rw-claim"); if (cb) cb.addEventListener("click", claim);
+    var rs = dlg.querySelector("#mcn-rw-refshare"); if (rs) rs.addEventListener("click", shareRefLink);
+    [].forEach.call(dlg.querySelectorAll("[data-rw-join]"), function (b) { b.addEventListener("click", goJoinList); });
   }
   var opener = null;
   function openSheet(from) {
@@ -3948,10 +4061,11 @@ var REWARDS_CONFIG = {
       "Claim code: " + state.code,
       "Points since: " + fmt(state.started),
       "Claim date: " + fmt(today()), "",
+      "Member email (we check it against our member list: the Magic City Nights email list, or your Rewards account):",
       "Name:",
       "Email to send the gift card to:",
       "City and state:", "",
-      "I confirm I'm a US resident, 18 or older, and this is my only claim this quarter. I understand claims are reviewed and verified before payout.", ""
+      "I confirm I'm a US resident, 18 or older, a Magic City Nights member, and this is my only claim this quarter. I understand claims are reviewed and verified before payout.", ""
     ].join("\n");
     state.claimStarted = today(); save();
     if (signedIn()) api("POST", "/api/points/claim", { quarterId: q.id }).catch(function () {}); // logs the claim on the account; the email is still the claim
@@ -3963,9 +4077,9 @@ var REWARDS_CONFIG = {
 
   load(); save();
   window.mcnRewards = { earn: earn, state: function () { return load(); }, quarter: function () { return quarterFor(today()); }, open: openSheet, config: C };
-  function start() { mount(); hookSearch(); sync(); }
+  function start() { mount(); hookSearch(); hookListSignup(); readRefParam(); sync(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === SESS) { load(); paint(); } });
+  window.addEventListener("storage", function (e) { if (e.key === KEY || e.key === SESS || e.key === RKEY) { load(); paint(); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); paint(); sync(); } });
 })();
 </script>

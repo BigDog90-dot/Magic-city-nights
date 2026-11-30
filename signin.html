@@ -150,7 +150,9 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
 /* Optional accounts for Magic City Rewards. The API address is ACCOUNTS_CONFIG.apiUrl in accounts-config.js. */
 (function () {
   "use strict";
-  var SESS = "mcn-account-v1", RW = "mcn-rewards-v1", OVERRIDE = "mcn-accounts-api";
+  var SESS = "mcn-account-v1", RW = "mcn-rewards-v1", OVERRIDE = "mcn-accounts-api", REF = "mcn-ref-v1";
+  function refInfo() { try { var r = JSON.parse(localStorage.getItem(REF) || "null"); return r && typeof r === "object" ? r : null; } catch (e) { return null; } }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -250,13 +252,20 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
     if (!api()) { say(status, "Accounts are coming soon. Your points are saved on this device.", "good"); return; }
     var addr = email.value.trim().toLowerCase(), loc = localRw();
     submit.disabled = true; submit.textContent = mode === "up" ? "Creating account\u2026" : "Signing in\u2026";
-    post(mode === "up" ? "/api/accounts/signup" : "/api/accounts/login", { email: addr, password: pw.value, quarterId: loc && loc.quarterId })
+    var refd = refInfo(), body = { email: addr, password: pw.value, quarterId: loc && loc.quarterId }, refMsg = "";
+    // Signing up is what makes a referral count: send the link's code (if this device came from one) and keep this device's own code.
+    if (mode === "up" && refd) { if (refd.from && !refd.member) body.ref = refd.from; if (/^MCN-[A-Z2-9]{4}$/.test(refd.code || "")) body.referral_code = refd.code; }
+    post(mode === "up" ? "/api/accounts/signup" : "/api/accounts/login", body)
       .then(function (j) {
         if (!j.ok) {
           if (j.status === 409) { setMode("in"); email.value = addr; }
           throw new Error(j.error || "Something went wrong. Try again.");
         }
         lsSet(SESS, JSON.stringify({ email: j.email, token: j.token, expires: j.expires }));
+        if (mode === "up" && refd) {
+          refd.member = refd.member || todayStr(); lsSet(REF, JSON.stringify(refd));
+          if (j.referral && j.referral.gained > 0) refMsg = "You got " + j.referral.gained + " referral bonus points for joining with a friend\u2019s link.";
+        }
         if (loc && !loc.acct && loc.points > 0) {
           return post("/api/points/migrate", { quarterId: loc.quarterId, local: loc }, j.token).then(function (m) {
             if (!m.ok) throw new Error(m.error || "Signed in, but your points didn\u2019t sync. Reload to try again.");
@@ -270,7 +279,8 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
       .then(function (moved) {
         pw.value = ""; confirm.value = "";
         paint();
-        say($("in-status"), moved > 0 ? num(moved) + " points moved from this device into your account." : "", moved > 0 ? "good" : "");
+        var note = (moved > 0 ? num(moved) + " points moved from this device into your account. " : "") + refMsg;
+        say($("in-status"), note.trim(), note.trim() ? "good" : "");
         $("in-title").focus && $("in-title").setAttribute("tabindex", "-1");
         $("in-title").focus();
       })
