@@ -1,0 +1,3 @@
+# wrangler dev / d1 --local state
+.wrangler/
+node_modules/
