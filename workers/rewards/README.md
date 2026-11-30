@@ -19,10 +19,11 @@ A Cloudflare Worker (free plan, no runtime dependencies) for the site's optional
 | `admin_adjust` | any, + or − (balance never goes below 0) | admin page only, note required | live |
 | `newsletter_open` | **10 (PROPOSED)** | admin page only | not approved |
 | `event_checkin` | **50 (PROPOSED)** | admin page only. Member door codes (`/api/points/checkin`) exist but stay **off** until `REWARDS_RULES` has `"checkinEnabled": true` | not approved |
-| `referral` | **100 (PROPOSED)** | admin page only. Sign-up stores who referred whom (`ref`) but pays nothing | not approved |
+| `referral` | 25 to the referrer | sign-up with the referrer's code (`ref`): paid only when the friend **becomes a member** (creates an account), never on a link click. Referrer must be active and not the same email; max 5 paid per quarter (`rules.referral.referralsPerQuarter`, HOUSTON DECISION). Outside the daily caps | live |
+| `referral_join` | 25 to the new member | same sign-up, once per member ever (`ref:new:<uid>`). A device that already added its own 25 (device mode, after the site's email signup form succeeded) has it taken out of the migration, so it isn't paid twice | live |
 | `share_post` | set by admin | admin page only | not approved |
 
-The site can only earn `search`, `save` and `share`. Anything else sent to `/api/points/earn` is ignored. The proposed amounts are in `DEFAULT_RULES.proposed` (`src/points.js`) and only prefill a suggestion in the admin page. The live points and caps must match `REWARDS_CONFIG` in `index.html`; change both together, or override them with the `REWARDS_RULES` var.
+The site can only earn `search`, `save` and `share` through `/api/points/earn`; referral rows are written only by sign-up. Claims and referral bonuses are for members only (`email_verified` is still required to claim). Anything else sent to `/api/points/earn` is ignored. The proposed amounts are in `DEFAULT_RULES.proposed` (`src/points.js`) and only prefill a suggestion in the admin page. The live points and caps must match `REWARDS_CONFIG` in `index.html`; change both together, or override them with the `REWARDS_RULES` var.
 
 **First sign-in on a device** (`/api/points/migrate`): only the current quarter's points move. Today's device activity is held to today's caps along with whatever the account already earned today. Earlier days can't be checked one by one, so they move as one `migration` row, capped at 100 × the days since the device started. A spot saved on both the device and the account only counts once.
 

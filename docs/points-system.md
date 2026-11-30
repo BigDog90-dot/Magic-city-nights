@@ -169,7 +169,8 @@ The first three match `REWARDS_CONFIG` in `index.html` and `DEFAULT_RULES` in `w
 | `share` (sharing a plan or post) | 25 | 1 per day | `share:<uid>:<day>` | site | **Live in v1** |
 | `newsletter_open` | **10 (PROPOSED)** | 1 per day, max 4 per week (**PROPOSED**) | `open:<uid>:<day>` | kit (cron) | New |
 | `event_checkin` | **50 (PROPOSED)** | 1 per event; code must be in its window | `checkin:<uid>:<event_id>` | checkin | New |
-| `referral` | **100 (PROPOSED)** to the referrer | Paid once per new member, after that member's email is verified **and** they've earned 100+ points themselves; max 5 referrals per quarter (**PROPOSED**) | `ref:<referee_uid>` | referral | New |
+| `referral` | **25** to the referrer (approved) | Paid only when someone **becomes a member** through the referrer's unique link (creates an account with `ref`). Not on a click or a visit, and not for earning points on a device. Once per new member, ever. Referrer must be an active member; max 5 paid per quarter (**HOUSTON DECISION**, from 1.4). Outside the 65-a-day max. | `ref:by:<referee_uid>` | referral | **Live** |
+| `referral_join` | **25** to the new member (approved) | Same trigger, once per member, ever. Device mode (no accounts yet): the device adds its own 25 only after the site's email signup form succeeds following a `?ref` visit; checked against the Kit list at claim. The referrer's 25 can't be paid in device mode. | `ref:new:<uid>` | referral | **Live** |
 | `migration` | whatever `mergeDevice` allows | once per device code | `dev:<deviceCode>` | migration | New table, same rule |
 | `admin_adjust` | any (+/-) | n/a, note required | `admin:<uuid>` | admin | New |
 
@@ -305,7 +306,7 @@ Caveat on opens: open tracking depends on a tracking pixel, and some mail apps l
 |---|---|---|
 | Newsletter opens | Houston awards from admin after a broadcast (looks at Kit's broadcast report) | Daily cron: Kit subscriber stats delta → `newsletter_open`. Switch to the `subscriber.email_opened` webhook when Kit ships it. |
 | Event check-ins | Houston creates a code in admin, shows it at the event or on the flyer; member types it on the profile page | Same, plus a QR that opens `magiccitynights.com/?checkin=CODE` (still requires sign-in) |
-| Referrals | Profile shows the member's referral link `magiccitynights.com/?ref=MCN-XXXX`; signup stores `referred_by`; Houston approves in admin | Auto-award when the referee is verified and has 100+ points |
+| Referrals | **Live.** The Rewards sheet shows the member's link `magiccitynights.com/?ref=MCN-XXXX`. A visit only remembers the code on the device (`mcn-ref-v1`, first link wins, own code ignored). The 25 + 25 is paid when the friend becomes a member: at account signup with `ref` (server pays both), or in device mode when the site's Kit form succeeds (device adds the friend's 25 only). Admin shows referred-by, count and people; Houston voids anything suspicious. | Optional: require `email_verified` before referral credit; pass `ref` to Kit once a custom field exists |
 | Sharing posts/plans | Already automatic for signed-in members (`share`, 1 per day). Can't verify that a share was actually posted. | Unchanged |
 
 ---
@@ -409,7 +410,7 @@ A static page that asks for `ADMIN_TOKEN` once, keeps it in `sessionStorage` onl
 - **Server decides points.** The client sends what happened (`action`, `ref`); the Worker looks up the point value. The client never sends a points number, except admin.
 - **Rate limits already in the account Worker:** 20 logins per IP per 15 minutes, 5 failed logins per email per 15 minutes, 5 signups per IP per hour. Add a check-in limit, for example 10 attempts per member per hour (**PROPOSED**).
 - **Check-in codes** expire, can be capped with `max_uses`, and pay once per member per event.
-- **Referrals** pay only after the referee is verified and has earned 100+ points themselves. Block a member referring themselves (same email). Watch for many signups from one IP (already limited), with a max of 5 paid referrals per quarter (**PROPOSED**).
+- **Referrals** (live): 25 to each side only when the referred person becomes a member (account signup with the link; device mode: the site's email signup form succeeds, checked against Kit at claim). Never on a click. Self-referral (same account or email) is blocked, the referrer must be active, one credit per new member ever (`idem_key`), signups per IP are already limited, and the referrer is paid for at most 5 a quarter (**HOUSTON DECISION**). Claims and referral bonuses are members only; Houston checks the member email against the Kit list at claim.
 - **Manual payout review.** Every claim is `requested` until Houston approves it. Admin shows the member's full ledger. One claim per person per quarter (`UNIQUE (uid, quarter_id)`). Members can be put on `held`.
 - **Verified email before payout** (1.6).
 - **Append-only ledger.** Voids are flagged with a note, never deleted, so there's an audit trail.
@@ -420,7 +421,8 @@ A static page that asks for `ADMIN_TOKEN` once, keeps it in `sessionStorage` onl
 ## 9. Open decisions for Houston
 
 1. **Approve the storage choice:** D1 in the account Worker (recommended) vs. launching on KV first and moving later.
-2. **Point values for the new actions** (all PROPOSED): newsletter open 10, event check-in 50, referral 100. Also whether these count toward the 65-a-day max. If they don't, 1,000 points can come faster than about 16 days.
+2. **Point values for the new actions:** referral is approved at 25 to each side and live (outside the 65-a-day max). Still PROPOSED: newsletter open 10, event check-in 50, and whether those count toward the 65-a-day max.
+   - Referral follow-ups: confirm the 5-per-quarter referrer cap; whether to require a verified email before referral credit; how to treat deleted-and-recreated accounts; Kit shows success for an already-subscribed email too, so device-mode bonuses need the claim-time check; optionally add a Kit custom field (none exist today) to store the `ref`.
 3. **Budget:** a cap on gift cards per quarter (for example "first N claims" or a total dollar amount) and what happens if more people qualify. The terms should say it before the Jan 9, 2027 window.
 4. **Legal review:** have someone check the Rewards terms (eligibility such as age and US-only, the right to change or end the program, no cash value, how fraud is handled), and get tax advice on gift card payouts. This doc doesn't give legal or tax advice.
 5. **How he buys and sends the Amazon gift cards** (manual purchase vs. a bulk or rewards service).
