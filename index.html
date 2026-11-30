@@ -1248,14 +1248,17 @@ function roll(){
   render();
 }
 
+// Rewards: a share earns only once it actually went out (share sheet finished or the copy worked). Keyed by the plan, so the same plan earns once a day.
+function earnShare(){ if (window.mcnRewards) mcnRewards.earn("share", planText()); }
 async function copyPlan(){
   const text = planText(); if (!text) return;
-  try { await navigator.clipboard.writeText(text); toast("Copied. Paste it in a text."); }
+  try { await navigator.clipboard.writeText(text); toast("Copied. Paste it in a text."); earnShare(); }
   catch(e) {
     const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
     document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand("copy"); } catch(_) {}
     toast(ok ? "Copied. Paste it in a text." : "Couldn't copy. Use Send the invite to share it.");
+    if (ok) earnShare();
     ta.remove();
   }
 }
@@ -2583,7 +2586,7 @@ function openInvite(){
 }
 function closeInvite(){ const d = $("#invite"); if (d.close) d.close(); else d.removeAttribute("open"); }
 function copyInvite(text){
-  const done = () => { closeInvite(); toast("Invite copied!"); };
+  const done = () => { closeInvite(); toast("Invite copied!"); earnShare(); };
   const fallback = () => {
     const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
     $("#invite").appendChild(ta); ta.select();
@@ -2596,7 +2599,7 @@ function copyInvite(text){
 function sendInvite(){
   const text = inviteText();
   if (navigator.share) {
-    navigator.share({text}).then(closeInvite, e => { if (!e || e.name !== "AbortError") copyInvite(text); });
+    navigator.share({text}).then(() => { closeInvite(); earnShare(); }, e => { if (!e || e.name !== "AbortError") copyInvite(text); });
   } else copyInvite(text);
 }
 $("#invite-form").addEventListener("input", renderInvite);
@@ -2723,8 +2726,9 @@ document.addEventListener("click", async e => {
   if (t.id === "clear-plan") { picks[outing] = {}; locks[outing] = {}; planEvents[outing] = null; render(); return; }
   if (t.id === "save-plan" && (db || local)) {
     const stops = chosenStops().filter(x => x.spot).map(({slot, spot}) => ({slot:slot.id, id:spot.id, name:spot.name}));
-    if (!db) { nights.push({id:newId(), outing, stops, savedAt:new Date().toISOString()}); saveLocal(); renderSaved(); toast("Saved"); return; }
-    try { await db.collection("dates").add({outing, stops, savedAt:new Date().toISOString()}); toast("Saved"); } catch(_) { toast("Couldn't save. Try again."); }
+    const earnSave = () => { if (window.mcnRewards) mcnRewards.earn("save", stops.map(x => x.id)); };
+    if (!db) { nights.push({id:newId(), outing, stops, savedAt:new Date().toISOString()}); saveLocal(); renderSaved(); toast("Saved"); earnSave(); return; }
+    try { await db.collection("dates").add({outing, stops, savedAt:new Date().toISOString()}); toast("Saved"); earnSave(); } catch(_) { toast("Couldn't save. Try again."); }
     return;
   }
   if (t.dataset.del) { removeSpot(t.dataset.del); return; }
@@ -3515,6 +3519,355 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
   window.mcnPush = { on: turnOn, off: turnOff, state: state, configured: configured };
+})();
+</script>
+<style>
+/* Magic City Rewards (v1): points pill, Rewards card, Rewards sheet, "+points" toast */
+.mcn-alerts-row{flex-wrap:wrap;gap:8px}
+.mcn-rw-pill{border-color:#D4AF37;color:#D4AF37;background:#16213A}
+.mcn-rw-pill .mcn-rw-star{font-size:.95rem;line-height:1}
+.mcn-rw-pill.mcn-rw-bump{animation:mcnrwbump .6s ease-out}
+@keyframes mcnrwbump{0%{box-shadow:0 0 0 0 rgb(212 175 55 / .7)}100%{box-shadow:0 0 0 10px rgb(212 175 55 / 0)}}
+.mcn-rw-card{display:grid;gap:10px;margin:6px 0;padding:14px;background:#16213A;color:#F5F1E8;border:1px solid #2A3654;border-left:3px solid #D4AF37;border-radius:16px;font-family:var(--body);min-width:0}
+.mcn-rw-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.mcn-rw-card h2{font-family:var(--display);font-weight:700;font-size:1.05rem;margin:0}
+.mcn-rw-bal{font-weight:800;color:#D4AF37;font-size:.95rem;white-space:nowrap}
+.mcn-rw-bar{height:10px;border-radius:999px;background:#0B1426;border:1px solid #2A3654;overflow:hidden}
+.mcn-rw-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8962E,#D4AF37);border-radius:999px;transition:width .5s ease}
+.mcn-rw-line{margin:0;font-size:.88rem;color:#A9B0C2;line-height:1.4;overflow-wrap:anywhere}
+.mcn-rw-line b{color:#F5F1E8}
+.mcn-rw-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mcn-rw-btn{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#D4AF37;color:#0B1426;font-family:var(--display);font-weight:800;font-size:.9rem;cursor:pointer;flex:1 1 auto}
+.mcn-rw-btn.mcn-rw-2nd{background:#0B1426;color:#F5F1E8;border:1px solid #2A3654;font-weight:700}
+.mcn-rw-btn:focus-visible,.mcn-rw-pill:focus-visible{outline:2px solid #F5F1E8;outline-offset:2px}
+dialog.mcn-rw-dlg .mcn-rw-big{display:flex;align-items:baseline;gap:8px;margin:14px 0 8px}
+dialog.mcn-rw-dlg .mcn-rw-big b{font-family:var(--display);font-size:2rem;color:#D4AF37;line-height:1}
+dialog.mcn-rw-dlg .mcn-rw-big span{color:#A9B0C2;font-size:.9rem}
+dialog.mcn-rw-dlg h3{font-family:var(--display);font-size:1rem;font-weight:700;margin:16px 0 8px;color:#F5F1E8}
+dialog.mcn-rw-dlg .mcn-rw-status{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#0B1426;border:1px solid #2A3654;font-size:.9rem;line-height:1.4}
+dialog.mcn-rw-dlg .mcn-rw-status.mcn-rw-ok{background:#2A2410;border-color:rgb(212 175 55 / .5)}
+dialog.mcn-rw-dlg .mcn-rw-claim{margin-top:10px;width:100%}
+dialog.mcn-rw-dlg .mcn-rw-earn{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+dialog.mcn-rw-dlg .mcn-rw-earn li{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;background:#0B1426;border:1px solid #2A3654;border-radius:14px;padding:10px 12px;font-size:.92rem;line-height:1.35}
+dialog.mcn-rw-dlg .mcn-rw-earn .mcn-rw-pts{grid-row:span 2;min-width:52px;text-align:center;font-family:var(--display);font-weight:800;color:#0B1426;background:#D4AF37;border-radius:999px;padding:4px 8px;font-size:.85rem}
+dialog.mcn-rw-dlg .mcn-rw-earn small{color:#A9B0C2;font-size:.8rem}
+dialog.mcn-rw-dlg .mcn-rw-dates{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.88rem;color:#A9B0C2}
+dialog.mcn-rw-dlg .mcn-rw-dates li{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;border-top:1px solid #2A3654;padding-top:6px}
+dialog.mcn-rw-dlg .mcn-rw-dates li:first-child{border-top:0;padding-top:0}
+dialog.mcn-rw-dlg .mcn-rw-dates li.mcn-rw-now{color:#F5F1E8}
+dialog.mcn-rw-dlg .mcn-rw-dates li.mcn-rw-now b{color:#D4AF37}
+dialog.mcn-rw-dlg p.mcn-rw-p{margin:0 0 8px;font-size:.9rem;line-height:1.45;color:#A9B0C2}
+dialog.mcn-rw-dlg p.mcn-rw-p b{color:#F5F1E8}
+dialog.mcn-rw-dlg .mcn-rw-log{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.84rem;color:#A9B0C2}
+dialog.mcn-rw-dlg .mcn-rw-terms{margin:0;padding-left:18px;font-size:.78rem;line-height:1.45;color:#A9B0C2;display:grid;gap:4px}
+dialog.mcn-rw-dlg a{color:#D4AF37}
+.mcn-rw-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);z-index:1002;max-width:calc(100% - 32px);box-sizing:border-box;background:#0B1426;color:#D4AF37;border:1px solid #D4AF37;border-radius:999px;padding:8px 16px;font-family:var(--body);font-size:.9rem;font-weight:800;box-shadow:0 10px 28px rgb(0 0 0 / .5);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcn-rw-toast.mcn-rw-show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.mcn-rw-toast{transition:none;transform:translate(-50%,0)}.mcn-rw-bar span{transition:none}.mcn-rw-pill.mcn-rw-bump{animation:none}}
+</style>
+<script>
+/* ---------- Magic City Rewards (v1, on-device) ----------
+   Points are stored in this browser only (localStorage "mcn-rewards-v1"). Claims are emailed and checked by hand before any payout.
+   HOUSTON: change dates, point values, caps and the goal here. Dates are Birmingham time (America/Chicago), "YYYY-MM-DD", inclusive.
+   Each quarter: points count from start to end; claims are accepted from claimOpen through claimClose; the day after end, points reset to 0.
+   After the last quarter listed, quarters keep rolling on the same pattern (end on the 15th of Jan/Apr/Jul/Oct, claims open the 9th). */
+var REWARDS_CONFIG = {
+  goal: 1000,
+  reward: "$50 Amazon gift card",
+  claimEmail: "magiccitynightsbhm@gmail.com",
+  points: { search: 5, save: 10, share: 25 },
+  caps: {
+    searchPerDay: 10,  // distinct searches per day that earn (10 x 5 = 50 pts)
+    savePerDay: 5,     // spots per day that earn from Save this night (5 x 10 = 50 pts); each spot earns once per quarter
+    sharePerDay: 3     // shares per day that earn (3 x 25 = 75 pts); each plan earns once per day
+  },
+  searchMinChars: 3,
+  searchIdleMs: 1500,
+  quarters: [
+    { id: "2027-01", start: "2026-11-30", end: "2027-01-15", claimOpen: "2027-01-09", claimClose: "2027-01-15" },
+    { id: "2027-04", start: "2027-01-16", end: "2027-04-15", claimOpen: "2027-04-09", claimClose: "2027-04-15" },
+    { id: "2027-07", start: "2027-04-16", end: "2027-07-15", claimOpen: "2027-07-09", claimClose: "2027-07-15" },
+    { id: "2027-10", start: "2027-07-16", end: "2027-10-15", claimOpen: "2027-10-09", claimClose: "2027-10-15" },
+    { id: "2028-01", start: "2027-10-16", end: "2028-01-15", claimOpen: "2028-01-09", claimClose: "2028-01-15" }
+  ]
+};
+(function () {
+  "use strict";
+  var C = REWARDS_CONFIG, KEY = "mcn-rewards-v1";
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  }
+  function ymd(y, m, d) { var t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() + "-" + pad(t.getUTCMonth() + 1) + "-" + pad(t.getUTCDate()); }
+  function parts(s) { var p = s.split("-"); return [+p[0], +p[1], +p[2]]; }
+  function addDays(s, n) { var p = parts(s); return ymd(p[0], p[1], p[2] + n); }
+  function fmt(s, withYear) { var p = parts(s); return MON[p[1] - 1] + " " + p[2] + (withYear === false ? "" : ", " + p[0]); }
+  function range(a, b) { var pa = parts(a), pb = parts(b); return pa[0] === pb[0] ? fmt(a, false) + " \u2013 " + fmt(b) : fmt(a) + " \u2013 " + fmt(b); }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  // Past the configured list, roll quarters forward: end on the 15th of Jan/Apr/Jul/Oct.
+  function rolled(day) {
+    var last = C.quarters[C.quarters.length - 1], end = last.end, start;
+    while (end < day) {
+      start = addDays(end, 1);
+      var p = parts(end), m = p[1] + 3, y = p[0]; if (m > 12) { m -= 12; y++; }
+      end = ymd(y, m, 15);
+    }
+    var e = parts(end);
+    return { id: e[0] + "-" + pad(e[1]), start: start, end: end, claimOpen: ymd(e[0], e[1], 9), claimClose: end };
+  }
+  function quarterFor(day) {
+    for (var i = 0; i < C.quarters.length; i++) { var q = C.quarters[i]; if (day >= q.start && day <= q.end) return q; }
+    return day < C.quarters[0].start ? C.quarters[0] : rolled(day);
+  }
+  function nextQuarters(q, n) {
+    var out = [q], cur = q;
+    while (out.length < n) { cur = quarterFor(addDays(cur.end, 1)); out.push(cur); }
+    return out;
+  }
+  function code() {
+    var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(8), s = "";
+    try { crypto.getRandomValues(b); } catch (e) { for (var i = 0; i < 8; i++) b[i] = Math.floor(Math.random() * 256); }
+    for (var j = 0; j < 8; j++) s += abc[b[j] % abc.length];
+    return "MCN-" + s.slice(0, 4) + "-" + s.slice(4);
+  }
+  function hash(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function fresh(q) { return { v: 1, quarterId: q.id, points: 0, code: code(), started: today(), day: "", searchQs: [], saveN: 0, shareKeys: [], saved: [], log: [], claimStarted: "" }; }
+  var state;
+  function load() {
+    var q = quarterFor(today()), s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!s || s.v !== 1 || typeof s.points !== "number") s = fresh(q);
+    if (s.quarterId !== q.id) s = fresh(q); // new quarter: back to zero, no banking
+    if (s.day !== today()) { s.day = today(); s.searchQs = []; s.saveN = 0; s.shareKeys = []; }
+    if (!Array.isArray(s.saved)) s.saved = [];
+    if (!Array.isArray(s.log)) s.log = [];
+    state = s;
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function add(kind, pts, label) {
+    state.points += pts;
+    state.log.unshift({ t: new Date().toISOString(), a: kind, p: pts, l: label });
+    if (state.log.length > 30) state.log.length = 30;
+    save();
+    paint();
+    toast("+" + pts + " points \u00b7 " + label);
+    if (pill) { pill.classList.remove("mcn-rw-bump"); void pill.offsetWidth; pill.classList.add("mcn-rw-bump"); }
+  }
+
+  /* ---- earning (called from the site's search box, Save this night, Send the invite and Copy plan) ---- */
+  function earn(kind, arg) {
+    load();
+    if (kind === "search") {
+      var q = String(arg || "").toLowerCase().replace(/\s+/g, " ").trim();
+      if (q.length < C.searchMinChars) return 0;
+      if (state.searchQs.indexOf(q) !== -1 || state.searchQs.length >= C.caps.searchPerDay) return 0;
+      state.searchQs.push(q);
+      add("search", C.points.search, "Search");
+      return C.points.search;
+    }
+    if (kind === "save") {
+      var ids = (Array.isArray(arg) ? arg : [arg]).filter(Boolean), got = 0;
+      for (var i = 0; i < ids.length; i++) {
+        if (state.saved.indexOf(ids[i]) !== -1 || state.saveN >= C.caps.savePerDay) continue;
+        state.saved.push(ids[i]); state.saveN++; got++;
+      }
+      if (got) add("save", got * C.points.save, got === 1 ? "Saved a spot" : "Saved " + got + " spots");
+      else save();
+      return got * C.points.save;
+    }
+    if (kind === "share") {
+      var k = hash(String(arg || ""));
+      if (!arg || state.shareKeys.indexOf(k) !== -1 || state.shareKeys.length >= C.caps.sharePerDay) return 0;
+      state.shareKeys.push(k);
+      add("share", C.points.share, "Shared a plan");
+      return C.points.share;
+    }
+    return 0;
+  }
+
+  /* ---- search: earns only on a committed search (Enter, picking a result, or a pause in typing) that finds something ---- */
+  var idle = null;
+  function commitSearch() {
+    clearTimeout(idle);
+    var box = document.getElementById("q"), res = document.getElementById("q-results");
+    if (!box || !res || !res.querySelector(".q-item")) return;
+    earn("search", box.value);
+  }
+  function hookSearch() {
+    var box = document.getElementById("q"), res = document.getElementById("q-results");
+    if (!box) return;
+    box.addEventListener("input", function () { clearTimeout(idle); if (box.value.trim()) idle = setTimeout(commitSearch, C.searchIdleMs); });
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter") commitSearch(); });
+    if (res) res.addEventListener("pointerdown", function (e) { if (e.target.closest(".q-item")) commitSearch(); });
+    if (res) res.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".q-item")) commitSearch(); });
+  }
+
+  /* ---- UI ---- */
+  var pill = null, card = null, dlg = null, tst = null, tstTimer = null;
+  function status() {
+    var q = quarterFor(today()), d = today(), pts = state.points, need = Math.max(0, C.goal - pts);
+    var open = d >= q.claimOpen && d <= q.claimClose;
+    return { q: q, open: open, ready: pts >= C.goal, need: need, pct: Math.min(100, Math.round(pts / C.goal * 100)) };
+  }
+  function statusLine(st) {
+    if (st.ready && st.open) return "You hit " + num(C.goal) + "! Claiming is open through " + fmt(st.q.claimClose) + ".";
+    if (st.ready) return "You hit " + num(C.goal) + "! Claiming opens " + fmt(st.q.claimOpen) + ". Keep this device until then.";
+    if (st.open) return "Claiming is open through " + fmt(st.q.claimClose) + ". You need " + num(st.need) + " more points.";
+    return num(st.need) + " points to go. This quarter ends " + fmt(st.q.end) + "; claiming opens " + fmt(st.q.claimOpen) + ".";
+  }
+  function mount() {
+    var header = document.querySelector(".wrap > header") || document.querySelector("header");
+    if (header && !document.getElementById("mcn-rw-pill")) {
+      var row = header.querySelector(".mcn-alerts-row");
+      if (!row) { row = document.createElement("div"); row.className = "mcn-alerts-row"; header.appendChild(row); }
+      pill = document.createElement("button");
+      pill.type = "button"; pill.id = "mcn-rw-pill"; pill.className = "mcn-alerts mcn-rw-pill";
+      pill.setAttribute("aria-haspopup", "dialog");
+      pill.addEventListener("click", function () { openSheet(pill); });
+      row.appendChild(pill);
+    }
+    var wrap = document.querySelector(".wrap");
+    if (wrap && !document.getElementById("rewards")) {
+      card = document.createElement("section");
+      card.className = "mcn-rw-card"; card.id = "rewards"; card.setAttribute("aria-labelledby", "mcn-rw-h");
+      card.innerHTML = '<div class="mcn-rw-top"><h2 id="mcn-rw-h">\u2b50 Magic City Rewards</h2><span class="mcn-rw-bal"></span></div>' +
+        '<div class="mcn-rw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + C.goal + '" aria-label="Progress to a ' + C.reward + '"><span></span></div>' +
+        '<p class="mcn-rw-line"></p>' +
+        '<div class="mcn-rw-acts"><button type="button" class="mcn-rw-btn mcn-rw-claim" hidden>Claim your ' + C.reward + '</button><button type="button" class="mcn-rw-btn mcn-rw-2nd mcn-rw-more" aria-haspopup="dialog">How Rewards work</button></div>';
+      var alerts = document.getElementById("mcn-alerts-set"), social = wrap.querySelector(":scope > .social");
+      var after = alerts || social;
+      if (after && after.parentNode === wrap) wrap.insertBefore(card, after.nextSibling);
+      else { var fb = document.getElementById("feedback-home"); if (fb) wrap.insertBefore(card, fb); else wrap.appendChild(card); }
+      card.querySelector(".mcn-rw-more").addEventListener("click", function (e) { openSheet(e.currentTarget); });
+      card.querySelector(".mcn-rw-claim").addEventListener("click", claim);
+    }
+    tst = document.createElement("div");
+    tst.className = "mcn-rw-toast"; tst.id = "mcn-rw-toast";
+    tst.setAttribute("role", "status"); tst.setAttribute("aria-live", "polite"); tst.setAttribute("aria-atomic", "true");
+    document.body.appendChild(tst);
+    paint();
+  }
+  function paint() {
+    if (!state) load();
+    var st = status(), pts = state.points;
+    if (pill) {
+      pill.innerHTML = '<span class="mcn-rw-star" aria-hidden="true">\u2b50</span><span>' + num(pts) + ' pts</span>';
+      pill.setAttribute("aria-label", "Rewards: " + num(pts) + " points this quarter. Open Rewards.");
+    }
+    if (card) {
+      card.querySelector(".mcn-rw-bal").textContent = num(pts) + " / " + num(C.goal) + " pts";
+      var bar = card.querySelector(".mcn-rw-bar"); bar.setAttribute("aria-valuenow", Math.min(pts, C.goal)); bar.firstChild.style.width = st.pct + "%";
+      card.querySelector(".mcn-rw-line").innerHTML = "Earn points when you search, save and share. <b>" + num(C.goal) + " points = a " + C.reward + "</b>. " + statusLine(st);
+      card.querySelector(".mcn-rw-claim").hidden = !(st.ready && st.open);
+    }
+    if (dlg && dlg.open) fillSheet();
+  }
+  function toast(msg) {
+    if (!tst) return;
+    var host = document.querySelector("dialog[open]") || document.body;
+    if (tst.parentNode !== host) host.appendChild(tst);
+    tst.textContent = msg;
+    tst.classList.add("mcn-rw-show");
+    clearTimeout(tstTimer);
+    tstTimer = setTimeout(function () { tst.classList.remove("mcn-rw-show"); }, 2400);
+  }
+  function fillSheet() {
+    var st = status(), q = st.q;
+    var rows = nextQuarters(q, 4).map(function (x, i) {
+      return '<li class="' + (i === 0 ? "mcn-rw-now" : "") + '"><span>' + (i === 0 ? "<b>This quarter</b> " : "") + range(x.start, x.end) + '</span><span>Claim ' + range(x.claimOpen, x.claimClose) + '</span></li>';
+    }).join("");
+    var log = state.log.slice(0, 5).map(function (e) {
+      var t = new Date(e.t); return '<li>+' + e.p + ' \u00b7 ' + e.l + ' \u00b7 ' + MON[t.getMonth()] + ' ' + t.getDate() + '</li>';
+    }).join("");
+    var claimBtn = st.ready && st.open
+      ? '<button type="button" class="mcn-ios-done mcn-rw-claim" id="mcn-rw-claim">Claim your ' + C.reward + '</button>' +
+        '<p class="mcn-rw-p" style="margin-top:8px">Opens an email to Magic City Nights with your points and claim code. Claims are reviewed and verified before payout. One reward per person per quarter.</p>' +
+        (state.claimStarted ? '<p class="mcn-rw-p" style="margin-top:8px">You started a claim email on ' + fmt(state.claimStarted) + '. Didn\u2019t send it? Tap again.</p>' : "")
+      : "";
+    dlg.innerHTML = '<button type="button" class="mcn-ios-close" aria-label="Close">\u00d7</button>' +
+      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt=""><h2 id="mcn-rw-title">Magic City <em>Rewards</em></h2></div>' +
+      '<div class="mcn-rw-big"><b>' + num(state.points) + '</b><span>of ' + num(C.goal) + ' points this quarter</span></div>' +
+      '<div class="mcn-rw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + C.goal + '" aria-valuenow="' + Math.min(state.points, C.goal) + '" aria-label="Progress to a ' + C.reward + '"><span style="width:' + st.pct + '%"></span></div>' +
+      '<p class="mcn-rw-status' + (st.ready ? " mcn-rw-ok" : "") + '" id="mcn-rw-lead">' + statusLine(st) + '</p>' + claimBtn +
+      '<h3>How to earn</h3><ul class="mcn-rw-earn">' +
+        '<li><span class="mcn-rw-pts">+' + C.points.search + '</span><b>Search</b><small>A search that finds a spot or event, when you press Enter, tap a result or pause typing. Up to ' + C.caps.searchPerDay + ' different searches a day.</small></li>' +
+        '<li><span class="mcn-rw-pts">+' + C.points.save + '</span><b>Save a spot</b><small>Each spot in a night you keep with Save this night. Each spot earns once per quarter, up to ' + C.caps.savePerDay + ' spots a day.</small></li>' +
+        '<li><span class="mcn-rw-pts">+' + C.points.share + '</span><b>Share a plan</b><small>Send the invite or copy your plan to text. Each plan earns once a day, up to ' + C.caps.sharePerDay + ' shares a day.</small></li>' +
+      '</ul>' +
+      '<h3>Goal and payouts</h3>' +
+      '<p class="mcn-rw-p">Reach <b>' + num(C.goal) + ' points</b> in one quarter to claim a <b>' + C.reward + '</b>. There are 4 payout windows a year. <b>Points reset to zero when each quarter ends</b>, whether or not you claim, and don\u2019t carry over.</p>' +
+      '<ul class="mcn-rw-dates">' + rows + '</ul>' +
+      '<h3>Good to know</h3>' +
+      '<p class="mcn-rw-p">Points are stored on this device only. Clearing your browser data, deleting the Home Screen app or switching phones or browsers loses them. Rewards are a thank-you; every feature on the site stays free.</p>' +
+      (log ? '<h3>Recent points</h3><ul class="mcn-rw-log">' + log + '</ul>' : "") +
+      '<h3>Terms</h3><ul class="mcn-rw-terms">' +
+        '<li>No purchase necessary. Open to legal US residents 18 and older.</li>' +
+        '<li>One reward per person per quarter. Claims are reviewed and verified before any gift card is sent, and we may ask you questions to confirm a claim.</li>' +
+        '<li>Magic City Nights may verify, adjust or void points or claims that look automated, duplicated or otherwise suspicious.</li>' +
+        '<li>Points have no cash value and can\u2019t be sold or transferred. Magic City Nights may change, pause or end the program at any time.</li>' +
+        '<li>Amazon is not a sponsor of this program.</li>' +
+        '<li>See our <a href="privacy.html#rewards">Privacy Policy</a> for how rewards info is handled.</li>' +
+      '</ul>' +
+      '<p class="mcn-rw-p" style="margin-top:10px;font-size:.78rem">Claim code for this quarter: <b>' + state.code + '</b></p>' +
+      '<button type="button" class="mcn-ios-done mcn-rw-done">Got it</button>';
+    dlg.querySelector(".mcn-ios-close").addEventListener("click", function () { dlg.close(); });
+    dlg.querySelector(".mcn-rw-done").addEventListener("click", function () { dlg.close(); });
+    var cb = dlg.querySelector("#mcn-rw-claim"); if (cb) cb.addEventListener("click", claim);
+  }
+  var opener = null;
+  function openSheet(from) {
+    load();
+    opener = from || pill;
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "mcn-ios mcn-rw-dlg"; dlg.id = "mcn-rw-dlg";
+      dlg.setAttribute("aria-labelledby", "mcn-rw-title"); dlg.setAttribute("aria-describedby", "mcn-rw-lead");
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", function (e) {
+        if (e.target !== dlg) return;
+        var r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+      });
+      dlg.addEventListener("close", function () { if (opener && document.contains(opener)) opener.focus({ preventScroll: true }); });
+    }
+    fillSheet();
+    if (dlg.open) return;
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  }
+  function claim() {
+    load();
+    var st = status(); if (!(st.ready && st.open)) { paint(); return; }
+    var q = st.q;
+    var body = [
+      "Hi Magic City Nights,", "",
+      "I'd like to claim the " + C.reward + " for this quarter.", "",
+      "Quarter: " + range(q.start, q.end),
+      "Points on my device: " + num(state.points),
+      "Claim code: " + state.code,
+      "Points since: " + fmt(state.started),
+      "Claim date: " + fmt(today()), "",
+      "Name:",
+      "Email to send the gift card to:",
+      "City and state:", "",
+      "I confirm I'm a US resident, 18 or older, and this is my only claim this quarter. I understand claims are reviewed and verified before payout.", ""
+    ].join("\n");
+    state.claimStarted = today(); save();
+    var a = document.createElement("a");
+    a.href = "mailto:" + C.claimEmail + "?subject=" + encodeURIComponent("Rewards claim " + q.id + " \u00b7 " + state.code) + "&body=" + encodeURIComponent(body);
+    a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    paint();
+  }
+
+  load(); save();
+  window.mcnRewards = { earn: earn, state: function () { return load(); }, quarter: function () { return quarterFor(today()); }, open: openSheet, config: C };
+  function start() { mount(); hookSearch(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.addEventListener("storage", function (e) { if (e.key === KEY) { load(); paint(); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); paint(); } });
 })();
 </script>
 </body></html>
