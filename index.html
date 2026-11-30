@@ -3577,9 +3577,9 @@ var REWARDS_CONFIG = {
   claimEmail: "magiccitynightsbhm@gmail.com",
   points: { search: 5, save: 10, share: 25 },
   caps: {
-    searchPerDay: 10,  // distinct searches per day that earn (10 x 5 = 50 pts)
+    searchPerDay: 3,   // distinct searches per day that earn (3 x 5 = 15 pts)
     savePerDay: 5,     // spots per day that earn from Save this night (5 x 10 = 50 pts); each spot earns once per quarter
-    sharePerDay: 3     // shares per day that earn (3 x 25 = 75 pts); each plan earns once per day
+    sharePerDay: 1     // shares per day that earn (1 x 25 = 25 pts). Daily max 15 + 50 + 25 = 90 pts, so 1,000 takes about 12 active days (the sheet works this out from these numbers)
   },
   searchMinChars: 3,
   searchIdleMs: 1500,
@@ -3657,30 +3657,37 @@ var REWARDS_CONFIG = {
     if (pill) { pill.classList.remove("mcn-rw-bump"); void pill.offsetWidth; pill.classList.add("mcn-rw-bump"); }
   }
 
+  // Daily cap reached: say so (the action itself still works), instead of silently earning nothing.
+  function maxed(kind, cap) { toast("Daily " + kind + " points maxed (" + cap + "/" + cap + ")"); }
+
   /* ---- earning (called from the site's search box, Save this night, Send the invite and Copy plan) ---- */
   function earn(kind, arg) {
     load();
     if (kind === "search") {
       var q = String(arg || "").toLowerCase().replace(/\s+/g, " ").trim();
       if (q.length < C.searchMinChars) return 0;
-      if (state.searchQs.indexOf(q) !== -1 || state.searchQs.length >= C.caps.searchPerDay) return 0;
+      if (state.searchQs.indexOf(q) !== -1) return 0;
+      if (state.searchQs.length >= C.caps.searchPerDay) { maxed("search", C.caps.searchPerDay); return 0; }
       state.searchQs.push(q);
       add("search", C.points.search, "Search");
       return C.points.search;
     }
     if (kind === "save") {
-      var ids = (Array.isArray(arg) ? arg : [arg]).filter(Boolean), got = 0;
+      var ids = (Array.isArray(arg) ? arg : [arg]).filter(Boolean), got = 0, blocked = 0;
       for (var i = 0; i < ids.length; i++) {
-        if (state.saved.indexOf(ids[i]) !== -1 || state.saveN >= C.caps.savePerDay) continue;
+        if (state.saved.indexOf(ids[i]) !== -1) continue;
+        if (state.saveN >= C.caps.savePerDay) { blocked++; continue; }
         state.saved.push(ids[i]); state.saveN++; got++;
       }
       if (got) add("save", got * C.points.save, got === 1 ? "Saved a spot" : "Saved " + got + " spots");
-      else save();
+      else { save(); if (blocked) maxed("save", C.caps.savePerDay); }
       return got * C.points.save;
     }
     if (kind === "share") {
       var k = hash(String(arg || ""));
-      if (!arg || state.shareKeys.indexOf(k) !== -1 || state.shareKeys.length >= C.caps.sharePerDay) return 0;
+      if (!arg) return 0;
+      if (state.shareKeys.length >= C.caps.sharePerDay) { maxed("share", C.caps.sharePerDay); return 0; }
+      if (state.shareKeys.indexOf(k) !== -1) return 0;
       state.shareKeys.push(k);
       add("share", C.points.share, "Shared a plan");
       return C.points.share;
@@ -3776,6 +3783,7 @@ var REWARDS_CONFIG = {
   }
   function fillSheet() {
     var st = status(), q = st.q;
+    var dayMax = C.points.search * C.caps.searchPerDay + C.points.save * C.caps.savePerDay + C.points.share * C.caps.sharePerDay;
     var rows = nextQuarters(q, 4).map(function (x, i) {
       return '<li class="' + (i === 0 ? "mcn-rw-now" : "") + '"><span>' + (i === 0 ? "<b>This quarter</b> " : "") + range(x.start, x.end) + '</span><span>Claim ' + range(x.claimOpen, x.claimClose) + '</span></li>';
     }).join("");
@@ -3795,8 +3803,9 @@ var REWARDS_CONFIG = {
       '<h3>How to earn</h3><ul class="mcn-rw-earn">' +
         '<li><span class="mcn-rw-pts">+' + C.points.search + '</span><b>Search</b><small>A search that finds a spot or event, when you press Enter, tap a result or pause typing. Up to ' + C.caps.searchPerDay + ' different searches a day.</small></li>' +
         '<li><span class="mcn-rw-pts">+' + C.points.save + '</span><b>Save a spot</b><small>Each spot in a night you keep with Save this night. Each spot earns once per quarter, up to ' + C.caps.savePerDay + ' spots a day.</small></li>' +
-        '<li><span class="mcn-rw-pts">+' + C.points.share + '</span><b>Share a plan</b><small>Send the invite or copy your plan to text. Each plan earns once a day, up to ' + C.caps.sharePerDay + ' shares a day.</small></li>' +
+        '<li><span class="mcn-rw-pts">+' + C.points.share + '</span><b>Share a plan</b><small>Send the invite or copy your plan to text. ' + (C.caps.sharePerDay === 1 ? 'One share a day earns points.' : 'Each plan earns once a day, up to ' + C.caps.sharePerDay + ' shares a day.') + '</small></li>' +
       '</ul>' +
+      '<p class="mcn-rw-p" style="margin-top:8px">Most you can earn in a day: <b>' + num(dayMax) + ' points</b>, so ' + num(C.goal) + ' takes about ' + Math.ceil(C.goal / dayMax) + ' active days.</p>' +
       '<h3>Goal and payouts</h3>' +
       '<p class="mcn-rw-p">Reach <b>' + num(C.goal) + ' points</b> in one quarter to claim a <b>' + C.reward + '</b>. There are 4 payout windows a year. <b>Points reset to zero when each quarter ends</b>, whether or not you claim, and don\u2019t carry over.</p>' +
       '<ul class="mcn-rw-dates">' + rows + '</ul>' +
