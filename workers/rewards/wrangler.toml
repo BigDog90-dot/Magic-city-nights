@@ -30,7 +30,7 @@ ALLOWED_ORIGINS = ""
 PBKDF2_ITERATIONS = ""
 # Optional JSON override of the rules in src/points.js (DEFAULT_RULES). Leave blank for the defaults, which match
 # REWARDS_CONFIG in index.html. If you change points or caps there, put the same numbers here, e.g.
-# REWARDS_RULES = '{"points":{"search":5,"save":10,"share":25},"caps":{"searchPerDay":5,"savePerDay":5,"sharePerDay":1}}'
+# REWARDS_RULES = '{"points":{"search":5,"save":10,"share":25},"caps":{"searchPerDay":2,"savePerDay":3,"sharePerDay":1}}'
 # "proposed" amounts (newsletter_open 10, event_checkin 50, referral 100) are NOT approved; they only prefill the admin page.
 # "checkinEnabled": true turns on member check-in codes, only after Houston approves check-in points.
 REWARDS_RULES = ""

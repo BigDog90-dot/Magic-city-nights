@@ -103,7 +103,7 @@ for (const kind of Object.keys(STORES)) describe("points store: " + kind, () => 
     const me = await call(env, "GET", "/api/points/me?quarter=" + Q, undefined, { token: s.token });
     assert.equal(me.status, 200);
     for (const k of ["uid", "email", "quarterId", "balance", "goal", "dayMax", "today", "recent", "referral_code", "kit_state", "email_verified", "claim"]) assert.ok(k in me.body, k);
-    assert.equal(me.body.dayMax, 100);
+    assert.equal(me.body.dayMax, 65);
     for (const alias of ["/api/accounts/me", "/api/rewards"]) assert.equal((await call(env, "GET", alias, undefined, { token: s.token })).status, 200);
     assert.equal((await call(env, "POST", "/api/accounts/logout", undefined, { token: s.token })).status, 200);
     assert.equal((await call(env, "GET", "/api/points/me", undefined, { token: s.token })).status, 401);
@@ -114,45 +114,45 @@ for (const kind of Object.keys(STORES)) describe("points store: " + kind, () => 
     assert.equal(ok.status, 200); assert.ok(ok.body.token);
   });
 
-  test("site earning: same caps as the site (5 searches, 5 saves, 1 share = 100/day), idempotent, other actions refused", async () => {
+  test("site earning: same caps as the site (2 searches, 3 saves, 1 share = 65/day), idempotent, other actions refused", async () => {
     const env = mkEnv(kind), s = await signup(env, "earn@example.com"), T = { token: s.token };
     const ev = (action, ref) => ({ action, ref, day: TODAY });
     let r = await call(env, "POST", "/api/points/earn", { quarterId: Q, events: ["jazz", "Jazz ", "tacos", "wine bar", "comedy", "rooftop", "karaoke", "ab"].map((q) => ev("search", q)) }, T);
-    assert.equal(r.body.gained, 25); assert.equal(r.body.maxed, true);
+    assert.equal(r.body.gained, 10); assert.equal(r.body.maxed, true);
     r = await call(env, "POST", "/api/rewards/earn", { quarterId: Q, events: [{ kind: "save", arg: ["a", "b", "c"] }, ev("save", ["a"]), ev("save", ["d", "e", "f", "g"])] }, T);
-    assert.equal(r.body.gained, 50); assert.equal(r.body.maxed, true);
+    assert.equal(r.body.gained, 30); assert.equal(r.body.maxed, true);
     r = await call(env, "POST", "/api/points/earn", { quarterId: Q, events: [ev("share", "k1"), ev("share", "k1"), ev("share", "k2"), ev("referral", "x"), ev("newsletter_open", "x"), ev("event_checkin", "x"), ev("admin_adjust", 500), ev("search", "museum")] }, T);
-    assert.equal(r.body.gained, 25); assert.equal(r.body.balance, 100);
+    assert.equal(r.body.gained, 25); assert.equal(r.body.balance, 65);
     assert.equal((await call(env, "POST", "/api/points/earn", { quarterId: Q, events: [{ action: "share", ref: "zz", day: "2000-01-01" }] }, T)).body.gained, 0, "queued on another day: skipped");
     const me = (await call(env, "GET", "/api/points/me", undefined, T)).body;
-    assert.deepEqual(me.today, { search: 5, save: 5, share: 1 });
-    assert.equal(me.rewards.searchQs.length, 5); assert.ok(me.rewards.searchQs.every((x) => x.startsWith("h:")), "search text stored as a hash");
-    assert.equal(me.rewards.saved.length, 5);
-    assert.equal(me.rewards.points, 100);
+    assert.deepEqual(me.today, { search: 2, save: 3, share: 1 });
+    assert.equal(me.rewards.searchQs.length, 2); assert.ok(me.rewards.searchQs.every((x) => x.startsWith("h:")), "search text stored as a hash");
+    assert.equal(me.rewards.saved.length, 3);
+    assert.equal(me.rewards.points, 65);
     assert.equal(me.rewards.code, await claimCodeFor(me.uid, Q));
   });
 
   test("first sign-in migration: device points move once, today's held to caps, earlier days bounded, dupe spots once", async () => {
     const env = mkEnv(kind), s = await signup(env, "mig@example.com"), T = { token: s.token };
     await call(env, "POST", "/api/points/earn", { quarterId: Q, events: [{ action: "search", ref: "jazz" }, { action: "search", ref: "tacos" }, { action: "search", ref: "wine" }, { action: "share", ref: "k1" }, { action: "save", ref: ["spot-1"] }] }, T);
-    // account today: 15 + 25 + 10 = 50
+    // account today: 10 (jazz, tacos; wine is over the 2-search cap) + 25 + 10 = 45
     const started = localDate(new Date(Date.now() - 2 * 86400000));
     const local = { v: 1, quarterId: Q, points: 240, code: "MCN-ABCD-EFGH", started, day: TODAY, searchQs: ["jazz", "blues", "brunch", "pizza"], saveN: 2, shareKeys: ["k9"], saved: ["spot-1", "spot-2", "spot-3"], log: [] };
     const r = await call(env, "POST", "/api/points/migrate", { quarterId: Q, local }, T);
-    // today: searches room 2 (+10), share room 0, saves: spot-3 & spot-2 (newest first) pay +20, spot-1 dupe.
-    // earlier = 240 - 65 = 175 (<= 2 days x 100), minus dupe 10 = 165. Total 195.
-    assert.equal(r.body.imported, 195, JSON.stringify(r.body));
-    assert.equal(r.body.balance, 245);
+    // today: searches room 0, share room 0, saves: room 2 (cap 3 - 1), spot-3 & spot-2 (newest first) pay +20, spot-1 dupe.
+    // earlier = 240 - 65 = 175, held to 2 days x 65 = 130, minus dupe 10 = 120. Total 140.
+    assert.equal(r.body.imported, 140, JSON.stringify(r.body));
+    assert.equal(r.body.balance, 185);
     const again = await call(env, "POST", "/api/rewards/sync", { quarterId: Q, local }, T);
     assert.equal(again.body.imported, 0); assert.equal(again.body.reason, "already-moved");
     assert.equal((await call(env, "POST", "/api/points/migrate", { quarterId: Q, local: { ...local, code: "MCN-ZZZZ-ZZZZ", acct: "x" } }, T)).body.reason, "already-account");
     assert.equal((await call(env, "POST", "/api/points/migrate", { quarterId: Q, local: { ...local, code: "MCN-YYYY-YYYY", quarterId: "2026-10" } }, T)).body.reason, "old-quarter");
     const me = (await call(env, "GET", "/api/points/me", undefined, T)).body;
-    assert.deepEqual(me.today, { search: 5, save: 3, share: 1 });
+    assert.deepEqual(me.today, { search: 2, save: 3, share: 1 });
     // inflated device: capped at daily max x days
     const s2 = await signup(env, "mig2@example.com");
     const big = await call(env, "POST", "/api/points/migrate", { quarterId: Q, local: { v: 1, quarterId: Q, points: 99999, code: "MCN-AAAA-BBBB", started, day: "2000-01-01", searchQs: [], saveN: 0, shareKeys: [], saved: [] } }, { token: s2.token });
-    assert.equal(big.body.imported, 200);
+    assert.equal(big.body.imported, 130);
   });
 
   test("admin: members list, member lookup with ledger, award (proposed actions), deduct floors at 0, void, verify, status; double tap ignored", async () => {

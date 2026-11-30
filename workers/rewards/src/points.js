@@ -8,7 +8,7 @@ export const DEFAULT_RULES = {
   goal: 1000,
   reward: "$50 Amazon gift card",
   points: { search: 5, save: 10, share: 25 },          // live in v1 (site actions)
-  caps: { searchPerDay: 5, savePerDay: 5, sharePerDay: 1 },
+  caps: { searchPerDay: 2, savePerDay: 3, sharePerDay: 1 },     // daily max 10 + 30 + 25 = 65
   searchMinChars: 3,
   // PROPOSED, NOT APPROVED by Houston. Used only as suggested amounts in the admin page; these actions are
   // manual/admin awards only. Nothing earns them automatically.
