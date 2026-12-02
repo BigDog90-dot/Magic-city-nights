@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-01",
  "timezone": "America/Chicago",
  "about": "Magic City Nights dated events. date is the Central-time show date; startTime/endTime are 24-hour Central time (endTime earlier than startTime means after midnight). Runs with no show time use date + endDate. calendars are calendar-only listings with no published date.",
  "events": [
@@ -73,21 +73,38 @@
    "url": "https://alabamatheatre.com/events/"
   },
   {
-   "id": "ev-christmas-with-chris-tomlin-2026-12-01",
-   "series": "chris-tomlin",
-   "title": "Christmas with Chris Tomlin",
-   "venue": "Alabama Theatre",
-   "address": "1817 3rd Ave N, Birmingham, AL 35203",
+   "id": "ev-glow-wild-2026-12-01",
+   "series": "glow-wild",
+   "title": "Glow Wild",
+   "venue": "Birmingham Zoo",
+   "address": "2630 Cahaba Rd, Birmingham, AL 35223",
+   "area": "Homewood",
+   "date": "2026-12-01",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Tue, Dec 1–Sun, Jan 3",
+   "price": null,
+   "note": null,
+   "url": null,
+   "spot": "s-birmingham-zoo",
+   "endDate": "2027-01-03"
+  },
+  {
+   "id": "ev-survival-of-the-slowest-2026-12-01",
+   "series": "survival-of-the-slowest",
+   "title": "Survival of the Slowest",
+   "venue": "McWane Science Center",
+   "address": "200 19th St N, Birmingham, AL 35203",
    "area": "Downtown",
    "date": "2026-12-01",
-   "startTime": "19:00",
-   "endTime": "21:00",
-   "timeLabel": "Tue, Dec 1 · 7 PM",
-   "category": "concert",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Tue, Dec 1–Mon, Jan 4",
    "price": null,
-   "note": "Christmas concert from the worship singer TIME called the most often sung artist in the world. A second night (Nov 30) was added after Dec 1 sold out. Doors 5:30 PM.",
-   "url": "https://alabamatheatre.com/events/",
-   "soldOut": true
+   "note": null,
+   "url": null,
+   "spot": "s-mcwane-science-center",
+   "endDate": "2027-01-04"
   },
   {
    "id": "ev-aso-sleigh-bells-2026-12-01",
@@ -106,6 +123,23 @@
    "url": "https://www.alysstephens.org/events/sleigh-bells-symphony-a-holiday-classic-20261201/"
   },
   {
+   "id": "ev-christmas-with-chris-tomlin-2026-12-01",
+   "series": "chris-tomlin",
+   "title": "Christmas with Chris Tomlin",
+   "venue": "Alabama Theatre",
+   "address": "1817 3rd Ave N, Birmingham, AL 35203",
+   "area": "Downtown",
+   "date": "2026-12-01",
+   "startTime": "19:00",
+   "endTime": "21:00",
+   "timeLabel": "Tue, Dec 1 · 7 PM",
+   "category": "concert",
+   "price": null,
+   "note": "Christmas concert from the worship singer TIME called the most often sung artist in the world. A second night (Nov 30) was added after Dec 1 sold out. Doors 5:30 PM.",
+   "url": "https://alabamatheatre.com/events/",
+   "soldOut": true
+  },
+  {
    "id": "ev-uab-basketball-2026-12-02",
    "series": "uab-basketball",
    "title": "UAB Blazers basketball vs. Samford",
@@ -122,6 +156,21 @@
    "url": "https://uabsports.com/sports/mens-basketball/schedule/2026-27",
    "seriesTitle": "UAB Blazers men's basketball",
    "rowTitle": "vs. Samford"
+  },
+  {
+   "id": "ev-holiday-open-house-2026-12-03",
+   "series": "holiday-open-house",
+   "title": "Holiday Open House",
+   "venue": "Mountain Brook Village & Lane Parke",
+   "address": null,
+   "area": "Mountain Brook",
+   "date": "2026-12-03",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Thu, Dec 3",
+   "price": null,
+   "note": null,
+   "url": null
   },
   {
    "id": "ev-jazz-happy-hour-2026-12-03",
@@ -172,6 +221,22 @@
    "url": "https://www.homewoodtheatre.com/"
   },
   {
+   "id": "ev-acta-wonderful-life-2026-12-04",
+   "series": "acta-wonderful-life",
+   "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
+   "venue": "ACTA Theatre",
+   "address": "225 Parkway Dr, Trussville, AL 35173",
+   "area": "Trussville",
+   "date": "2026-12-04",
+   "startTime": "19:00",
+   "endTime": "21:30",
+   "timeLabel": "Fri, Dec 4 · 7 PM",
+   "category": "theater",
+   "price": null,
+   "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
+   "url": "https://www.actatheater.com/shows"
+  },
+  {
    "id": "ev-bulls-hockey-2026-12-04",
    "series": "bulls-hockey",
    "title": "Birmingham Bulls hockey vs. Pensacola Ice Flyers",
@@ -188,22 +253,6 @@
    "url": "https://www.bullshockey.net/post/birmingham-bulls-announce-full-2026-27-schedule",
    "seriesTitle": "Birmingham Bulls hockey",
    "rowTitle": "vs. Pensacola Ice Flyers"
-  },
-  {
-   "id": "ev-acta-wonderful-life-2026-12-04",
-   "series": "acta-wonderful-life",
-   "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
-   "venue": "ACTA Theatre",
-   "address": "225 Parkway Dr, Trussville, AL 35173",
-   "area": "Trussville",
-   "date": "2026-12-04",
-   "startTime": "19:00",
-   "endTime": "21:30",
-   "timeLabel": "Fri, Dec 4 · 7 PM",
-   "category": "theater",
-   "price": null,
-   "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
-   "url": "https://www.actatheater.com/shows"
   },
   {
    "id": "ev-act-of-congress-aso-2026-12-04",
@@ -254,6 +303,54 @@
    "url": "https://ironcitybham.com/events/"
   },
   {
+   "id": "ev-bluff-park-christmas-parade-2026-12-05",
+   "series": "bluff-park-christmas-parade",
+   "title": "Bluff Park Christmas Parade",
+   "venue": "Bluff Park",
+   "address": null,
+   "area": "Hoover",
+   "date": "2026-12-05",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Sat, Dec 5",
+   "price": null,
+   "note": null,
+   "url": null
+  },
+  {
+   "id": "ev-cahabazaaar-holiday-market-2026-12-05",
+   "series": "cahabazaaar-holiday-market",
+   "title": "Cahabazaaar Holiday Market",
+   "venue": "Cahaba Brewing Company",
+   "address": "4500 5th Ave S, Building C, Birmingham, AL 35222",
+   "area": "Avondale",
+   "date": "2026-12-05",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Sat, Dec 5",
+   "category": "market",
+   "price": null,
+   "note": null,
+   "url": null,
+   "spot": "s-cahaba-brewing"
+  },
+  {
+   "id": "ev-jingle-bell-run-2026-12-05",
+   "series": "jingle-bell-run",
+   "title": "Jingle Bell Run",
+   "venue": "Homewood Patriot Park",
+   "address": null,
+   "area": "Homewood",
+   "date": "2026-12-05",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Sat, Dec 5",
+   "category": "sports",
+   "price": null,
+   "note": null,
+   "url": null
+  },
+  {
    "id": "ev-christmas-at-candle-cow-bar-2026-12-05",
    "series": "christmas-at-candle-cow-bar",
    "title": "Christmas at Candle Cow Bar",
@@ -270,6 +367,22 @@
    "url": "https://www.candlecowbar.com",
    "cta": "Website",
    "spot": "s-candle-cow-bar"
+  },
+  {
+   "id": "ev-dinner-detective-2026-12-05",
+   "series": "dinner-detective",
+   "title": "The Dinner Detective murder-mystery dinner show",
+   "venue": "Marriott Birmingham",
+   "address": "3590 Grandview Pkwy, Birmingham, AL 35243",
+   "area": "Hwy 280",
+   "date": "2026-12-05",
+   "startTime": "18:00",
+   "endTime": "21:00",
+   "timeLabel": "Sat, Dec 5 · 6 PM",
+   "category": "comedy",
+   "price": "about $64",
+   "note": "Plated dinner plus an interactive improv mystery with the suspects hidden in the audience. Adults.",
+   "url": "https://www.thedinnerdetective.com/birmingham/murder-mystery-tickets-showtimes/"
   },
   {
    "id": "ev-yamayas-creative-sips-2026-12-05",
@@ -289,22 +402,6 @@
    "cta": "Details"
   },
   {
-   "id": "ev-dinner-detective-2026-12-05",
-   "series": "dinner-detective",
-   "title": "The Dinner Detective murder-mystery dinner show",
-   "venue": "Marriott Birmingham",
-   "address": "3590 Grandview Pkwy, Birmingham, AL 35243",
-   "area": "Hwy 280",
-   "date": "2026-12-05",
-   "startTime": "18:00",
-   "endTime": "21:00",
-   "timeLabel": "Sat, Dec 5 · 6 PM",
-   "category": "comedy",
-   "price": "about $64",
-   "note": "Plated dinner plus an interactive improv mystery with the suspects hidden in the audience. Adults.",
-   "url": "https://www.thedinnerdetective.com/birmingham/murder-mystery-tickets-showtimes/"
-  },
-  {
    "id": "ev-acta-wonderful-life-2026-12-05",
    "series": "acta-wonderful-life",
    "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
@@ -319,6 +416,23 @@
    "price": null,
    "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
    "url": "https://www.actatheater.com/shows"
+  },
+  {
+   "id": "ev-tis-the-season-comedy-special-2026-12-05",
+   "series": "tis-the-season-comedy-special",
+   "title": "Tis The Season Comedy Special",
+   "venue": "Bosses Private Lounge",
+   "address": "201 Richard Arrington Jr Blvd S, Birmingham, AL 35233",
+   "area": "Southside",
+   "date": "2026-12-05",
+   "startTime": "19:00",
+   "endTime": "22:30",
+   "timeLabel": "Sat, Dec 5 · 7 PM",
+   "category": "comedy",
+   "price": null,
+   "note": "Christmas-themed comedy special hosted by MJ Da Producer, presented by Bosses Lounge and Drew2Funny. Drew2Funny (presenting), Eugene and Miles Brison. Doors 7 PM, show 8:30 PM. Tickets may be available at the door or via Bosses Lounge.",
+   "url": null,
+   "featured": true
   },
   {
    "id": "ev-homewood-miss-bennet-2026-12-05",
@@ -353,21 +467,20 @@
    "url": "https://ironcitybham.com/event/in-color/"
   },
   {
-   "id": "ev-tis-the-season-comedy-special-2026-12-05",
-   "series": "tis-the-season-comedy-special",
-   "title": "Tis The Season Comedy Special",
-   "venue": "Bosses Private Lounge",
-   "address": "201 Richard Arrington Jr Blvd S, Birmingham, AL 35233",
-   "area": "Southside",
-   "date": "2026-12-05",
-   "startTime": "19:00",
-   "endTime": "22:30",
-   "timeLabel": "Sat, Dec 5 · 7 PM",
-   "category": "comedy",
+   "id": "ev-vienna-light-orchestra-2026-12-06",
+   "series": "vienna-light-orchestra",
+   "title": "Vienna Light Orchestra Christmas Tour",
+   "venue": "BJCC Concert Hall",
+   "address": "2100 Richard Arrington Jr Blvd N, Birmingham, AL 35203",
+   "area": "Uptown",
+   "date": "2026-12-06",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Sun, Dec 6",
+   "category": "concert",
    "price": null,
-   "note": "Christmas-themed comedy special hosted by MJ Da Producer, presented by Bosses Lounge and Drew2Funny. Drew2Funny (presenting), Eugene and Miles Brison. Doors 7 PM, show 8:30 PM. Tickets may be available at the door or via Bosses Lounge.",
-   "url": null,
-   "featured": true
+   "note": null,
+   "url": null
   },
   {
    "id": "ev-acta-wonderful-life-2026-12-06",
@@ -484,6 +597,22 @@
    "url": "https://www.homewoodtheatre.com/"
   },
   {
+   "id": "ev-acta-wonderful-life-2026-12-11",
+   "series": "acta-wonderful-life",
+   "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
+   "venue": "ACTA Theatre",
+   "address": "225 Parkway Dr, Trussville, AL 35173",
+   "area": "Trussville",
+   "date": "2026-12-11",
+   "startTime": "19:00",
+   "endTime": "21:30",
+   "timeLabel": "Fri, Dec 11 · 7 PM",
+   "category": "theater",
+   "price": null,
+   "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
+   "url": "https://www.actatheater.com/shows"
+  },
+  {
    "id": "ev-holiday-film-series-2026-12-11-1900",
    "series": "holiday-film-series",
    "title": "Holiday Film Series: White Christmas (open captions)",
@@ -500,22 +629,6 @@
    "url": "https://alabamatheatre.com/events/",
    "seriesTitle": "Alabama Theatre Holiday Film Series",
    "rowTitle": "White Christmas (open captions)"
-  },
-  {
-   "id": "ev-acta-wonderful-life-2026-12-11",
-   "series": "acta-wonderful-life",
-   "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
-   "venue": "ACTA Theatre",
-   "address": "225 Parkway Dr, Trussville, AL 35173",
-   "area": "Trussville",
-   "date": "2026-12-11",
-   "startTime": "19:00",
-   "endTime": "21:30",
-   "timeLabel": "Fri, Dec 11 · 7 PM",
-   "category": "theater",
-   "price": null,
-   "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
-   "url": "https://www.actatheater.com/shows"
   },
   {
    "id": "ev-homewood-miss-bennet-2026-12-11",
@@ -548,6 +661,22 @@
    "price": null,
    "note": "Pelham's 'best little theatre in Alabama' in Alpine Square. Call (205) 621-2128 for tickets.",
    "url": "https://www.southcitytheatre.com/"
+  },
+  {
+   "id": "ev-cm-newton-classic-2026-12-12",
+   "series": "cm-newton-classic",
+   "title": "RxBenefits C.M. Newton Classic",
+   "venue": "Legacy Arena at the BJCC",
+   "address": "2100 Richard Arrington Jr Blvd N, Birmingham, AL 35203",
+   "area": "Uptown",
+   "date": "2026-12-12",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Sat, Dec 12",
+   "category": "sports",
+   "price": null,
+   "note": null,
+   "url": null
   },
   {
    "id": "ev-alabama-ballet-nutcracker-2026-12-12-1330",
@@ -584,22 +713,6 @@
    "rowTitle": "The Polar Express"
   },
   {
-   "id": "ev-ugly-sweater-crawl-2026-2026-12-12",
-   "series": "ugly-sweater-crawl",
-   "title": "Birmingham Ugly Sweater Bar Crawl (9th annual)",
-   "venue": "Bars around Birmingham",
-   "address": "Birmingham, AL",
-   "area": "Downtown",
-   "date": "2026-12-12",
-   "startTime": "17:00",
-   "endTime": "23:00",
-   "timeLabel": "Sat, Dec 12 · 5 PM",
-   "category": "party",
-   "price": null,
-   "note": "Wear your ugliest holiday sweater and hit the bars.",
-   "url": "https://www.eventbrite.com/cc/birmingham-bar-crawls-3879893"
-  },
-  {
    "id": "ev-bounce-before-christmas-2026-12-12",
    "series": "bounce-before-christmas",
    "title": "Magic City Bounce Before Christmas",
@@ -617,6 +730,22 @@
    "featured": true
   },
   {
+   "id": "ev-ugly-sweater-crawl-2026-2026-12-12",
+   "series": "ugly-sweater-crawl",
+   "title": "Birmingham Ugly Sweater Bar Crawl (9th annual)",
+   "venue": "Bars around Birmingham",
+   "address": "Birmingham, AL",
+   "area": "Downtown",
+   "date": "2026-12-12",
+   "startTime": "17:00",
+   "endTime": "23:00",
+   "timeLabel": "Sat, Dec 12 · 5 PM",
+   "category": "party",
+   "price": null,
+   "note": "Wear your ugliest holiday sweater and hit the bars.",
+   "url": "https://www.eventbrite.com/cc/birmingham-bar-crawls-3879893"
+  },
+  {
    "id": "ev-alabama-ballet-nutcracker-2026-12-12-1800",
    "series": "nutcracker",
    "title": "Alabama Ballet: George Balanchine's The Nutcracker",
@@ -631,6 +760,22 @@
    "price": null,
    "note": "Birmingham's holiday tradition, about two hours.",
    "url": "https://alabamaballet.org/performance/nutcracker/"
+  },
+  {
+   "id": "ev-dinner-detective-2026-12-12",
+   "series": "dinner-detective",
+   "title": "The Dinner Detective murder-mystery dinner show",
+   "venue": "Marriott Birmingham",
+   "address": "3590 Grandview Pkwy, Birmingham, AL 35243",
+   "area": "Hwy 280",
+   "date": "2026-12-12",
+   "startTime": "18:00",
+   "endTime": "21:00",
+   "timeLabel": "Sat, Dec 12 · 6 PM",
+   "category": "comedy",
+   "price": "about $64",
+   "note": "Plated dinner plus an interactive improv mystery with the suspects hidden in the audience. Adults.",
+   "url": "https://www.thedinnerdetective.com/birmingham/murder-mystery-tickets-showtimes/"
   },
   {
    "id": "ev-yamayas-herbal-syrup-lab-2026-12-12",
@@ -650,20 +795,20 @@
    "cta": "Details"
   },
   {
-   "id": "ev-dinner-detective-2026-12-12",
-   "series": "dinner-detective",
-   "title": "The Dinner Detective murder-mystery dinner show",
-   "venue": "Marriott Birmingham",
-   "address": "3590 Grandview Pkwy, Birmingham, AL 35243",
-   "area": "Hwy 280",
+   "id": "ev-acta-wonderful-life-2026-12-12",
+   "series": "acta-wonderful-life",
+   "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
+   "venue": "ACTA Theatre",
+   "address": "225 Parkway Dr, Trussville, AL 35173",
+   "area": "Trussville",
    "date": "2026-12-12",
-   "startTime": "18:00",
-   "endTime": "21:00",
-   "timeLabel": "Sat, Dec 12 · 6 PM",
-   "category": "comedy",
-   "price": "about $64",
-   "note": "Plated dinner plus an interactive improv mystery with the suspects hidden in the audience. Adults.",
-   "url": "https://www.thedinnerdetective.com/birmingham/murder-mystery-tickets-showtimes/"
+   "startTime": "19:00",
+   "endTime": "21:30",
+   "timeLabel": "Sat, Dec 12 · 7 PM",
+   "category": "theater",
+   "price": null,
+   "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
+   "url": "https://www.actatheater.com/shows"
   },
   {
    "id": "ev-holiday-film-series-2026-12-12-1900",
@@ -683,22 +828,6 @@
    "seriesTitle": "Alabama Theatre Holiday Film Series",
    "rowTitle": "National Lampoon's Christmas Vacation",
    "soldOut": true
-  },
-  {
-   "id": "ev-acta-wonderful-life-2026-12-12",
-   "series": "acta-wonderful-life",
-   "title": "It's a Wonderful Life: The Musical (ACTA Theatre)",
-   "venue": "ACTA Theatre",
-   "address": "225 Parkway Dr, Trussville, AL 35173",
-   "area": "Trussville",
-   "date": "2026-12-12",
-   "startTime": "19:00",
-   "endTime": "21:30",
-   "timeLabel": "Sat, Dec 12 · 7 PM",
-   "category": "theater",
-   "price": null,
-   "note": "Trussville's community playhouse next to the library. Runs Dec 3–12.",
-   "url": "https://www.actatheater.com/shows"
   },
   {
    "id": "ev-homewood-miss-bennet-2026-12-12",
@@ -838,6 +967,22 @@
    "soldOut": true
   },
   {
+   "id": "ev-hoover-holiday-home-tours-2026-12-15",
+   "series": "hoover-holiday-home-tours",
+   "title": "Hoover Holiday Home Tours",
+   "venue": "The Preserve & Ross Bridge",
+   "address": null,
+   "area": "Hoover",
+   "date": "2026-12-15",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Tue, Dec 15",
+   "price": null,
+   "note": null,
+   "url": null,
+   "seriesTitle": "Hoover Holiday Home Tours"
+  },
+  {
    "id": "ev-holiday-film-series-2026-12-15-1900",
    "series": "holiday-film-series",
    "title": "Holiday Film Series: Home Alone",
@@ -857,6 +1002,22 @@
    "soldOut": true
   },
   {
+   "id": "ev-trans-siberian-orchestra-2026-12-16",
+   "series": "trans-siberian-orchestra",
+   "title": "Trans-Siberian Orchestra",
+   "venue": "Legacy Arena at the BJCC",
+   "address": "2100 Richard Arrington Jr Blvd N, Birmingham, AL 35203",
+   "area": "Uptown",
+   "date": "2026-12-16",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Wed, Dec 16",
+   "category": "concert",
+   "price": null,
+   "note": null,
+   "url": null
+  },
+  {
    "id": "ev-holiday-film-series-2026-12-16-1900",
    "series": "holiday-film-series",
    "title": "Holiday Film Series: Elf",
@@ -874,6 +1035,22 @@
    "seriesTitle": "Alabama Theatre Holiday Film Series",
    "rowTitle": "Elf",
    "soldOut": true
+  },
+  {
+   "id": "ev-hoover-holiday-home-tours-2026-12-17",
+   "series": "hoover-holiday-home-tours",
+   "title": "Hoover Holiday Home Tours",
+   "venue": "The Preserve & Ross Bridge",
+   "address": null,
+   "area": "Hoover",
+   "date": "2026-12-17",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Thu, Dec 17",
+   "price": null,
+   "note": null,
+   "url": null,
+   "seriesTitle": "Hoover Holiday Home Tours"
   },
   {
    "id": "ev-jazz-happy-hour-2026-12-17",
@@ -928,6 +1105,22 @@
    "rowTitle": "The Santa Clause"
   },
   {
+   "id": "ev-aso-messiah-2026-12-18-1900",
+   "series": "aso-messiah",
+   "title": "Handel's Messiah (ASO)",
+   "venue": "UAB Alys Stephens Center, Jemison Concert Hall",
+   "address": "1200 10th Ave S, Birmingham, AL 35205",
+   "area": "Southside",
+   "date": "2026-12-18",
+   "startTime": "19:00",
+   "endTime": "21:00",
+   "timeLabel": "Fri, Dec 18 · 7 PM",
+   "category": "symphony",
+   "price": "$36–$90",
+   "note": "Over 130 performers: the ASO, four soloists and the 100-voice ASO Chorus.",
+   "url": "https://alabamasymphony.org/concert/special-handels-messiah/"
+  },
+  {
    "id": "ev-bulls-hockey-2026-12-18",
    "series": "bulls-hockey",
    "title": "Birmingham Bulls hockey vs. Knoxville Ice Bears",
@@ -944,22 +1137,6 @@
    "url": "https://www.bullshockey.net/post/birmingham-bulls-announce-full-2026-27-schedule",
    "seriesTitle": "Birmingham Bulls hockey",
    "rowTitle": "vs. Knoxville Ice Bears"
-  },
-  {
-   "id": "ev-aso-messiah-2026-12-18-1900",
-   "series": "aso-messiah",
-   "title": "Handel's Messiah (ASO)",
-   "venue": "UAB Alys Stephens Center, Jemison Concert Hall",
-   "address": "1200 10th Ave S, Birmingham, AL 35205",
-   "area": "Southside",
-   "date": "2026-12-18",
-   "startTime": "19:00",
-   "endTime": "21:00",
-   "timeLabel": "Fri, Dec 18 · 7 PM",
-   "category": "symphony",
-   "price": "$36–$90",
-   "note": "Over 130 performers: the ASO, four soloists and the 100-voice ASO Chorus.",
-   "url": "https://alabamasymphony.org/concert/special-handels-messiah/"
   },
   {
    "id": "ev-holiday-film-series-2026-12-18-1900",
@@ -1010,6 +1187,21 @@
    "price": null,
    "note": "Pelham's 'best little theatre in Alabama' in Alpine Square. Call (205) 621-2128 for tickets.",
    "url": "https://www.southcitytheatre.com/"
+  },
+  {
+   "id": "ev-jingle-jam-2026-12-19",
+   "series": "jingle-jam",
+   "title": "Jingle Jam",
+   "venue": "Woodlawn Theatre",
+   "address": null,
+   "area": "Woodlawn",
+   "date": "2026-12-19",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Sat, Dec 19",
+   "price": null,
+   "note": null,
+   "url": null
   },
   {
    "id": "ev-alabama-ballet-nutcracker-2026-12-19-1330",
@@ -1389,6 +1581,22 @@
    "price": null,
    "note": "Stand-up from Gary Owen. Doors 7 PM.",
    "url": "https://alabamatheatre.com/events/"
+  },
+  {
+   "id": "ev-jlab-birmingham-bowl-2026-12-29",
+   "series": "jlab-birmingham-bowl",
+   "title": "JLAB Birmingham Bowl",
+   "venue": "Protective Stadium",
+   "address": "1020 24th St N, Birmingham, AL 35203",
+   "area": "Downtown",
+   "date": "2026-12-29",
+   "startTime": null,
+   "endTime": null,
+   "timeLabel": "Tue, Dec 29",
+   "category": "sports",
+   "price": null,
+   "note": null,
+   "url": null
   },
   {
    "id": "ev-uab-basketball-2026-12-30",
