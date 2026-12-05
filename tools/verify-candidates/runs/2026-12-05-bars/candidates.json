@@ -1,0 +1,726 @@
+{
+ "run": {
+  "label": "Birmingham metro bars, distilleries and tasting rooms, Dec 5, 2026",
+  "date": "2026-12-05",
+  "input": "bars-run-2026-12-05.md (search run Dec 5, 2026)",
+  "notes": [
+   "Sources were opened by hand on Dec 5, 2026 (America/Chicago) with web search and fetches; the script checks the count of independent publishers, geocodes, dedupes and validates.",
+   "Same standard as the metro openings run: open now, shown by at least two dated independent sources (official/social with dated 2026 activity, dated local news, or a dated inspection list); listings alone do not count.",
+   "Hours go on a card only when an official page or dated local coverage gave them. Dread River and Sloan's hours are in the note only (sources conflict or give no closing time).",
+   "No price was set (no menus with prices were checked). No reservation links were added."
+  ]
+ },
+ "candidates": [
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Lakeview)",
+   "chain": false,
+   "card": {
+    "name": "Dread River Distilling Company",
+    "category": "bar",
+    "tags": [
+     "distillery",
+     "bourbon"
+    ],
+    "also": [
+     "food",
+     "activity"
+    ],
+    "address": "2400 7th Ave S, Birmingham, AL 35233",
+    "area": "Lakeview",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Bourbon distillery and tasting room with guided tours that end in a tasting, Mixology 101 classes and a kitchen; the bar mixes cocktails only from its own spirits, including a 2026 award-winning agave. 21+ to taste · (205) 588-1744",
+    "website": "https://dreadriver.com/",
+    "closed": [
+     0,
+     1
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/07/30/birminghams-dread-river-distilling-co-earns-national-honor-for-unique-agave-spirit/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-07-30",
+     "evidence": "2026 ACSA silver medal for its Double Barrel Aged Agave; tasting room hours Tue–Sat listed"
+    },
+    {
+     "url": "https://bhamnow.com/2026/07/24/national-tequila-day-in-birmingham/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-07-29",
+     "evidence": "Listed among 11 Tequila Day spots at 2400 7th Ave S"
+    },
+    {
+     "url": "https://dreadriver.com/",
+     "kind": "official",
+     "publisher": "Dread River",
+     "date": "2026",
+     "evidence": "Official FAQ: tasting room Tue–Fri 3–10 PM, Sat 12–11 PM; guided tours by reservation; full kitchen; cocktails from its own spirits; 21+ to taste (read via search result; site returns 403 to curl)"
+    },
+    {
+     "url": "https://thelosangelestribune.com/2026/12/04/after-a-century-without-bourbon-distilling-birminghams-dread-river-is-winning-national-awards/",
+     "kind": "news",
+     "publisher": "Los Angeles Tribune",
+     "date": "2026-12-04",
+     "evidence": "Profile of the distillery's 2026 awards (headline seen in search)"
+    }
+   ],
+   "geocode_address": "2400 7th Avenue South, Birmingham, AL 35233"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Parkside)",
+   "chain": false,
+   "card": {
+    "name": "Good People Brewing Company",
+    "category": "bar",
+    "tags": [
+     "brewery patio",
+     "sports"
+    ],
+    "also": [
+     "food"
+    ],
+    "address": "114 14th St S, Birmingham, AL 35233",
+    "area": "Railroad Park",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Longtime Birmingham brewery's taproom across from Regions Field: house beers on draft plus cans and bottles, a barrel-aged Funk Farm sour program, tacos Wed–Sun and US soccer watch parties · (205) 286-2337",
+    "website": "https://www.goodpeoplebrewing.com/taproom"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/06/08/12-places-to-watch-the-2026-fifa-world-cup-in-birmingham-this-summer/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-06-08",
+     "evidence": "No. 1 World Cup watch spot; home base for American Outlaws"
+    },
+    {
+     "url": "https://www.goodpeoplebrewing.com/taproom",
+     "kind": "official",
+     "publisher": "Good People Brewing",
+     "date": "",
+     "evidence": "Taproom hours M–Th 12–10, Fri–Sat 11–12, Sun 11–8; Funk Farm; Los Valedores tacos Wed–Sun; City Brew Tours"
+    },
+    {
+     "url": "https://challengeentertainment.com/show/good-people-brewing-co-birmingham-singo/",
+     "kind": "listing",
+     "publisher": "Challenge Entertainment",
+     "date": "2026-12-09",
+     "evidence": "Weekly Singo music bingo scheduled Dec 9, 16, 23, 30"
+    },
+    {
+     "url": "https://www.meetup.com/bhamdadmeetup/events/317360736/",
+     "kind": "social",
+     "publisher": "Meetup",
+     "date": "2026-11-14",
+     "evidence": "Birmingham Dad Meetup held at the taproom Nov 14, 2026"
+    }
+   ],
+   "hours": "Mo-Th 12:00-22:00; Fr-Sa 11:00-24:00; Su 11:00-20:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Sloss Docks)",
+   "chain": false,
+   "card": {
+    "name": "Back Forty Beer Company",
+    "category": "bar",
+    "tags": [
+     "brewery patio",
+     "live music"
+    ],
+    "also": [
+     "food"
+    ],
+    "address": "3201 1st Ave N, Birmingham, AL 35222",
+    "area": "Downtown",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Alabama brewery's Birmingham taproom by Sloss Furnaces: its own beers, a big beer garden and rocking-chair porch, wood-fired pizzas and burgers, and a Barrel Room for events. Closed Tue · (205) 407-8025",
+    "website": "https://www.backfortybeer.com/birmingham",
+    "closed": [
+     2
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/06/08/12-places-to-watch-the-2026-fifa-world-cup-in-birmingham-this-summer/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-06-08",
+     "evidence": "Showing World Cup matches throughout the tournament"
+    },
+    {
+     "url": "https://bhamnow.com/bhamn-event/sips-for-sound/",
+     "kind": "news",
+     "publisher": "Bham Now events",
+     "date": "2026-10-25",
+     "evidence": "Sips for Sound fundraiser at 3201 1st Ave N, phone 205-407-8025"
+    },
+    {
+     "url": "https://www.bamalist.com/events/birmingham/sips-for-sound-at-back-forty-brewery-2026-317",
+     "kind": "listing",
+     "publisher": "BamaList",
+     "date": "2026-10-25",
+     "evidence": "Organizer Back Forty Beer Company, Oct 25, 2026"
+    },
+    {
+     "url": "https://bhamnow.com/2026/12/01/surin-west-ono-poke-buc-ees-and-more-earn-95-health-scores-in-nov-2026/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-12-01",
+     "evidence": "Back 40 scored 97 in a Nov 2026 health inspection"
+    },
+    {
+     "url": "https://www.backfortybeer.com/birmingham",
+     "kind": "official",
+     "publisher": "Back Forty Beer Company",
+     "date": "",
+     "evidence": "Hours Mon+Wed 11–9, Tue closed, Thu 11–10, Fri–Sat 11–11, Sun 11–8"
+    }
+   ],
+   "hours": "Mo 11:00-21:00; We 11:00-21:00; Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 11:00-20:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (The Battery)",
+   "chain": false,
+   "card": {
+    "name": "Birmingham District Brewing Company",
+    "category": "bar",
+    "tags": [],
+    "address": "2201 2nd Ave S, Suite 102, Birmingham, AL 35233",
+    "area": "Southside",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Brewery taproom in The Battery since 2018, with beers named for the city's mining past and a busy calendar of trivia, board-game and craft nights, comedy, pop-ups and markets · (205) 202-5779",
+    "website": "https://www.birminghamdistrictbrewing.com/"
+   },
+   "sources": [
+    {
+     "url": "https://www.birminghamdistrictbrewing.com/event-calendar",
+     "kind": "official",
+     "publisher": "Birmingham District Brewing",
+     "date": "2026-12-07",
+     "evidence": "Calendar lists Oct–Dec 2026 events incl. 8-year anniversary Nov 14, 2026 and Monday nights through Dec 28"
+    },
+    {
+     "url": "https://thirdcup.kit.com/posts/birmingham-events-for-11-10-26-11-16-26",
+     "kind": "news",
+     "publisher": "Third Cup newsletter",
+     "date": "2026-11-10",
+     "evidence": "Lists the Nov 14 8-year anniversary and a Nov 16 magic show in the taproom; board-game night"
+    },
+    {
+     "url": "https://bellyupbirmingham.com/guides/birmingham-breweries-and-distillery/",
+     "kind": "listing",
+     "publisher": "BellyUp! Birmingham",
+     "date": "2026-11",
+     "evidence": "Founded 2018; beers named for mining heritage per Bham Now"
+    }
+   ],
+   "hours": "Mo-Th 12:00-22:00; Fr 12:00-23:00; Sa 11:00-23:00; Su 12:00-20:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Parkside)",
+   "chain": false,
+   "card": {
+    "name": "Monday Night Brewing Social Club",
+    "category": "bar",
+    "tags": [
+     "brewery patio",
+     "sports"
+    ],
+    "address": "14 12th St S, Birmingham, AL 35233",
+    "area": "Railroad Park",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Atlanta brewery's Birmingham taproom near Regions Field: its beers on draft, a big patio where dogs are welcome, free trivia Mondays at 7 PM, plus markets and watch parties",
+    "website": "https://mondaynightbrewing.com/location/social-club/"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/06/08/12-places-to-watch-the-2026-fifa-world-cup-in-birmingham-this-summer/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-06-08",
+     "evidence": "Streaming every World Cup match"
+    },
+    {
+     "url": "https://bhamnow.com/2026/08/26/19-weekend-events-sidewalk-film-festival-battle-of-the-bands-more-aug-27-30/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-08-26",
+     "evidence": "Five Points Vintage Market at Monday Night Brewing, Aug 30, 2026"
+    },
+    {
+     "url": "https://www.eventbrite.com/e/winter-wonderland-at-social-club-tickets-2005229958786",
+     "kind": "social",
+     "publisher": "Eventbrite",
+     "date": "2026-12-13",
+     "evidence": "Winter Wonderland at Monday Night Social Club, 14 12th St S, Dec 13, 2026"
+    },
+    {
+     "url": "https://locally-social.com/events/birmingham-al/weekly-trivia-97d234b42482",
+     "kind": "listing",
+     "publisher": "Loso",
+     "date": "2026-12-07",
+     "evidence": "Free weekly trivia every Monday 7–9 PM"
+    },
+    {
+     "url": "https://bhamnow.com/2026/12/01/surin-west-ono-poke-buc-ees-and-more-earn-95-health-scores-in-nov-2026/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-12-01",
+     "evidence": "Monday Night Brewing (Birmingham) scored 96 in a Nov 2026 inspection"
+    },
+    {
+     "url": "https://mondaynightbrewing.com/location/social-club/",
+     "kind": "official",
+     "publisher": "Monday Night Brewing",
+     "date": "",
+     "evidence": "Location page; dogs welcome on the patio"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Hoover",
+   "chain": false,
+   "card": {
+    "name": "Oak & Ale",
+    "category": "bar",
+    "tags": [
+     "live music"
+    ],
+    "also": [
+     "food"
+    ],
+    "address": "2341 John Hawkins Pkwy, Suite 103, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": true,
+    "note": "Locally owned 21+ neighborhood pub off Hwy 150, opened April 2026: local craft beer, Old Fashioneds and mules, high-end bourbons, wine, boards and pub bites, live music Thu–Sat and steel-tip darts. Closed Sun",
+    "closed": [
+     0
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://hooversun.com/businesses/hoover-business-happenings-april-2026/",
+     "kind": "news",
+     "publisher": "Hoover Sun",
+     "date": "2026-04-03",
+     "evidence": "New pub opened at 2341 John Hawkins Pkwy in Lake Crest"
+    },
+    {
+     "url": "https://bhamnow.com/2026/05/18/6-new-businesses-1-closure-in-birmingham-this-week/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-05-18",
+     "evidence": "Just celebrated its grand opening"
+    },
+    {
+     "url": "https://www.wbrc.com/2026/06/03/oak-ale-strikes-chord-hoover/",
+     "kind": "news",
+     "publisher": "WBRC",
+     "date": "2026-06-03",
+     "evidence": "Mon–Thu 2 PM–midnight, Fri–Sat noon–2 AM, closed Sun; Suite 103; darts, live music"
+    },
+    {
+     "url": "https://enjoyhoover.com/read/community/oak-and-ale-pub-hoover-alabama/",
+     "kind": "news",
+     "publisher": "Enjoy Hoover",
+     "date": "2026-06-11",
+     "evidence": "Opened late April; 21+; craft beer, cocktails, high-end bourbons; live music Thu–Sat"
+    }
+   ],
+   "hours": "Mo-Th 14:00-24:00; Fr-Sa 12:00-02:00",
+   "geocode_address": "2341 John Hawkins Parkway, Hoover, AL 35244"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Downtown)",
+   "chain": false,
+   "card": {
+    "name": "Sloan's",
+    "category": "bar",
+    "tags": [
+     "bourbon",
+     "live music"
+    ],
+    "also": [
+     "food"
+    ],
+    "address": "2308 2nd Ave N, Birmingham, AL 35203",
+    "area": "Downtown",
+    "dress": "both",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Downtown bourbon bar with 300-plus bourbons and whiskeys, flights, craft cocktails and small plates, a free guided tasting Thursdays 6–8 PM and live music Thu–Sat with no cover. Opens 4 PM Tue–Sat · (205) 777-3711",
+    "website": "https://sloansbham.com/",
+    "closed": [
+     0,
+     1
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://sloansbham.com/2026/07/23/now-open-the-copper-room-at-sloans/",
+     "kind": "official",
+     "publisher": "Sloan's",
+     "date": "2026-07-23",
+     "evidence": "Now open: The Copper Room upstairs; site header 'Open Tue–Sat from 4 PM'"
+    },
+    {
+     "url": "https://www.rebekahgilbert.com/events/sloans",
+     "kind": "social",
+     "publisher": "Rebekah Gilbert (musician)",
+     "date": "2026-11-06",
+     "evidence": "Show at Sloan's, 2308 2nd Ave N, Nov 6, 2026, 8–11 PM"
+    },
+    {
+     "url": "https://happeningnext.com/event/tub-duo-the-bna-project-eid3a0e9g71q5",
+     "kind": "listing",
+     "publisher": "HappeningNext",
+     "date": "2026-11-14",
+     "evidence": "TUB Duo show at Sloan's Nov 14, 2026"
+    },
+    {
+     "url": "https://bhamnow.com/2024/09/27/inside-sloans-downtown-birminghams-new-bourbon-establishment/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2024-09-27",
+     "evidence": "Opening coverage of the bourbon bar"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Avondale)",
+   "chain": false,
+   "card": {
+    "name": "Elysian Gardens",
+    "category": "bar",
+    "tags": [
+     "live music"
+    ],
+    "also": [
+     "activity"
+    ],
+    "address": "101 40th St S, Birmingham, AL 35222",
+    "area": "Avondale",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Avondale garden bar and concert venue: the Artifice Garden Bar pours craft and domestic beer, cocktails and liquor, The Broken Knife cooks lunch on site, and shows fill its event calendar. Closed Mon–Tue",
+    "website": "https://www.elysiangardensbham.com/",
+    "closed": [
+     1,
+     2
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/08/03/the-broken-knife-reopens-in-avondale-a-cult-favorite-sandwich-shop-is-back/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-08-03",
+     "evidence": "The Broken Knife reopened at Elysian Gardens; 'great news for concert-goers at Elysian Gardens'"
+    },
+    {
+     "url": "https://www.elysiangardensbham.com/upcoming-events",
+     "kind": "official",
+     "publisher": "Elysian Gardens",
+     "date": "2026-12-18",
+     "evidence": "Event calendar with dated Oct–Dec 2026 shows"
+    },
+    {
+     "url": "https://www.elysiangardensbham.com/frequently-asked-questions",
+     "kind": "official",
+     "publisher": "Elysian Gardens",
+     "date": "",
+     "evidence": "Artifice Garden Bar; hours Wed–Thu 4–10, Fri 4–12, Sat 1–12, Sun 1–9; closed Mon–Tue"
+    },
+    {
+     "url": "https://bellyupbirmingham.com/guides/new-birmingham-restaurants-and-bars-2026/",
+     "kind": "listing",
+     "publisher": "BellyUp! Birmingham",
+     "date": "2026-11",
+     "evidence": "The Broken Knife reopened in summer at Elysian Gardens, 101 40th St S"
+    }
+   ],
+   "hours": "We-Th 16:00-22:00; Fr 16:00-24:00; Sa 13:00-24:00; Su 13:00-21:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Downtown)",
+   "chain": false,
+   "card": {
+    "name": "The Louis Bar",
+    "category": "bar",
+    "tags": [],
+    "address": "1821 2nd Ave N, Suite 194, Birmingham, AL 35203",
+    "area": "Downtown",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Cocktail bar in the middle of the Pizitz Food Hall, named for founder Louis Pizitz: 12 beers on tap, a big wine list and craft cocktails, happy hour Mon–Fri 3–6 PM and Sunday brunch",
+    "website": "https://www.thelouisbar.com/"
+   },
+   "sources": [
+    {
+     "url": "https://soul-grown.com/a-birmingham-date-night-at-the-pizitz-dinner-drinks-movies-and-dessert/",
+     "kind": "news",
+     "publisher": "SoulGrown",
+     "date": "2026-11-30",
+     "evidence": "The Louis: 12 beers on tap, large wine list, craft cocktails; happy hour Mon–Fri 3–6"
+    },
+    {
+     "url": "https://www.thelouisbar.com/",
+     "kind": "official",
+     "publisher": "The Louis Bar",
+     "date": "",
+     "evidence": "Mon–Sat 11 AM–8 PM, Fri to 9 PM, Sunday brunch 11–3; Fall & Winter cocktails"
+    },
+    {
+     "url": "https://www.thepizitz.com/food-hall",
+     "kind": "official",
+     "publisher": "The Pizitz",
+     "date": "",
+     "evidence": "Food hall directory lists the louis bar"
+    }
+   ],
+   "hours": "Mo-Th 11:00-20:00; Fr 11:00-21:00; Sa 11:00-20:00; Su 11:00-15:00",
+   "geocode_address": "1821 2nd Avenue North, Birmingham, AL 35203"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (North)",
+   "chain": false,
+   "card": {
+    "name": "LeNell's Beverage Boutique",
+    "category": "bar",
+    "tags": [
+     "wine",
+     "bourbon"
+    ],
+    "address": "1208 32nd St N, Birmingham, AL 35234",
+    "area": "North Birmingham",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Bottle shop for small-brand wine and spirits that runs regular free evening tastings, from small-batch bourbon to mezcal, tequila and wine; recent ones ran about 5–7 PM. 21+ to taste"
+   },
+   "sources": [
+    {
+     "url": "https://www.eventbrite.com/e/feature-grape-ruche-red-wine-tasting-tickets-2005316969036",
+     "kind": "social",
+     "publisher": "Eventbrite (LeNell's)",
+     "date": "2026-12-08",
+     "evidence": "Free Ruche red wine tasting Dec 8, 5–7 PM, 21+, 1208 32nd Street North"
+    },
+    {
+     "url": "https://happeningnext.com/event/free-starlight-distillery-bourbon-tasting-eid1ef0l6ls661r",
+     "kind": "listing",
+     "publisher": "HappeningNext",
+     "date": "2026-09-29",
+     "evidence": "Free Starlight Distillery bourbon tasting Sep 29, 2026; 'LeNell's is always a retail shop'"
+    },
+    {
+     "url": "https://birminghamhomeandgarden.com/best-of-bhg-readers-choice-awards-2026/",
+     "kind": "news",
+     "publisher": "Birmingham Home & Garden",
+     "date": "2026-11-06",
+     "evidence": "Nominee, Best Wine Shop, 2026 readers' choice"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Chelsea",
+   "chain": false,
+   "card": {
+    "name": "Cat-n-Bird Winery",
+    "category": "bar",
+    "tags": [
+     "wine",
+     "family friendly",
+     "live music"
+    ],
+    "also": [
+     "activity"
+    ],
+    "address": "11661 Old Hwy 280, Chelsea, AL 35043",
+    "area": "Chelsea",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "outdoor",
+    "grown": false,
+    "note": "Small-batch winery with an outdoor pavilion off old Hwy 280: wine tastings and wine slushies, Spitting Llama beer, live music, food trucks and farm animals, open to the public Saturdays noon–6 PM",
+    "website": "https://cat-n-bird.com/",
+    "closed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://280living.com/businesses/%E2%80%98cheers%E2%80%99-vibe-in-the-countryside/",
+     "kind": "news",
+     "publisher": "280 Living",
+     "date": "2026-06-17",
+     "evidence": "Pavilion, Spitting Llama beer, live music, food trucks, farm animals, Saturdays noon–6"
+    },
+    {
+     "url": "https://cat-n-bird.com/visit",
+     "kind": "official",
+     "publisher": "Cat-n-Bird Winery",
+     "date": "",
+     "evidence": "Open to the public Saturdays 12–6 with live music and food trucks; private tastings by email"
+    },
+    {
+     "url": "https://allevents.in/org/cat-n-bird-winery/12549748",
+     "kind": "listing",
+     "publisher": "AllEvents",
+     "date": "2026-12-05",
+     "evidence": "Dated December 2026 events: music Dec 5, 12, 19; movie nights"
+    }
+   ],
+   "hours": "Sa 12:00-18:00",
+   "geocode_address": "11661 Old Highway 280, Chelsea, AL 35043"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Five Points South)",
+   "chain": false,
+   "card": {
+    "name": "Dave's Pub",
+    "category": "bar",
+    "tags": [
+     "late night"
+    ],
+    "address": "1128 20th St S, Birmingham, AL 35205",
+    "area": "Southside",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Five Points South neighborhood pub, pouring since '95 on the ground floor of the Terrace Court building: daily drink specials and $3 well shots at happy hour, with the owner's 24/7 Karma's Kitchen nearby. Open until 2 AM",
+    "website": "https://sites.google.com/davespub.com/davespub/"
+   },
+   "sources": [
+    {
+     "url": "https://www.wbrc.com/2026/09/18/daves-pub-owner-opens-diner-birminghams-southside/",
+     "kind": "news",
+     "publisher": "WBRC",
+     "date": "2026-09-18",
+     "evidence": "Dave's Pub owner Dan Williams opened Karma's Kitchen near his pub"
+    },
+    {
+     "url": "https://sites.google.com/davespub.com/davespub/",
+     "kind": "official",
+     "publisher": "Dave's Pub",
+     "date": "",
+     "evidence": "Open Mon–Sat 6 AM–2 AM, Sun 3 PM–2 AM; happy hour Mon–Fri 3–6, $3 well shots; 'Good Times Since 95'"
+    },
+    {
+     "url": "https://happyhouralmanac.com/us/birmingham/venues/dave-s-pub",
+     "kind": "listing",
+     "publisher": "Happy Hour Almanac",
+     "date": "2026-11-29",
+     "evidence": "Happy hour read from the bar's own menu Nov 29, 2026"
+    }
+   ],
+   "hours": "Mo-Sa 06:00-02:00; Su 15:00-02:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Avondale)",
+   "chain": false,
+   "card": {
+    "name": "41st Street Pub & Aircraft Sales",
+    "category": "bar",
+    "tags": [],
+    "address": "130 41st St S, Suite 105, Birmingham, AL 35222",
+    "area": "Avondale",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Avondale neighborhood bar since 2012: 37 draft beer, wine and cider choices, 100-plus liquors, free popcorn and Jeopardy Bar League trivia Thursdays at 7 PM. Open until 2 AM Fri–Sat · (205) 202-4187",
+    "website": "https://www.41st.pub/"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/12/01/surin-west-ono-poke-buc-ees-and-more-earn-95-health-scores-in-nov-2026/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-12-01",
+     "evidence": "41st Street Pub + Aircraft Sales scored 98 in a Nov 2026 inspection"
+    },
+    {
+     "url": "https://www.41st.pub/",
+     "kind": "official",
+     "publisher": "41st Street Pub",
+     "date": "",
+     "evidence": "Hours Mon–Thu 4–12, Fri 4–2, Sat 1–2, Sun 1–12; (205) 202-4187"
+    },
+    {
+     "url": "https://www.jeopardybarleague.com/venues/3186316975/",
+     "kind": "listing",
+     "publisher": "Jeopardy! Bar League",
+     "date": "2026",
+     "evidence": "Venue page: Thursdays at 130 41st St S Ste 105"
+    },
+    {
+     "url": "https://bellyupbirmingham.com/places/41st-street-pub-and-aircraft-sales/",
+     "kind": "listing",
+     "publisher": "BellyUp! Birmingham",
+     "date": "2026-11",
+     "evidence": "Since 2012; 37 draft choices, 100+ liquors, free popcorn"
+    }
+   ],
+   "hours": "Mo-Th 16:00-24:00; Fr 16:00-02:00; Sa 13:00-02:00; Su 13:00-24:00",
+   "geocode_address": "130 41st Street South, Birmingham, AL 35222"
+  }
+ ]
+}
