@@ -1,0 +1,3018 @@
+{
+ "run": {
+  "label": "Birmingham metro openings, Dec 5, 2026",
+  "date": "2026-12-05",
+  "input": "metro-openings-2026-12-05.md (search run Dec 5, 2026)",
+  "notes": [
+   "Sources were opened by hand on Dec 5, 2026 (America/Chicago) with web search and fetches; the script checks the count of independent publishers, geocodes, dedupes and validates.",
+   "Jefferson County Dept. of Health scored-inspection lists (jcdh.org) were used as a dated government source that a kitchen is operating. Shelby County spots have no equivalent.",
+   "Hours go on a card only when an official page or dated local coverage gave them; listing-only hours were left off.",
+   "Price is set only where a menu showed prices (Pazzo, Zad, Road To Burma).",
+   "Rerun under Houston's stricter Dec 5 rule: open now, with first-party evidence or dated local news plus another independent source; listings alone do not count. Mo'Bay was added on Houston's confirmation that it opened Dec 4."
+  ]
+ },
+ "candidates": [
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Vestavia Hills",
+   "chain": false,
+   "card": {
+    "name": "Pazzo Italian",
+    "category": "food",
+    "cuisine": "italian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "2516 Rocky Ridge Rd, Vestavia Hills, AL 35243",
+    "area": "Vestavia Hills",
+    "price": 2,
+    "dress": "both",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Sit-down Italian behind the fountain in the old Napoli Pizza spot, opened Aug 2026: rigatoni Bolognese, gnocchi, chicken piccata, burrata, tiramisu, plus wine and cocktails. Tue–Sun 11 AM–2 PM, 4–9:30 PM. Closed Mon · (205) 326-7478",
+    "closed": [
+     1
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/08/24/pazzo-italian-vestavia-hills-gets-a-new-sit-down-italian-restaurant/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-08-24",
+     "evidence": "Opened week of Aug 19, 2026; hours Tue–Sun 11–2, 4–9:30, closed Mon; 205-326-7478"
+    },
+    {
+     "url": "https://vestaviavoice.com/businesses/pazzo-italian-brings-handcrafted-pasta-classic-dishes-to-roc/",
+     "kind": "news",
+     "publisher": "Vestavia Voice",
+     "date": "2026-10-13",
+     "evidence": "Opened recently; same hours; wine and cocktails"
+    },
+    {
+     "url": "https://pazzositaliancooking.com/",
+     "kind": "official",
+     "publisher": "Pazzo (ordering site)",
+     "date": "",
+     "evidence": "Menu with entrees $21.99–$25.99 at 2516 Rocky Ridge Rd"
+    }
+   ],
+   "hours": "Tu-Su 11:00-14:00; Tu-Su 16:00-21:30"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Downtown)",
+   "chain": false,
+   "card": {
+    "name": "Road To Burma",
+    "category": "food",
+    "cuisine": "asian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1821 2nd Ave N, Birmingham, AL 35203",
+    "area": "Downtown",
+    "price": 1,
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Birmingham's first Burmese kitchen, a stall in the Pizitz Food Hall run by Myanmar-born owners: tea leaf salad, coconut chicken noodle soup, slow-simmered curries and a sushi bar. Mon–Sat 11 AM–8 PM, Sun 11 AM–3 PM · (205) 835-9553",
+    "website": "https://www.roadtoburma.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.roadtoburma.com/",
+     "kind": "official",
+     "publisher": "Road To Burma",
+     "date": "",
+     "evidence": "Opened Aug 1, 2026 in the Pizitz Food Hall; Mon–Sat 11–8, Sun 11–3; priceRange $"
+    },
+    {
+     "url": "https://www.al.com/life/2026/08/the-incredible-story-behind-birminghams-new-burmese-restaurant-opened-by-refugees-from-myanmar.html",
+     "kind": "news",
+     "publisher": "AL.com",
+     "date": "2026-08-24",
+     "evidence": "Opened earlier in August 2026 at Pizitz Food Hall; same hours"
+    },
+    {
+     "url": "https://www.thepizitz.com/food-hall",
+     "kind": "official",
+     "publisher": "The Pizitz",
+     "date": "",
+     "evidence": "Food hall vendor list includes Road to Burma, same hours"
+    }
+   ],
+   "hours": "Mo-Sa 11:00-20:00; Su 11:00-15:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Hoover",
+   "chain": false,
+   "card": {
+    "name": "Whiskey Foxtrot Burger Co. (Hoover)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "2801 John Hawkins Pkwy, Ste 157-O, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Family-run burger joint that moved down Hwy 150 in Sept 2026 into a room full of '70s–'90s concert posters, toys and pinball: gourmet burgers, hot dogs, hand-cut fries, covered patio. Trivia Tuesdays at 7 PM",
+    "website": "https://www.whiskeyfoxtrotbham.com/hoover",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/09/22/whiskey-foxtrots-new-hoover-burger-joint-is-a-retro-time-capsule/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-09-22",
+     "evidence": "Newly opened at 2801 John Hawkins Pkwy next to Tortugas Pizza; memorabilia, pinball"
+    },
+    {
+     "url": "https://www.whiskeyfoxtrotbham.com/hoover",
+     "kind": "official",
+     "publisher": "Whiskey Foxtrot",
+     "date": "",
+     "evidence": "'We're open!' at 2801 John Hawkins, Ste 157-O; covered patio; trivia Tuesdays 7 PM"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Fairfield",
+   "chain": false,
+   "card": {
+    "name": "Southern Flames",
+    "category": "bar",
+    "tags": [
+     "cigar",
+     "live music"
+    ],
+    "also": [
+     "food"
+    ],
+    "meals": [
+     "brunch",
+     "lunch",
+     "dinner"
+    ],
+    "address": "6501 Aaron Aronov Dr, Fairfield, AL 35064",
+    "area": "Fairfield",
+    "dress": "both",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Bar & grill, cigar lounge and stage for live music and comedy, opened Oct 2026: Thu–Fri meat-and-three hot bar, Sat brunch, Soul Food Sunday, plus burgers, Phillys and wings. Thu 11 AM–8 PM, Fri–Sat 11–9, Sun 11–5 · (205) 407-4259",
+    "closed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/08/discover-southern-flames-fairfields-new-restaurant-entertainment-destination/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-10-08",
+     "evidence": "Opened Oct 8, 2026 at 6501 Aaron Aronov Dr; open Thu–Sun; hot bars, brunch, bar menu, cigar lounge, stage"
+    },
+    {
+     "url": "https://www.wbrc.com/2026/10/22/new-restaurant-bar-grill-opens-fairfield/",
+     "kind": "news",
+     "publisher": "WBRC",
+     "date": "2026-10-22",
+     "evidence": "Opened Oct 8; Thu 11–8, Fri–Sat 11–9, Sun 11–5; (205) 407-4259"
+    }
+   ],
+   "hours": "Th 11:00-20:00; Fr-Sa 11:00-21:00; Su 11:00-17:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Fairfield",
+   "chain": false,
+   "card": {
+    "name": "Del Mar Marisquería",
+    "category": "food",
+    "cuisine": "seafood",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "7100 Aaron Aronov Dr, Fairfield, AL 35064",
+    "area": "Fairfield",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Mexican seafood house near Milo's: ceviche, aguachile, seafood towers, a seafood-stuffed pineapple and spicy shell-on fried shrimp, with a full bar and patio. Opened Apr 2026. Sun–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/04/20/new-authentic-mexican-seafood-restaurant-opens-in-fairfield/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-04-20",
+     "evidence": "Opened April 2026 at 7100 Aaron Aronov Dr; Sun–Thu 11–9, Fri–Sat 11–10; full bar, patio"
+    },
+    {
+     "url": "https://abc3340.com/news/local/beyond-the-gulf-three-alabama-restaurants-serving-some-of-the-states-best-seafood",
+     "kind": "news",
+     "publisher": "ABC 33/40",
+     "date": "2026-07-09",
+     "evidence": "Featured Del Mar Marisqueria in Fairfield"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-09",
+     "evidence": "Scored food-service inspection listed for Del Mar Mariscos, 7100 Aaron Aronov Dr on 2026-11-09"
+    }
+   ],
+   "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Pelham",
+   "chain": false,
+   "card": {
+    "name": "Joseph's Table",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "9340 Helena Rd, Pelham, AL",
+    "area": "Pelham",
+    "dress": "both",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Family-owned Mediterranean bistro and bar that spent 10 years in Chelsea, reopened June 2026 in North Pelham Square. Mon–Sat lunch 11 AM–2:30 PM, dinner 5–9 PM. Closed Sun · (205) 358-3403",
+    "website": "https://www.josephstable.com/",
+    "closed": [
+     0
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/06/01/josephs-table-reopens-in-new-pelham-location/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-06-01",
+     "evidence": "Reopened June 1, 2026 at 9340 Helena Rd, North Pelham Square; 205-358-3403"
+    },
+    {
+     "url": "https://www.josephstable.com/",
+     "kind": "official",
+     "publisher": "Joseph's Table",
+     "date": "",
+     "evidence": "Mon–Sat lunch 11–2:30, dinner 5–9, closed Sun; 9340 Helena Road"
+    }
+   ],
+   "hours": "Mo-Sa 11:00-14:30; Mo-Sa 17:00-21:00",
+   "geocode_address": "9340 Helena Road, Pelham, AL"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Hoover",
+   "chain": false,
+   "card": {
+    "name": "Zad Mediterranean Cuisine",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "2760 John Hawkins Pkwy, Ste 112, Hoover, AL 35244",
+    "area": "Hoover",
+    "price": 2,
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Yemeni-influenced Mediterranean kitchen, opened Aug 2026: maqaniq lamb sausage, quail, lamb pies, ghallaba, kabobs and shawarma. Sun–Thu 10 AM–9 PM, Fri–Sat 10 AM–11 PM · (205) 407-4940",
+    "website": "https://www.zadmc.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/08/12/new-yemeni-inspired-restaurant-opens-in-hoover/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-08-12",
+     "evidence": "Opened recently at 2760 John Hawkins Pkwy, Suite 112; Sun–Thu 10–9, Fri–Sat 10–11"
+    },
+    {
+     "url": "https://www.zadmc.com/",
+     "kind": "official",
+     "publisher": "Zad Mediterranean",
+     "date": "",
+     "evidence": "Same address and hours; (205) 407-4940; entrees $16–$27"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-08-27",
+     "evidence": "Scored food-service inspection listed for Zad Mediterranean Cuisine, 2760 John Hawkins Pkwy on 2026-08-27"
+    }
+   ],
+   "hours": "Su-Th 10:00-21:00; Fr-Sa 10:00-23:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Mountain Brook",
+   "chain": false,
+   "card": {
+    "name": "Woody's Food + Bar",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "2721 Cahaba Rd, Ste A, Mountain Brook, AL 35223",
+    "area": "Mountain Brook",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Laid-back Mountain Brook Village food-and-bar hangout, opened May 2026: iceberg wedge, a dry-rubbed steak sandwich with tomato chutney, burgers and cold drinks. Trivia nights · (205) 747-0257",
+    "website": "https://eatatwoodys.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/05/04/new-in-mountain-brook-woodys-food-bar-brings-a-casual-community-vibe-to-the-village/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-05-04",
+     "evidence": "Officially opened in Mountain Brook Village"
+    },
+    {
+     "url": "https://eatatwoodys.com/",
+     "kind": "official",
+     "publisher": "Woody's",
+     "date": "",
+     "evidence": "Menu (The Wedge, steak sandwich), trivia night, (205) 747-0257"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Chelsea",
+   "chain": false,
+   "card": {
+    "name": "SAW's BBQ (Chelsea)",
+    "category": "food",
+    "cuisine": "bbq",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1004 Dunnavant Valley Rd, Chelsea, AL 35043",
+    "area": "Chelsea",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Valley Post outpost of the Homewood barbecue favorite, opened Nov 2026: Carolina-style smoked meats, dine in or order ahead online",
+    "website": "https://sawsbbq.com/saws-bbq-chelsea/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://sawsbbq.com/saws-bbq-chelsea/",
+     "kind": "official",
+     "publisher": "SAW's BBQ",
+     "date": "",
+     "evidence": "Chelsea location page, 1004 Dunnavant Valley Road, Toast ordering for dine-in or to-go"
+    },
+    {
+     "url": "https://www.al.com/life/2026/11/birmingham-bbq-favorite-opening-new-location-outside-the-city.html",
+     "kind": "news",
+     "publisher": "AL.com",
+     "date": "2026-11",
+     "evidence": "Headline: Birmingham BBQ favorite opening new location outside the city (Nov 2026)"
+    }
+   ],
+   "geocode_address": "1004 Dunnavant Valley Road, Chelsea, AL"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Chelsea",
+   "chain": true,
+   "card": {
+    "name": "Waldo's Chicken & Beer (Chelsea)",
+    "category": "food",
+    "cuisine": "soul",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1012 Dunnavant Valley Rd, Chelsea, AL 35043",
+    "area": "Chelsea",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Southern fried and rotisserie chicken, scratch-made sides, sandwiches, beer and cocktails; the first restaurant back at Valley Post, opened Sept 29, 2026. Mon–Fri 11 AM–9 PM, Sat–Sun 10:30 AM–9 PM; happy hour weekdays 2–6 PM",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://280living.com/businesses/waldo-s-chicken-beer-opens-at-valley-post-in-chelsea/",
+     "kind": "news",
+     "publisher": "280 Living",
+     "date": "2026-10-05",
+     "evidence": "Opened Sept 29 at 1012 Dunnavant Valley Rd; Mon–Fri 11–9, Sat–Sun 10:30–9; happy hour 2–6"
+    },
+    {
+     "url": "https://bhamnow.com/2026/09/24/waldos-chicken-beer-opening-new-chelsea-location-sept-29/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-09-24",
+     "evidence": "Grand opening set for Sept 29 at Valley Post"
+    }
+   ],
+   "hours": "Mo-Fr 11:00-21:00; Sa-Su 10:30-21:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Pelham",
+   "chain": false,
+   "card": {
+    "name": "The Old Place",
+    "category": "bar",
+    "also": [
+     "food"
+    ],
+    "address": "112 Bowling Ln, Pelham, AL 35124",
+    "area": "Pelham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Locally owned Pelham tap house in the former Beer Hog space near Oak Mountain Lanes, opened July 2026: dozens of beers on tap, elevated bar bites and room to hang out. Opens 4 PM Tue–Fri",
+    "website": "https://www.theoldplacepelham.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/07/22/the-old-place-now-open-in-pelham-craft-beer-games-more/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-07-22",
+     "evidence": "Now open at 112 Bowling Lane; Tue–Thu 4–10 PM, Fri 4 PM–midnight"
+    },
+    {
+     "url": "https://www.theoldplacepelham.com/",
+     "kind": "official",
+     "publisher": "The Old Place",
+     "date": "",
+     "evidence": "Official site live"
+    }
+   ],
+   "geocode_address": "112 Bowling Lane, Pelham, AL 35124"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Trussville",
+   "chain": false,
+   "card": {
+    "name": "The Farmhouse at The Silos",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "7905 Roper Rd, Trussville, AL 35173",
+    "area": "Trussville",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Scratch kitchen in the old Trussville Country Club, now The Silos Golf Club; no membership needed. Burgers, steaks and more. Opened Apr 2026. Lunch and dinner Tue–Sat 11 AM–8 PM, Sun 11 AM–2 PM · (205) 537-1009",
+    "website": "https://silosgolfclub.com/farmhouse-at-the-silos/",
+    "closed": [
+     1
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/04/02/trussvilles-new-farmhouse-at-the-silos-opens-april-8-burgers-steaks-more/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-04-02",
+     "evidence": "Opens April 8 at 7905 Roper Road; no membership required"
+    },
+    {
+     "url": "https://www.trussvilletribune.com/2026/04/09/new-restaurant-opens-at-the-silos-in-trussville/",
+     "kind": "news",
+     "publisher": "Trussville Tribune",
+     "date": "2026-04-09",
+     "evidence": "Officially opened Wednesday, April 8"
+    },
+    {
+     "url": "https://silosgolfclub.com/farmhouse-at-the-silos/",
+     "kind": "official",
+     "publisher": "The Silos Golf Club",
+     "date": "",
+     "evidence": "Lunch and dinner 11–8 Tue–Sat, Sun 11–2; 205-537-1009"
+    }
+   ],
+   "hours": "Tu-Sa 11:00-20:00; Su 11:00-14:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Trussville (Argo)",
+   "chain": false,
+   "card": {
+    "name": "Redemption by Straight Mountain Foods",
+    "category": "food",
+    "cuisine": "soul",
+    "meals": [
+     "breakfast",
+     "lunch",
+     "dinner"
+    ],
+    "address": "8885 Gadsden Hwy, Trussville, AL 35173",
+    "area": "Trussville",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "A food-truck favorite's comeback restaurant off Hwy 11, in the old Luke's Hot Dogs spot: handcrafted Southern comfort food. Opened July 2026. Mon–Fri 11 AM–8 PM, Sat 7 AM–8 PM, Sun 7 AM–3 PM",
+    "website": "https://redemptionbysmf.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.trussvilletribune.com/2026/07/08/redemption-by-straight-mountain-foods-opens-in-argo/",
+     "kind": "news",
+     "publisher": "Trussville Tribune",
+     "date": "2026-07-08",
+     "evidence": "Opened July 8 at 8885 Gadsden Highway"
+    },
+    {
+     "url": "https://bhamnow.com/2026/07/09/popular-food-truck-opens-new-comfort-food-restaurant-in-trussville/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-07-09",
+     "evidence": "Open daily: Mon–Fri 11–8, Sat 7–8, Sun 7–3"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-10",
+     "evidence": "Scored food-service inspection listed for Redemption by Straight Mountain Foods, 8885 Gadsden Hwy on 2026-11-10"
+    }
+   ],
+   "hours": "Mo-Fr 11:00-20:00; Sa 07:00-20:00; Su 07:00-15:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Gardendale",
+   "chain": false,
+   "card": {
+    "name": "The Filling Station (Gardendale)",
+    "category": "food",
+    "cuisine": "italian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "250 City St, Gardendale, AL 35071",
+    "area": "Gardendale",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Gardendale outpost of Crestwood's Filling Station, opened Feb 2026: pizza, calzones, pasta, sandwiches and burgers with local beer, and a patio that hosts live music",
+    "website": "https://thefillingstationgardendale.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/02/24/now-open-the-filling-station-in-gardendale/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-02-24",
+     "evidence": "Opened at 250 City Street, Gardendale"
+    },
+    {
+     "url": "https://thefillingstationgardendale.com/",
+     "kind": "official",
+     "publisher": "The Filling Station Gardendale",
+     "date": "",
+     "evidence": "Official site; patio with live music; 250 City Street"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Alabaster",
+   "chain": false,
+   "card": {
+    "name": "A-Train Station (Alabaster)",
+    "category": "food",
+    "cuisine": "soul",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1207 1st St N, Alabaster, AL 35007",
+    "area": "Alabaster",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Two food trucks, A-Train Station and Nawlins Style Po'boys, now share one Alabaster kitchen (opened 2026): wings, po'boys, catfish and shrimp baskets, quesadillas · (205) 358-8105",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/02/05/nawlins-style-poboys-a-train-station-team-up-to-open-new-restaurant-in-alabaster/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-02-05",
+     "evidence": "Merged restaurant at 1207 1st St N; soft opening planned March 1"
+    },
+    {
+     "url": "https://www.shelbycountyreporter.com/news/nawlins-style-poboys-to-close-alabaster-location-teases-future-plans-30975e26",
+     "kind": "news",
+     "publisher": "Shelby County Reporter",
+     "date": "2026-01-23",
+     "evidence": "Rebrand announced at 1207 First St N"
+    },
+    {
+     "url": "https://www.ubereats.com/store/a-train-station-alabaster/aPqR1a6UXxqJzaU6tVHg6w",
+     "kind": "listing",
+     "publisher": "Uber Eats",
+     "date": "",
+     "evidence": "A-Train Station (Alabaster) store page at 1207 1st Street North"
+    },
+    {
+     "url": "https://maps.apple.com/place?place-id=IADF8CCD56FAE5568",
+     "kind": "listing",
+     "publisher": "Apple Maps",
+     "date": "",
+     "evidence": "A-Train, 1207 First St N, shows open hours, (205) 358-8105"
+    }
+   ],
+   "skip": "parked (uncertain): only pre-opening news (Feb, Jan) plus delivery/map listings; no dated post-opening news or first-party post found"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Woodland Park)",
+   "chain": false,
+   "card": {
+    "name": "The Village Bar & Grill",
+    "category": "food",
+    "tags": [
+     "late night"
+    ],
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "873 Dennison Ave SW, Ste 121, Birmingham, AL",
+    "area": "West Birmingham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "African and Jamaican kitchen in Woodland Park: jerk chicken, oxtail, goat, jollof rice, fufu and okra soup, with a DJ Fri–Sat 9 PM–2 AM. Thu 11 AM–8 PM, Fri–Sat 11–10, Sun 1–8 PM",
+    "closed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/03/06/african-food-restaurant-village-bar-grill-now-open-in-woodland-park/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-03-06",
+     "evidence": "Now open at 873 Dennison Ave SW, Suite 121; soft opened Feb 9; Thu 11–8, Fri–Sat 11–10, Sun 1–8, nightlife Fri–Sat 9–2"
+    },
+    {
+     "url": "https://www.al.com/news/birmingham/2026/03/jerk-chicken-oxtails-and-more-a-new-african-and-jamaican-restaurant-opens-in-birmingham.html",
+     "kind": "news",
+     "publisher": "AL.com",
+     "date": "2026-03",
+     "evidence": "Headline: new African and Jamaican restaurant opens in Birmingham"
+    },
+    {
+     "url": "https://inbirmingham.com/eat-and-drink/village-bar-grill/",
+     "kind": "listing",
+     "publisher": "InBirmingham (CVB)",
+     "date": "",
+     "evidence": "Visitor bureau listing"
+    }
+   ],
+   "hours": "Th 11:00-20:00; Fr-Sa 11:00-22:00; Su 13:00-20:00",
+   "geocode_address": "873 Dennison Avenue SW, Birmingham, AL 35211"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (East Lake)",
+   "chain": false,
+   "card": {
+    "name": "Daiquiri Factory",
+    "category": "lounge",
+    "tags": [
+     "hookah"
+    ],
+    "also": [
+     "food"
+    ],
+    "address": "7623 1st Ave N, Birmingham, AL 35206",
+    "area": "East Lake",
+    "dress": "both",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "R&B lounge and daiquiri bar in East Lake with food and hookah, opened 2026. Nights and times vary, so check the owner's page before you go"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/01/05/new-rb-lounge-daiquiri-bar-opening-in-east-lake/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-01-05",
+     "evidence": "Opening at 7623 1st Ave N, East Lake"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-10-23",
+     "evidence": "Scored food-service inspection listed for Daiquiri Factory, 7623 1st Ave N on 2026-10-23"
+    },
+    {
+     "url": "https://bellyupbirmingham.com/places/daiquiri-factory/",
+     "kind": "listing",
+     "publisher": "BellyUp! Birmingham",
+     "date": "2026-11-03",
+     "evidence": "Open; owner posted a Sept 30 event; no standing hours published"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Five Points South)",
+   "chain": false,
+   "card": {
+    "name": "Bandido Brunch & Social",
+    "category": "brunch",
+    "meals": [
+     "breakfast",
+     "brunch",
+     "lunch"
+    ],
+    "address": "2005 11th Ave S, Birmingham, AL 35205",
+    "area": "Southside",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Mexican breakfast and brunch from the Bandido Coffee family, opened May 2026: chilaquiles, huevos a la Mexicana, enfrijoladas and Mexican-style pancakes, in a bright room of murals and tile",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/05/14/first-look-new-bandido-brunch-social-opening-in-five-points-south-this-weekend/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-05-14",
+     "evidence": "Opening that weekend in Five Points South"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-05",
+     "evidence": "Scored food-service inspection listed for Bandido Brunch & Social, 2005 11th Ave S on 2026-11-05"
+    },
+    {
+     "url": "https://bellyupbirmingham.com/places/bandido-brunch-and-social/",
+     "kind": "listing",
+     "publisher": "BellyUp! Birmingham",
+     "date": "2026-11-02",
+     "evidence": "2005 11th Ave S; owner profile does not publish hours"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Vestavia Hills (Cahaba Heights)",
+   "chain": false,
+   "card": {
+    "name": "brick & tin (Cahaba Heights)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "3151 Green Valley Rd, Vestavia Hills, AL 35243",
+    "area": "Cahaba Heights",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "both",
+    "grown": false,
+    "note": "Fourth Alabama location of the farm-to-table cafe, opened Mar 13, 2026 in Market Square, with a bar, patio and bakery: sandwiches, soups and salads. Daily 10:30 AM–8 PM",
+    "website": "https://brickandtin.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/03/16/new-brick-tin-opens-4th-alabama-location-in-cahaba-heights-photos/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-03-16",
+     "evidence": "Opened March 13 in Cahaba Heights; bar, patio, bakery; daily 10:30–8"
+    },
+    {
+     "url": "https://vestaviavoice.com/news/vestavia-hills-city-council-coverage-2-2-26/",
+     "kind": "news",
+     "publisher": "Vestavia Voice",
+     "date": "2026-02",
+     "evidence": "New Brick & Tin in Cahaba Heights set to open"
+    },
+    {
+     "url": "https://brickandtin.com/",
+     "kind": "official",
+     "publisher": "brick & tin",
+     "date": "",
+     "evidence": "Official site live"
+    }
+   ],
+   "hours": "Mo-Su 10:30-20:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Homewood (Edgewood)",
+   "chain": false,
+   "card": {
+    "name": "Han'ei Kaya Sushi Grill",
+    "category": "food",
+    "cuisine": "asian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1017 Oxmoor Rd, Ste 111, Homewood, AL 35209",
+    "area": "Homewood",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Edgewood sushi bar and Japanese grill: rolls, sashimi and grill plates, with takeout. Tue–Fri 11 AM–2 PM, 4–9 PM; Sat–Sun 11 AM–9 PM. Closed Mon · (205) 490-1024",
+    "website": "https://haneikayasushigrill.com/",
+    "closed": [
+     1
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://haneikayasushigrill.com/",
+     "kind": "official",
+     "publisher": "Han'ei Kaya",
+     "date": "",
+     "evidence": "Official site live"
+    },
+    {
+     "url": "https://www.yelp.com/biz/hanei-kaya-sushi-grill-homewood",
+     "kind": "listing",
+     "publisher": "Yelp",
+     "date": "2026-09",
+     "evidence": "Listing updated Sept 2026; hours Tue–Fri 11–2 & 4–9, Sat–Sun 11–9, closed Mon"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-17",
+     "evidence": "Scored food-service inspection listed for Han Ei Kaya Sushi Grill, 1017 Oxmoor Rd on 2026-11-17"
+    },
+    {
+     "url": "https://inbirmingham.com/eat-and-drink/han-ei-kaya-sushi-grill/",
+     "kind": "listing",
+     "publisher": "InBirmingham (CVB)",
+     "date": "",
+     "evidence": "Visitor bureau listing"
+    }
+   ],
+   "hours": "Tu-Fr 11:00-14:00; Tu-Fr 16:00-21:00; Sa-Su 11:00-21:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Vestavia Hills (Liberty Park)",
+   "chain": false,
+   "card": {
+    "name": "Bangkok Street Foods",
+    "category": "food",
+    "cuisine": "asian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "3735 Corporate Woods Dr, Ste 113, Vestavia Hills, AL 35242",
+    "area": "Vestavia Hills",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Thai street food in Liberty Park, opened mid-2025: curries, noodles, fried rice and sushi, with takeout and catering · (205) 761-1100",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2025/07/09/new-thai-food-spot-opens-in-liberty-park/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-07-09",
+     "evidence": "New Thai food spot opens in Liberty Park"
+    },
+    {
+     "url": "https://business.vestaviahills.org/membertomember/info/bangkok-street-foods-10-off-catering-orders-11-16-2025",
+     "kind": "listing",
+     "publisher": "Vestavia Hills Chamber",
+     "date": "2025-11-16",
+     "evidence": "Member offer at 3735 Corporate Woods Dr"
+    },
+    {
+     "url": "https://www.grubhub.com/restaurant/bangkok-street-foods-3735-corporate-woods-dr-vestavia-hills/12190472",
+     "kind": "listing",
+     "publisher": "Grubhub",
+     "date": "",
+     "evidence": "Ordering page"
+    }
+   ],
+   "skip": "parked (uncertain): 2025 opening news plus listings only; official site did not load (Dec 5) and no recent dated activity found"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Hoover (Riverchase)",
+   "chain": false,
+   "card": {
+    "name": "Senlek Thai Rice & Noodles",
+    "category": "food",
+    "cuisine": "asian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1843 Montgomery Hwy, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Thai street food in Riverchase, opened fall 2025: noodle soups, rice plates, curries, salads and dumplings · (205) 937-8099",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2025/09/04/new-thai-street-food-restaurant-opens-in-hoover/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-09-04",
+     "evidence": "New Thai street food restaurant opens in Hoover"
+    },
+    {
+     "url": "https://hooversun.com/businesses/senlek-thai-rice-noodles-recently-opened-in-riverchase/",
+     "kind": "news",
+     "publisher": "Hoover Sun",
+     "date": "2025",
+     "evidence": "Recently opened in Riverchase"
+    },
+    {
+     "url": "https://www.restaurantji.com/al/hoover/senlek-thai-rice-noodles-/",
+     "kind": "listing",
+     "publisher": "Restaurantji",
+     "date": "",
+     "evidence": "Current listing, Mon–Sat 11–8, closed Sun (listing only)"
+    }
+   ],
+   "skip": "parked (uncertain): 2025 opening news plus listings only; no recent first-party or dated evidence"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Uptown)",
+   "chain": false,
+   "card": {
+    "name": "Capella Pizzeria (Uptown)",
+    "category": "food",
+    "cuisine": "italian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "2311 Richard Arrington Jr Blvd N, Birmingham, AL 35203",
+    "area": "Uptown",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Wood-fired Neapolitan pizza near the BJCC, from the Inverness original. Tue–Sun 11 AM–9 PM. Closed Mon · (205) 201-5277",
+    "website": "https://www.capellapizzeria.com/",
+    "closed": [
+     1
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.capellapizzeria.com/about-us/faqs",
+     "kind": "official",
+     "publisher": "Capella Pizzeria",
+     "date": "",
+     "evidence": "Lists Inverness, Trussville and Uptown at the BJCC; Tue–Sun 11–9, closed Mon; 205-201-5277"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-08-12",
+     "evidence": "Scored food-service inspection listed for Capella Pizzeria, 2311 Richard Arrington Jr Blvd N on 2026-08-12"
+    },
+    {
+     "url": "https://bhamnow.com/2025/03/20/capella-pizzeria-to-open-new-location-in-uptown-march-24/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-03-20",
+     "evidence": "Uptown location opened March 24, 2025"
+    }
+   ],
+   "hours": "Tu-Su 11:00-21:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Vestavia Hills (Cahaba Heights)",
+   "chain": false,
+   "card": {
+    "name": "ZOZO's Kitchen (Cahaba Heights)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "3134 Cahaba Heights Rd, Vestavia Hills, AL 35243",
+    "area": "Cahaba Heights",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Greek and Mediterranean plates from the Zoës Kitchen founders; the former Marky's Kitchen, rebranded Apr 2026. Sister to the Homewood ZOZO's",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/04/27/zoes-kitchen-founders-to-open-new-restaurant-in-homewood-rebrand-cahaba-heights-location/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-04-27",
+     "evidence": "Cahaba Heights location rebrands to ZOZO's"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-20",
+     "evidence": "Scored food-service inspection listed for ZOZOs Kitchen, 3134 Cahaba Heights Rd on 2026-11-20"
+    },
+    {
+     "url": "https://toast.app/r/markyskitchen",
+     "kind": "official",
+     "publisher": "ZOZO's (Toast ordering)",
+     "date": "",
+     "evidence": "ZOZO's Kitchen - Cahaba Heights, 3134 Cahaba Heights Road"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Downtown)",
+   "chain": false,
+   "card": {
+    "name": "La MoreliAna Bakery",
+    "category": "dessert",
+    "address": "1821 2nd Ave N, Birmingham, AL 35203",
+    "area": "Downtown",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Family Mexican bakery stall in the Pizitz Food Hall, grown from a dessert truck, opened June 2026: pan dulce, conchas, churro cheesecake, tres leches and flan",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/06/29/la-moreliana-bakery-now-open-at-the-pizitz-food-hall/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-06-29",
+     "evidence": "Now open at the Pizitz Food Hall"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-07-23",
+     "evidence": "Scored food-service inspection listed for La Moreliana Bakery, 1821 2nd Ave N on 2026-07-23"
+    },
+    {
+     "url": "https://www.thepizitz.com/food-hall",
+     "kind": "official",
+     "publisher": "The Pizitz",
+     "date": "",
+     "evidence": "Food hall vendor list"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Downtown)",
+   "chain": false,
+   "card": {
+    "name": "Koinonia",
+    "category": "food",
+    "cuisine": "soul",
+    "meals": [
+     "lunch"
+    ],
+    "address": "1512 6th Ave N, Birmingham, AL 35203",
+    "area": "Downtown",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Communal-table Southern meat-and-three inside the 16th Street Baptist Church Education & Visitor Center, opened Nov 2026: fried chicken, hamburger steak, turnip greens, cornbread. Tue–Sun 10:30 AM–3 PM. Closed Mon",
+    "website": "https://16thstreetevcenter.com/koinonia/",
+    "closed": [
+     1
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/11/11/new-communal-meat-and-three-opens-at-16th-street-baptist-church-visitor-center/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-11-11",
+     "evidence": "Opened at 1512 6th Ave N"
+    },
+    {
+     "url": "https://bhamnow.com/2026/11/16/5-new-businesses-1-closure-in-birmingham-2/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-11-16",
+     "evidence": "Now open; Tue–Sun 10:30–3; menu items"
+    },
+    {
+     "url": "https://www.birminghamtimes.com/2026/11/koinonia-brings-fellowship-southern-comfort-food-to-birminghams-16th-street-baptist-church-education-and-visitor-center/",
+     "kind": "news",
+     "publisher": "The Birmingham Times",
+     "date": "2026-11",
+     "evidence": "Koinonia brings Southern comfort food to the visitor center"
+    },
+    {
+     "url": "https://16thstreetevcenter.com/koinonia/",
+     "kind": "official",
+     "publisher": "16th Street EV Center",
+     "date": "",
+     "evidence": "Koinonia page"
+    }
+   ],
+   "hours": "Tu-Su 10:30-15:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Downtown)",
+   "chain": false,
+   "card": {
+    "name": "Café BMA",
+    "category": "food",
+    "meals": [
+     "lunch"
+    ],
+    "address": "2000 Rev. Abraham Woods Jr. Blvd, Birmingham, AL 35203",
+    "area": "Downtown",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Kathy G & Co. is back running the Birmingham Museum of Art's cafe, reopened Feb 2026. Lunch Wed–Fri 11 AM–2 PM",
+    "website": "https://www.artsbma.org/cafe-bma/",
+    "closed": [
+     0,
+     1,
+     2,
+     6
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.artsbma.org/cafe-bma/",
+     "kind": "official",
+     "publisher": "Birmingham Museum of Art",
+     "date": "",
+     "evidence": "Café BMA page"
+    },
+    {
+     "url": "https://bhamnow.com/2026/02/03/legendary-kathy-g-company-to-reopen-birmingham-museum-of-art-cafe/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-02-03",
+     "evidence": "Opens Feb 11; lunch Wed–Fri 11–2"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-03-12",
+     "evidence": "Scored food-service inspection listed for Cafe BMA by Kathy G, 2000 Rev Abraham Woods Jr Blvd on 2026-03-12"
+    }
+   ],
+   "hours": "We-Fr 11:00-14:00",
+   "geocode_address": "Birmingham Museum of Art"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Avondale)",
+   "chain": false,
+   "card": {
+    "name": "The Broken Knife",
+    "category": "food",
+    "meals": [
+     "lunch"
+    ],
+    "address": "101 40th St S, Birmingham, AL 35222",
+    "area": "Avondale",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Cult-favorite chef-driven sandwich shop, back open in Avondale's Elysian Gardens in 2026: chicken cutlet sandwiches, house-smoked brisket, pastrami and Swiss, French dip. Mon–Fri 11 AM–2 PM. Closed Sat–Sun",
+    "website": "https://www.thebrokenknifebirmingham.com/",
+    "closed": [
+     0,
+     6
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/08/03/the-broken-knife-reopens-in-avondale-a-cult-favorite-sandwich-shop-is-back/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-08-03",
+     "evidence": "Reopened in Avondale at Elysian Gardens"
+    },
+    {
+     "url": "https://www.thebrokenknifebirmingham.com/",
+     "kind": "official",
+     "publisher": "The Broken Knife",
+     "date": "",
+     "evidence": "Official site and lunch menu (search result; site blocks curl)"
+    },
+    {
+     "url": "https://toast.app/r/the-broken-knife-195-vulcan-road/order",
+     "kind": "official",
+     "publisher": "The Broken Knife (Toast ordering)",
+     "date": "",
+     "evidence": "Online ordering, Elysian Gardens"
+    }
+   ],
+   "hours": "Mo-Fr 11:00-14:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (South East Lake)",
+   "chain": false,
+   "card": {
+    "name": "Providers General Store",
+    "category": "food",
+    "meals": [
+     "breakfast",
+     "lunch"
+    ],
+    "also": [
+     "coffee"
+    ],
+    "address": "8039 Rugby Ave, Birmingham, AL 35206",
+    "area": "East Lake",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "General store near Ruffner Mountain with the Humble Pie Café inside, opened Nov 2026: coffee, biscuits, quiche, pimento grilled cheese and soup of the day. Thu–Fri 7 AM–4 PM, Sat–Sun 8 AM–4 PM. Closed Mon–Wed",
+    "website": "https://providersgeneralstore.com/humble-pie/",
+    "closed": [
+     1,
+     2,
+     3
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/11/01/providers-general-store-opens-near-birminghams-ruffner-mountain/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-11-01",
+     "evidence": "Opened near Ruffner Mountain"
+    },
+    {
+     "url": "https://providersgeneralstore.com/humble-pie/",
+     "kind": "official",
+     "publisher": "Providers General Store",
+     "date": "",
+     "evidence": "Humble Pie Café: Thu–Fri 7–4, Sat–Sun 8–4"
+    },
+    {
+     "url": "https://homelybirmingham.com/blog/providers-general-store-opens-at-former-ruffner-relics-site/",
+     "kind": "news",
+     "publisher": "Homely Birmingham",
+     "date": "2026-11",
+     "evidence": "Opens at former Ruffner Relics site"
+    }
+   ],
+   "hours": "Th-Fr 07:00-16:00; Sa-Su 08:00-16:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Irondale",
+   "chain": false,
+   "card": {
+    "name": "Taqueria La Juanita (Irondale)",
+    "category": "food",
+    "cuisine": "mexican",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1819 Crestwood Blvd, Irondale, AL 35210",
+    "area": "Irondale",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Second metro location of the taqueria, with a dining room next to the Waffle House, opened June 2026: tacos, tortas, burritos and quesadillas · (205) 777-3009",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/06/29/new-authentic-mexican-restaurant-opens-2nd-birmingham-area-location-in-irondale/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-06-29",
+     "evidence": "Opened 2nd metro location at 1819 Crestwood Blvd"
+    },
+    {
+     "url": "https://bellyupbirmingham.com/places/taqueria-la-juanita/",
+     "kind": "listing",
+     "publisher": "BellyUp! Birmingham",
+     "date": "",
+     "evidence": "Listing, 1819 Crestwood Blvd"
+    }
+   ],
+   "skip": "parked (uncertain): one dated article (Bham Now 6/29) plus directory listings only"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Hwy 280",
+   "chain": false,
+   "card": {
+    "name": "Yummy Bowl (Hwy 280)",
+    "category": "food",
+    "cuisine": "asian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "4606 US-280, Unit 104, Birmingham, AL 35242",
+    "area": "Hwy 280",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Build-your-own Mongolian stir-fry bowls plus sushi, in River Ridge Shopping Center; the second location of the Homewood original, opened Nov 2026",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/11/16/5-new-businesses-1-closure-in-birmingham-2/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-11-16",
+     "evidence": "Just opened second restaurant at River Ridge, 4606 US-280"
+    },
+    {
+     "url": "https://www.shelbycountyreporter.com/news/yummy-bowl-to-open-second-location-off-280-4c8fd658",
+     "kind": "news",
+     "publisher": "Shelby County Reporter",
+     "date": "2026",
+     "evidence": "Second location off 280"
+    },
+    {
+     "url": "https://maps.apple.com/place?place-id=I49DFD299807D8295",
+     "kind": "listing",
+     "publisher": "Apple Maps",
+     "date": "",
+     "evidence": "Yummy Bowl listing"
+    }
+   ],
+   "geocode_address": "4606 US-280, Birmingham, AL 35242"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Midfield",
+   "chain": false,
+   "card": {
+    "name": "Wing District",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "104 Bessemer Super Hwy, Midfield, AL 35228",
+    "area": "Midfield",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Locally owned wing spot near Western Hills Mall, opened July 2026: 33 wing flavors, chicken and steak hibachi, burgers, tenders, fish and shrimp. Mon–Thu 10:30 AM–9:30 PM, Fri–Sat 10:30–10:30",
+    "website": "https://wingdistrict.fronteats.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/07/28/new-wing-district-brings-hibachi-33-wing-flavors-to-midfield-near-western-hills-mall/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-07-28",
+     "evidence": "Opened July 25, 2026; Mon–Thu 10:30–9:30, Fri–Sat 10:30–10:30"
+    },
+    {
+     "url": "https://wingdistrict.fronteats.com/",
+     "kind": "official",
+     "publisher": "Wing District (ordering)",
+     "date": "",
+     "evidence": "Online ordering, Midfield"
+    },
+    {
+     "url": "https://www.doordash.com/store/wing-district-bessemer-super-hwy-midfield-51636423/",
+     "kind": "listing",
+     "publisher": "DoorDash",
+     "date": "",
+     "evidence": "Store page"
+    }
+   ]
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Birmingham (Roebuck)",
+   "chain": false,
+   "card": {
+    "name": "Wing Kitchen (Roebuck)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "9147 Parkway East, Birmingham, AL 35206",
+    "area": "Roebuck",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Wings, tenders, Philly cheesesteaks, seafood and fried rice across from the Roebuck Walmart, opened Mar 2026",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/03/31/new-wing-kitchen-opens-in-roebuck-a-culinary-delight/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-03-31",
+     "evidence": "New Wing Kitchen opens in Roebuck"
+    },
+    {
+     "url": "https://www.ubereats.com/store/wing-kitchen-birmingham/dPjFzhiiVlSXToqA6SHLKg",
+     "kind": "listing",
+     "publisher": "Uber Eats",
+     "date": "",
+     "evidence": "Store page, 9147 Parkway East"
+    }
+   ],
+   "skip": "parked (uncertain): one dated article (Bham Now 3/31) plus delivery listings only"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Birmingham (Woodlawn)",
+   "chain": false,
+   "card": {
+    "name": "All About Sandwiches",
+    "category": "food",
+    "meals": [
+     "lunch"
+    ],
+    "address": "5422 1st Ave N, Birmingham, AL",
+    "area": "Woodlawn",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Woodlawn burger, hot dog and deli sandwich shop, opened Mar 2026, with fish combos on Fridays · (205) 907-1154",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/03/17/new-burger-hot-dog-joint-now-open-in-woodlawn/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-03-17",
+     "evidence": "Now open at 5422 1st Ave N; 205-907-1154"
+    },
+    {
+     "url": "https://www.wbrc.com/2026/03/31/new-woodlawn-sandwich-shop-is-built-craftsmans-love-cooking/",
+     "kind": "news",
+     "publisher": "WBRC",
+     "date": "2026-03-31",
+     "evidence": "New Woodlawn sandwich shop"
+    }
+   ],
+   "geocode_address": "5422 1st Avenue North, Birmingham, AL 35212"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Birmingham (West End)",
+   "chain": false,
+   "card": {
+    "name": "Bahama Wings Express",
+    "category": "food",
+    "meals": [
+     "breakfast",
+     "lunch",
+     "dinner"
+    ],
+    "address": "748 Lomb Ave SW, Birmingham, AL 35211",
+    "area": "West End",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Wings, barbecue and breakfast plates with a drive-thru, opened summer 2026. Mon–Thu 6:30 AM–8 PM, Fri–Sat 6:30 AM–9 PM. Closed Sun · (205) 201-6547",
+    "closed": [
+     0
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/07/21/new-bbq-wing-restaurant-opens-in-birminghams-west-end/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-07-21",
+     "evidence": "Opened earlier this summer at 748 Lomb Ave; hours"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-10-12",
+     "evidence": "Scored food-service inspection listed for Bahama Wings Express, 748 Lomb Ave SW on 2026-10-12"
+    }
+   ],
+   "hours": "Mo-Th 06:30-20:00; Fr-Sa 06:30-21:00"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Leeds",
+   "chain": false,
+   "card": {
+    "name": "Marano's d'asporto",
+    "category": "food",
+    "cuisine": "italian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "6200 Grand River Blvd E, Leeds, AL 35094",
+    "area": "Leeds",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Italian fast-casual counter at The Shops of Grand River, opened Jan 2026: artisan pizzas, focaccia, sandwiches, salads and Italian entrees, plus grab-and-go",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.wbrc.com/2026/01/17/bongiorno-new-italian-restaurant-opens-leeds/",
+     "kind": "news",
+     "publisher": "WBRC",
+     "date": "2026-01-17",
+     "evidence": "New Italian fast casual opens at The Shops of Grand River"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-05",
+     "evidence": "Scored food-service inspection listed for Maranos Dasporto, 6200 Grand River Blvd on 2026-11-05"
+    }
+   ],
+   "geocode_address": "Marano's, Leeds, Alabama"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Birmingham (Glen Iris)",
+   "chain": false,
+   "card": {
+    "name": "Edolyn's Pies",
+    "category": "dessert",
+    "address": "1025 11th Pl S, Birmingham, AL 35205",
+    "area": "Southside",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Local pie maker's first storefront, a short walk from UAB in Glen Iris, opened Feb 2026. Mon–Fri 10 AM–3 PM",
+    "closed": [
+     0,
+     6
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/02/24/edolyns-pies-opens-new-storefront-in-glen-iris/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-02-24",
+     "evidence": "New storefront at 1025 11th Pl S; Mon–Fri 10–3"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-11-10",
+     "evidence": "Scored food-service inspection listed for Edolyns Pies, 1025 11th Pl S on 2026-11-10"
+    }
+   ],
+   "hours": "Mo-Fr 10:00-15:00"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Homewood",
+   "chain": false,
+   "card": {
+    "name": "Full Circle Doughnuts",
+    "category": "brunch",
+    "meals": [
+     "breakfast",
+     "lunch"
+    ],
+    "address": "1726 28th Ave S, Homewood, AL 35209",
+    "area": "Homewood",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Doughnut shop that also does breakfast and lunch, opened May 2026 in downtown Homewood; half-off doughnuts 2–4 PM. Daily 7 AM–4 PM · (205) 273-2270",
+    "website": "https://www.fullcircledoughnuts.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.fullcircledoughnuts.com/",
+     "kind": "official",
+     "publisher": "Full Circle Doughnuts",
+     "date": "",
+     "evidence": "Open daily 7–4; 1726 28th Ave S; (205) 273-2270"
+    },
+    {
+     "url": "https://www.al.com/life/2026/05/excited-fans-celebrate-as-beloved-chef-opens-new-doughnut-shop-at-familiar-spot-in-alabama.html",
+     "kind": "news",
+     "publisher": "AL.com",
+     "date": "2026-05",
+     "evidence": "Headline: beloved chef opens new doughnut shop"
+    },
+    {
+     "url": "https://business.homewoodchamber.org/list/member/full-circle-doughnuts-1957.htm",
+     "kind": "listing",
+     "publisher": "Homewood Chamber",
+     "date": "",
+     "evidence": "Member listing"
+    }
+   ],
+   "hours": "Mo-Su 07:00-16:00"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Pleasant Grove",
+   "chain": false,
+   "card": {
+    "name": "Thelma's Place",
+    "category": "food",
+    "cuisine": "soul",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "27 Park Rd, Ste 207, Pleasant Grove, AL 35127",
+    "area": "Pleasant Grove",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Soul food cafe, opened 2025: oxtails, neckbones, smothered pork chops, baked chicken, shrimp and grits · (205) 238-5190",
+    "website": "https://thelmasplacellc.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2025/05/15/new-soul-food-restaurant-opens-in-pleasant-grove/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-05-15",
+     "evidence": "New soul food cafe opened in Pleasant Grove"
+    },
+    {
+     "url": "https://thelmasplacellc.com/",
+     "kind": "official",
+     "publisher": "Thelma's Place",
+     "date": "",
+     "evidence": "Official site: Tues–Sun 11–7, Sat 11–4 (its structured data says something else, so hours left off)"
+    },
+    {
+     "url": "https://www.yelp.com/biz/thelma-s-place-pleasant-grove",
+     "kind": "listing",
+     "publisher": "Yelp",
+     "date": "2026-09",
+     "evidence": "Listing updated Sept 2026"
+    }
+   ],
+   "geocode_address": "27 Park Road, Pleasant Grove, AL 35127",
+   "skip": "parked (uncertain): 2025 opening news; official site undated with conflicting hours; Yelp listing only"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Hoover",
+   "chain": true,
+   "card": {
+    "name": "Urban Cookhouse (Stadium Trace)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1017 Marble Terrace, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Hoover outpost of the local fast-casual grill, opened Jan 2026 in Stadium Trace Village: grilled chicken, steak and rice, sandwiches, salads and take-home dinners. Daily 10 AM–9 PM",
+    "website": "https://urbancookhouse.com/hoover/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://hooversun.com/news/urban-cookhouse-opens-jan-19-in-stadium-trace-village/",
+     "kind": "news",
+     "publisher": "Hoover Sun",
+     "date": "2026-01-18",
+     "evidence": "Opens Jan 19; hours 10 a.m.–9 p.m."
+    },
+    {
+     "url": "https://bhamnow.com/2026/01/19/new-urban-cookhouse-opens-today-in-hoovers-stadium-trace-village/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-01-19",
+     "evidence": "Opens today"
+    },
+    {
+     "url": "https://toast.app/r/urban-cookhouse-hoover-1017-marble-terrace/order",
+     "kind": "official",
+     "publisher": "Urban Cookhouse (Toast ordering)",
+     "date": "",
+     "evidence": "Hoover (Stadium Trace), 1017 Marble Terrace"
+    }
+   ],
+   "hours": "Mo-Su 10:00-21:00"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Pelham",
+   "chain": true,
+   "card": {
+    "name": "Wings R King (Pelham)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "3018 Pelham Pkwy, Ste 104, Pelham, AL 35124",
+    "area": "Pelham",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Locally operated wing shop, opened Oct 2026: wings, tenders, burgers and other American favorites",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.shelbycountyreporter.com/news/wings-r-king-celebrates-pelham-opening-with-ribbon-cutting-54dd74b7",
+     "kind": "news",
+     "publisher": "Shelby County Reporter",
+     "date": "2026-10-15",
+     "evidence": "Ribbon cutting Oct 8 in Pelham"
+    },
+    {
+     "url": "https://bhamnow.com/2026/10/05/5-new-businesses-coming-to-birmingham-2-closures/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-10-05",
+     "evidence": "Opening Oct 8 at 3018 Pelham Pkwy #104"
+    },
+    {
+     "url": "https://business.shelbychamber.org/list/member/wings-r-king-14459",
+     "kind": "listing",
+     "publisher": "Shelby County Chamber",
+     "date": "",
+     "evidence": "Member listing"
+    }
+   ],
+   "geocode_address": "3018 Pelham Parkway, Pelham, AL 35124"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Alabaster",
+   "chain": true,
+   "card": {
+    "name": "CAVA (Alabaster)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "725 1st St S, Suite 1301, Alabaster, AL 35007",
+    "area": "Alabaster",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Mediterranean bowls and pitas chain at the Shoppes at District 31, opened Oct 26, 2026. Daily 10:30 AM–10 PM",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/27/cava-lands-in-alabaster-3rd-birmingham-area-spot-now-open/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-10-27",
+     "evidence": "Opened Oct 26 at 725 1st St S, Suite 1301; daily 10:30–10"
+    },
+    {
+     "url": "https://www.shelbycountyreporter.com/news/cava-to-open-at-shoppes-at-district-31-on-oct-26-46af561d",
+     "kind": "news",
+     "publisher": "Shelby County Reporter",
+     "date": "2026-10",
+     "evidence": "To open Oct 26"
+    }
+   ],
+   "hours": "Mo-Su 10:30-22:00",
+   "geocode_address": "725 1st Street South, Alabaster, AL 35007"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Calera",
+   "chain": true,
+   "card": {
+    "name": "PITA Mediterranean Street Food (Calera)",
+    "category": "food",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "12 County Rd 42, Calera, AL 35040",
+    "area": "Calera",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Mediterranean street-food chain in the Feel Good Store food court near Hwy 70: pitas, gyros, bowls and salads · (205) 319-7037",
+    "website": "https://pitastreetfood.com/locations/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://pitastreetfood.com/locations/",
+     "kind": "official",
+     "publisher": "PITA Mediterranean Street Food",
+     "date": "",
+     "evidence": "Locations page lists 12 County Rd 42, (205) 319-7037"
+    },
+    {
+     "url": "https://www.linkedin.com/posts/city-of-calera_this-morning-several-members-of-our-city-activity-7435793622358421504-K-ZI",
+     "kind": "social",
+     "publisher": "City of Calera",
+     "date": "2026",
+     "evidence": "Ribbon cutting for the Feel Good store and Pita Mediterranean Street Food"
+    },
+    {
+     "url": "https://www.grubhub.com/restaurant/pita-mediterranean-street-food-12-county-road-42-calera/16006504",
+     "kind": "listing",
+     "publisher": "Grubhub",
+     "date": "",
+     "evidence": "Ordering page"
+    }
+   ]
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Alabaster",
+   "chain": false,
+   "card": {
+    "name": "The Italian Cookie Company",
+    "category": "dessert",
+    "address": "633 11th Ave SW, Alabaster, AL 35007",
+    "area": "Alabaster",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Italian market and bakery",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/09/24/italian-cookie-company-brings-authentic-eats-sweets-to-alabaster/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-09-24",
+     "evidence": "Italian market, bakery, take-home meals"
+    },
+    {
+     "url": "https://www.theitaliancookiecompany.com/",
+     "kind": "official",
+     "publisher": "The Italian Cookie Company",
+     "date": "",
+     "evidence": "Market + bakery, Tue–Sat 10–6"
+    }
+   ],
+   "skip": "retail market and bakery with take-home meals; no dine-in kitchen confirmed, so left off a nightlife guide"
+  },
+  {
+   "group": "new-casual",
+   "status": "open",
+   "city": "Vestavia Hills",
+   "chain": false,
+   "card": {
+    "name": "Kitchen by Market",
+    "category": "food",
+    "address": "1031 Montgomery Hwy, Ste 123, Vestavia Hills, AL 35216",
+    "area": "Vestavia Hills",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Prepared meals market",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://vestaviavoice.com/businesses/the-kitchen-by-market-opens-in-vestavia-hills/",
+     "kind": "news",
+     "publisher": "Vestavia Voice",
+     "date": "2026-06",
+     "evidence": "Prepared meals / local market"
+    }
+   ],
+   "skip": "prepared-meals market (no dine-in kitchen confirmed) and only one source"
+  },
+  {
+   "group": "hidden-gem",
+   "status": "open",
+   "city": "Hoover",
+   "chain": false,
+   "card": {
+    "name": "Kabob-licious Indo-Pak Grill",
+    "category": "food",
+    "tags": [
+     "hidden gem"
+    ],
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "1841 Montgomery Hwy, Ste 105, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Family-owned Indian and Pakistani grill in a Riverchase strip: kabobs, beef samosas, chicken tikka masala, kadhai and kabob rolls with naan. Tue–Fri 12–3 PM, 4:30–8 PM; Sat 12–8, Sun 12–6. Closed Mon · (205) 407-6777",
+    "gem": "The Takeout named it Alabama's best hole-in-the-wall Indian restaurant (Sept 2026)",
+    "closed": [
+     1
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/07/kabob-licious-in-hoover-crowned-alabamas-best-hole-in-the-wall-indian-restaurant/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-10-07",
+     "evidence": "Named Alabama's best hole-in-the-wall Indian by The Takeout (Sept 2026 list); hours; 205-407-6777"
+    },
+    {
+     "url": "https://www.al.com/life/2026/10/hole-in-the-wall-alabama-restaurant-praised-for-serving-the-best-indian-food-in-the-state.html",
+     "kind": "news",
+     "publisher": "AL.com",
+     "date": "2026-10",
+     "evidence": "Headline: hole-in-the-wall praised for best Indian food in the state"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-08-13",
+     "evidence": "Scored food-service inspection listed for Kabob-Licious, 1841 Montgomery Hwy on 2026-08-13"
+    }
+   ],
+   "hours": "Tu-Fr 12:00-15:00; Tu-Fr 16:30-20:00; Sa 12:00-20:00; Su 12:00-18:00"
+  },
+  {
+   "group": "hidden-gem",
+   "status": "open",
+   "city": "Mountain Brook",
+   "chain": false,
+   "card": {
+    "name": "Davenport's Pizza Palace",
+    "category": "food",
+    "cuisine": "italian",
+    "tags": [
+     "hidden gem"
+    ],
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "2837 Cahaba Rd, Mountain Brook, AL 35223",
+    "area": "Mountain Brook",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Mountain Brook Village pizza parlor since 1964, with checkered tablecloths and vintage arcade games. Mon–Thu 11 AM–9 PM, Fri–Sat 11–10, Sun 4:30–9 PM. A second location is in Vestavia",
+    "gem": "The Takeout named it Alabama's top old-school pizza joint (Nov 2026)"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/11/30/davenports-in-mountain-brook-crowned-alabamas-top-old-school-pizza-joint/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-11-30",
+     "evidence": "Est. 1964 at 2837 Cahaba Rd; hours; Vestavia second location"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-10-22",
+     "evidence": "Scored food-service inspection listed for Davenports Pizza Palace, 2837 Cahaba Rd on 2026-10-22"
+    }
+   ],
+   "hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 16:30-21:00"
+  },
+  {
+   "group": "hidden-gem",
+   "status": "open",
+   "city": "Birmingham (Five Points South)",
+   "chain": false,
+   "card": {
+    "name": "Ranelli's Deli & Cafe",
+    "category": "food",
+    "cuisine": "italian",
+    "tags": [
+     "hidden gem"
+    ],
+    "meals": [
+     "lunch"
+    ],
+    "address": "1225 20th St S, Birmingham, AL 35205",
+    "area": "Southside",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Five Points South Italian deli: hot lunch specials, deli meats, imported cheeses and the Richman's Po-Boy · (205) 933-6983",
+    "gem": "AL.com readers' pick for the best Italian sub in Alabama (May 2026)"
+   },
+   "sources": [
+    {
+     "url": "https://www.al.com/life/2026/05/beloved-restaurant-earns-praise-for-best-italian-sub-in-alabama-do-you-agree.html",
+     "kind": "news",
+     "publisher": "AL.com",
+     "date": "2026-05",
+     "evidence": "Headline: beloved restaurant earns praise for best Italian sub in Alabama"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-08-04",
+     "evidence": "Scored food-service inspection listed for Ranellis Deli #2, 1225 20th St S on 2026-08-04"
+    },
+    {
+     "url": "https://www.yelp.com/biz/ranellis-deli-and-cafe-birmingham",
+     "kind": "listing",
+     "publisher": "Yelp",
+     "date": "2026-09",
+     "evidence": "Listing updated Sept 2026"
+    },
+    {
+     "url": "https://inbirmingham.com/eat-and-drink/ranellis-deli-cafe/",
+     "kind": "listing",
+     "publisher": "InBirmingham (CVB)",
+     "date": "",
+     "evidence": "Visitor bureau listing"
+    }
+   ]
+  },
+  {
+   "group": "hidden-gem",
+   "status": "open",
+   "city": "Vestavia Hills",
+   "chain": false,
+   "card": {
+    "name": "The Local Bourbon House & Eatery",
+    "category": "bar",
+    "tags": [
+     "hidden gem",
+     "live music"
+    ],
+    "also": [
+     "food"
+    ],
+    "address": "633 Montgomery Hwy, Vestavia Hills, AL 35216",
+    "area": "Vestavia Hills",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "both",
+    "grown": false,
+    "note": "Locally owned bourbon bar and kitchen: premium smash burgers, hand-cut fries, live music and football, with a 3,000-plus sq ft patio built out of an old alley in Sept 2026 · (205) 747-0286",
+    "gem": "An old alleyway and parking lot turned into a big bourbon patio off Montgomery Hwy",
+    "website": "https://www.localbourbonhouse.com/"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/09/30/the-local-bourbon-house-and-eatery-adds-outdoor-space-for-vestavia-hills-locals-to-h",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-09-30",
+     "evidence": "Patio expansion from former alleyway; smash burgers, live music"
+    },
+    {
+     "url": "https://www.localbourbonhouse.com/",
+     "kind": "official",
+     "publisher": "The Local Bourbon House",
+     "date": "",
+     "evidence": "633 Montgomery Hwy, Vestavia Hills; (205) 747-0286"
+    }
+   ]
+  },
+  {
+   "group": "hidden-gem",
+   "status": "open",
+   "city": "Trussville",
+   "chain": false,
+   "card": {
+    "name": "Henrietta's Deli",
+    "category": "food",
+    "tags": [
+     "hidden gem"
+    ],
+    "meals": [
+     "breakfast",
+     "lunch",
+     "dinner"
+    ],
+    "address": "201 Main St, Trussville, AL 35173",
+    "area": "Trussville",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Trussville deli that moved in Mar 2026 into the old Con Huevos building by The Three Earred Rabbit: breakfast and lunch sandwiches and salads (get the bacon), plus dinner. Tue–Sat 8 AM–2 PM and 5–9:30 PM. Closed Sun–Mon",
+    "gem": "A small-town deli whose bacon Bham Now tells you to try, now on Trussville's Main Street",
+    "closed": [
+     0,
+     1
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/03/12/henriettas-deli-is-moving-heres-its-new-home-in-trussville/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-03-12",
+     "evidence": "Moving to 201 Main St; breakfast + lunch Tue–Sat 8–2, dinner Tue–Sat 5–9:30"
+    },
+    {
+     "url": "https://trussvillechamber.chambermaster.com/list/member/henrietta-s-deli-2459",
+     "kind": "listing",
+     "publisher": "Trussville Chamber",
+     "date": "",
+     "evidence": "Member listing"
+    },
+    {
+     "url": "https://playpodcasts.com/podcasts/birmingham-news-today-2-min-news-the-daily-news-now/henriettaaposs-deli-opens-new-location-on-main-street",
+     "kind": "news",
+     "publisher": "Birmingham News Today (podcast)",
+     "date": "2026",
+     "evidence": "Henrietta's Deli opens new location on Main Street"
+    }
+   ],
+   "hours": "Tu-Sa 08:00-14:00; Tu-Sa 17:00-21:30",
+   "skip": "parked (uncertain): Bham Now covered the planned March move; no dated confirmation it reopened at 201 Main St beyond a chamber listing and an aggregator podcast"
+  },
+  {
+   "group": "uncertain",
+   "status": "open",
+   "city": "Birmingham (Lakeview)",
+   "chain": false,
+   "card": {
+    "name": "Vito's Burger Joint",
+    "category": "food",
+    "meals": [
+     "breakfast",
+     "lunch"
+    ],
+    "address": "3507 6th Ave S, Birmingham, AL 35222",
+    "area": "Lakeview",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Breakfast-and-lunch burger joint in the former Sneaky Pete's, now run under its longtime operator's own name: burgers, cheesesteaks, chicken sandwiches and breakfast. Mon–Fri 7 AM–2:30 PM",
+    "closed": [
+     0,
+     6
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2025/11/10/familiar-faces-open-new-burger-joint-in-lakeview-photos/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-11-10",
+     "evidence": "Opened fall 2025 at 3507 6th Ave S in the former Sneaky Pete's"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-07-27",
+     "evidence": "Scored food-service inspection listed for Vitos Burger Joint, 3505 6th Ave S on 2026-07-27"
+    },
+    {
+     "url": "https://maps.apple.com/place?place-id=I109C850090988E34",
+     "kind": "listing",
+     "publisher": "Apple Maps",
+     "date": "",
+     "evidence": "Listing: Mon–Fri 7:00 AM–2:30 PM, closed weekends"
+    }
+   ],
+   "hours": "Mo-Fr 07:00-14:30"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Clay",
+   "chain": false,
+   "card": {
+    "name": "Sweet Hickory BBQ",
+    "category": "food",
+    "cuisine": "bbq",
+    "address": "6633 Old Springville Rd, Clay, AL",
+    "area": "Clay",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "New barbecue joint from a pitmaster at Michelin-recommended Austin Whereabouts. Targeting a mid-December 2026 opening, pending inspections, so check it's open before you go",
+    "soon": true,
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/11/20/michelin-praised-pitmaster-to-open-new-bbq-joint-in-birmingham-metro/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-11-20",
+     "evidence": "Opening planned mid-December at 6633 Old Springville Rd"
+    },
+    {
+     "url": "https://www.trussvilletribune.com/2026/11/20/sweet-hickory-bbq-targets-mid-december-opening-in-clay/",
+     "kind": "news",
+     "publisher": "Trussville Tribune",
+     "date": "2026-11-20",
+     "evidence": "Targets mid-December opening, pending inspections"
+    }
+   ],
+   "geocode_address": "6633 Old Springville Road, Clay, AL",
+   "skip": "coming soon - parked: 'targeting mid-December, pending inspections' is not a confirmed opening date"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Hwy 280",
+   "card": {
+    "name": "Melting Pot (Lee Branch)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/07/melting-pot-fondue-restaurant-reopening-in-birmingham-in-winter-2026/",
+     "kind": "news"
+    },
+    {
+     "url": "https://www.meltingpot.com/birmingham-al/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: its own page says both 'opening Winter 2026' and 'Coming Soon - Winter 2027'; no firm date"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Leeds",
+   "card": {
+    "name": "Big Mama's Meat & Three",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/09/18/big-mamas-opening-new-meat-and-three-in-leeds-this-december/",
+     "kind": "news"
+    },
+    {
+     "url": "https://www.trussvilletribune.com/2026/09/26/new-meat-3-eatery-planned-in-leeds/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: tentative Dec 1 date passed with no opening confirmation"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Hoover",
+   "card": {
+    "name": "ZOZO's Kitchen (Riverchase)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/21/zozos-kitchen-coming-to-riverchase-in-hoover/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: no firm date (Bham Now: TBD)"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Chelsea",
+   "card": {
+    "name": "Unnamed Italian restaurant at Valley Post",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.shelbycountyreporter.com/news/new-italian-restaurant-coming-to-valley-post-in-chelsea-4f9a3aeb",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: name and date not announced"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Downtown",
+   "card": {
+    "name": "Ivy & Oak Café",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://ivyandoakcafe.com/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: missed its mid-October target; site still says coming soon"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Parkside",
+   "card": {
+    "name": "Minnie's Golf & Bar",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/02/19/new-mini-golf-bar-coming-to-parkside-in-2026/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: early 2027, no date"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Lakeview",
+   "card": {
+    "name": "Mañana",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.mananabham.com/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: site still coming soon; kitchen not confirmed"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Hwy 280",
+   "card": {
+    "name": "Nami Sushi",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/07/all-you-can-eat-sushi-spot-to-replace-beef-o-bradys-on-us-280/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: no date announced"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Hoover",
+   "card": {
+    "name": "Koi Revolving Sushi Bar",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/08/27/birminghams-first-revolving-sushi-bar-coming-soon-to-hoover/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: no date; under construction"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Homewood",
+   "card": {
+    "name": "Walk-On's Sports Bistreaux (Homewood)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.wbrc.com/2026/12/04/walk-ons-expected-open-homewood-2027/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: spring 2027"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Homewood",
+   "card": {
+    "name": "Real & Rosemary (move)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/11/12/real-rosemary-moving-to-former-maple-street-biscuit-co-space-in-homewood/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: already listed; address change expected spring 2027"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Hoover / Alabaster",
+   "card": {
+    "name": "Shake Shack (Hwy 280 / Alabaster)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.bizjournals.com/birmingham/news/2026/10/25/shake-shack-highway-280-drive-thru.html",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: early 2027 / no date"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Homewood",
+   "card": {
+    "name": "Beignets & Brew (Homewood)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://thehomewoodstar.com/businesses/beignets-brew-plans-first-birmingham-area-location-in-homewo/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: no date"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Downtown",
+   "card": {
+    "name": "Somedays Café",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/10/20/new-birmingham-nonprofit-cafe-will-let-diners-pay-what-they-can/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: pop-ups only; permanent site ~2028"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Trussville",
+   "card": {
+    "name": "Sunshine's Bakery (Trussville)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.trussvilletribune.com/2026/11/13/popular-irondale-bakery-plans-trussville-location/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: no confirmed date; bakery"
+  },
+  {
+   "group": "coming-soon",
+   "status": "soon",
+   "city": "Trussville",
+   "card": {
+    "name": "Culver's (Trussville)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.trussvilletribune.com/2026/11/13/culvers-construction-in-trussville-expected-to-wrap-up-dec-6/",
+     "kind": "news"
+    }
+   ],
+   "skip": "coming soon - hold: construction only; no opening date"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Homewood",
+   "card": {
+    "name": "Foo Hai Handmade Noodles & Dumplings",
+    "category": "food",
+    "address": "1903 29th Ave S, Suite 101, Homewood, AL 35209",
+    "area": "Homewood",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "-"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/09/02/foo-hai-noodles-dumplings-now-open-in-homewood/",
+     "kind": "news",
+     "publisher": "Bham Now"
+    },
+    {
+     "url": "https://www.al.com/life/2026/10/inside-foo-hais-long-journey-to-opening-in-homewood.html",
+     "kind": "news",
+     "publisher": "AL.com"
+    }
+   ],
+   "note": "Expected to be caught by the dedupe step"
+  },
+  {
+   "group": "uncertain",
+   "status": "open",
+   "city": "Chelsea",
+   "chain": false,
+   "card": {
+    "name": "Mo'Bay Beignets & Burgers",
+    "category": "food",
+    "address": "1012 Dunnavant Valley Rd, Chelsea, AL 35043",
+    "area": "Chelsea",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Mobile's Mo'Bay Beignet Co. and Bay Town Burger Co. under one roof at Valley Post, opened Dec 4, 2026: made-from-scratch beignets, chicory coffee, smash burgers and the Beignet Burger",
+    "website": "https://mobaybeignetco.com/locations",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/12/02/mobay-beignets-burgers-opening-at-valley-post-dec-4/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-12-02",
+     "evidence": "Opening Friday, Dec 4 at 1012 Dunnavant Valley Rd; combines Mo'Bay Beignet Co. and Bay Town Burger Co."
+    },
+    {
+     "url": "https://www.facebook.com/share/1HD5TgwkTd/?mibextid=wwXIfr",
+     "kind": "social",
+     "publisher": "Mo'Bay Facebook page",
+     "date": "2026-12-04",
+     "evidence": "Houston confirmed a Dec 4 post 'The wait is officially OVER' (75 reactions); the post itself could not be loaded from the box. Page link taken from mobaybeignetco.com"
+    },
+    {
+     "url": "https://www.shelbycountyreporter.com/news/mobays-beignets-burgers-co-officially-opening-dec-4-78dde877",
+     "kind": "news",
+     "publisher": "Shelby County Reporter",
+     "date": "2026-11-30",
+     "evidence": "Officially opening Dec 4"
+    }
+   ],
+   "owner_confirmed": "Houston confirmed open Dec 5, 2026"
+  },
+  {
+   "group": "uncertain",
+   "status": "open",
+   "city": "Hoover",
+   "chain": true,
+   "card": {
+    "name": "SanPeggio's Pizza (Medford)",
+    "category": "food",
+    "cuisine": "italian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "5250 Medford Dr, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Pizza from the local SanPeggio's chain at Crossings of Hoover, its first franchise location, opened Feb 2026 · (205) 701-7920",
+    "website": "https://www.sanpeggiopizza.com/locations",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://www.sanpeggiopizza.com/locations",
+     "kind": "official",
+     "publisher": "SanPeggio's Pizza",
+     "date": "",
+     "evidence": "Locations page lists MEDFORD, 5250 Medford Dr, Hoover, (205) 701-7920"
+    },
+    {
+     "url": "https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx",
+     "kind": "government",
+     "publisher": "Jefferson County Dept. of Health",
+     "date": "2026-09-09",
+     "evidence": "Scored food-service inspection listed for SanPeggios Pizza, 5250 Medford Dr on 2026-09-09"
+    },
+    {
+     "url": "https://www.bhamwiki.com/w/SanPeggio%27s_Pizza",
+     "kind": "news",
+     "publisher": "Bhamwiki (citing BBJ 2/17/26, AL.com 2/25/26)",
+     "date": "2026-02",
+     "evidence": "First franchise location opened Feb 2026 at Crossings of Hoover"
+    }
+   ]
+  },
+  {
+   "group": "uncertain",
+   "status": "open",
+   "city": "Birmingham (Lakeview)",
+   "chain": false,
+   "card": {
+    "name": "Billy's Tavern",
+    "category": "bar",
+    "address": "2829 6th Ave S, Birmingham, AL 35233",
+    "area": "Lakeview",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Lakeview dive bar since 1982, in an old gas station, reopened July 2025 under longtime Lou's Pub bartender Jesse Thompson: pool tables and the Coca-Cola Santa mural · (205) 202-3883",
+    "website": "https://www.formerlybillystavern.com/",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2025/07/08/billys-tavern-has-reopened-in-lakeview-heres-whats-new/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-07-08",
+     "evidence": "Reopened July 3, 2025 under new owner Jesse Thompson"
+    },
+    {
+     "url": "https://www.formerlybillystavern.com/",
+     "kind": "official",
+     "publisher": "Billy's Tavern",
+     "date": "",
+     "evidence": "Official site: 'Welcome to Billy's', 2829 6th Ave S, (205) 202-3883. The 'formerly' is only in the domain; the bar still calls itself Billy's, so no rename"
+    }
+   ]
+  },
+  {
+   "group": "uncertain",
+   "status": "open",
+   "city": "Homewood",
+   "chain": false,
+   "card": {
+    "name": "Big John's Buffet",
+    "category": "food",
+    "cuisine": "soul",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "162 Oxmoor Rd, Homewood, AL 35209",
+    "area": "Homewood",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Southern comfort-food buffet in West Homewood's old Cantina Tortilla Grill space, opened June 2026: fried chicken, mac and cheese and rotating seasonal sides, plus takeout",
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://thehomewoodstar.com/businesses/big-johns-buffet-now-open-in-west-homewood-serving-southern-c/",
+     "kind": "news",
+     "publisher": "Homewood Star",
+     "date": "2026-07-01",
+     "evidence": "Grand opening June 24 at 162 Oxmoor Rd"
+    },
+    {
+     "url": "https://maps.apple.com/place?place-id=I55C4AF01CE75E2AF",
+     "kind": "listing",
+     "publisher": "Apple Maps",
+     "date": "",
+     "evidence": "Big John's Buffet listing at 162 Oxmoor Rd"
+    }
+   ]
+  },
+  {
+   "group": "uncertain",
+   "status": "open",
+   "city": "Trussville",
+   "chain": false,
+   "card": {
+    "name": "Genghis Bowl",
+    "category": "food",
+    "cuisine": "asian",
+    "meals": [
+     "lunch",
+     "dinner"
+    ],
+    "address": "5899 Trussville Crossings Pkwy, Ste 105, Birmingham, AL 35235",
+    "area": "Trussville",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Build-your-own Mongolian grill bowls and a sushi counter next to the Regal theater at Trussville Crossings, opened spring 2026. Tue–Thu 11 AM–9 PM, Fri–Sat 11–10, Sun 11–9. Closed Mon · (205) 238-5937",
+    "website": "https://genghisbowlal.kwickmenu.com/",
+    "closed": [
+     1
+    ],
+    "tags": []
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/01/23/new-mongolian-grill-opening-soon-in-trussville/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-01-23",
+     "evidence": "Coming to Trussville Crossings Pkwy next to Regal"
+    },
+    {
+     "url": "https://www.linkedin.com/posts/retail-specialists_mongolian-grill-and-sushi-restaurant-sets-activity-7448378555312476160-M6hh",
+     "kind": "social",
+     "publisher": "Retail Specialists (leasing agent)",
+     "date": "2026-04-10",
+     "evidence": "Set to open April 13"
+    },
+    {
+     "url": "https://bhamburbs.beehiiv.com/p/bham-burbs-digest-issue-37",
+     "kind": "news",
+     "publisher": "Bham Burbs Digest",
+     "date": "2026-10-19",
+     "evidence": "'New to try' with address, prices, closed Mondays"
+    },
+    {
+     "url": "https://genghisbowlal.kwickmenu.com/",
+     "kind": "official",
+     "publisher": "Genghis Bowl (online ordering)",
+     "date": "",
+     "evidence": "Ordering site with hours, 5899 Trussville Crossings Pkwy #105"
+    }
+   ],
+   "hours": "Tu-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 11:00-21:00"
+  },
+  {
+   "group": "uncertain",
+   "status": "unknown",
+   "city": "Helena",
+   "card": {
+    "name": "Due Amici Italian",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://hannahsellsbirmingham.com/blog/4085-helena-road-is-old-town-helenas-dinner-table-again",
+     "kind": "news"
+    }
+   ],
+   "skip": "parked (uncertain): open per realtor blogs (Dec 3) and map listings, but no news outlet or first-party page found"
+  },
+  {
+   "group": "uncertain",
+   "status": "unknown",
+   "city": "Homewood",
+   "card": {
+    "name": "Tacos Don Tacho #2",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.restaurantji.com/al/homewood/tacos-don-tacho-2-/",
+     "kind": "news"
+    }
+   ],
+   "skip": "parked (uncertain): county inspection Oct 16, 2026 and directory listings only; no first-party page or news"
+  },
+  {
+   "group": "uncertain",
+   "status": "unknown",
+   "city": "Irondale",
+   "card": {
+    "name": "Royal Ranch House",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://royalranchhouse.com/",
+     "kind": "news"
+    }
+   ],
+   "skip": "parked (uncertain): official site live (1810 Crestwood Blvd) but undated; no news coverage found"
+  },
+  {
+   "group": "uncertain",
+   "status": "closed",
+   "city": "Birmingham",
+   "card": {
+    "name": "Baja California Cantina & Grill (Crestwood)",
+    "category": "food",
+    "address": "",
+    "area": ""
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2024/02/08/mexican-restaurant-on-crestwood-boulevard-has-closed/",
+     "kind": "news"
+    }
+   ],
+   "skip": "rejected: closed (Bham Now, Feb 8, 2024); the Facebook grand-opening video was from Jan 2023"
+  }
+ ]
+}
