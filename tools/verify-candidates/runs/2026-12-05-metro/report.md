@@ -6,7 +6,7 @@
 - Hours go on a card only when an official page or dated local coverage gave them; listing-only hours were left off.
 - Price is set only where a menu showed prices (Pazzo, Zad, Road To Burma).
 - Rerun under Houston's stricter Dec 5 rule: open now, with first-party evidence or dated local news plus another independent source; listings alone do not count. Mo'Bay was added on Houston's confirmation that it opened Dec 4.
-- **spots.json: 389 -> 436** (47 staged, 31 skipped, 19 staged with a related-listing flag).
+- **spots.json: 389 -> 435** (46 staged, 32 skipped, 18 staged with a related-listing flag).
 - This script never commits or pushes. A person reviews the output and pushes it to main, which publishes to GitHub Pages.
 
 ## Staged additions
@@ -58,8 +58,7 @@
 | 43 | Mo'Bay Beignets & Burgers | Chelsea | `s-mobay-beignets-and-burgers` | high | [Bham Now](https://bhamnow.com/2026/12/02/mobay-beignets-burgers-opening-at-valley-post-dec-4/) 2026-12-02<br>[Mo'Bay Facebook page](https://www.facebook.com/share/1HD5TgwkTd/?mibextid=wwXIfr) 2026-12-04<br>[Shelby County Reporter](https://www.shelbycountyreporter.com/news/mobays-beignets-burgers-co-officially-opening-dec-4-78dde877) 2026-11-30 | nominatim (house) |
 | 44 | SanPeggio's Pizza (Medford) (chain, lower priority) | Hoover | `s-sanpeggios-pizza-medford` | high | [SanPeggio's Pizza](https://www.sanpeggiopizza.com/locations)<br>[Jefferson County Dept. of Health](https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx) 2026-09-09<br>[Bhamwiki (citing BBJ 2/17/26, AL.com 2/25/26)](https://www.bhamwiki.com/w/SanPeggio%27s_Pizza) 2026-02 | nominatim (house) |
 | 45 | Billy's Tavern | Birmingham (Lakeview) | `s-billys-tavern` | high | [Bham Now](https://bhamnow.com/2025/07/08/billys-tavern-has-reopened-in-lakeview-heres-whats-new/) 2025-07-08<br>[Billy's Tavern](https://www.formerlybillystavern.com/) | nominatim (house) |
-| 46 | Big John's Buffet | Homewood | `s-big-johns-buffet` | medium | [Homewood Star](https://thehomewoodstar.com/businesses/big-johns-buffet-now-open-in-west-homewood-serving-southern-c/) 2026-07-01<br>[Apple Maps](https://maps.apple.com/place?place-id=I55C4AF01CE75E2AF) | nominatim (house) |
-| 47 | Genghis Bowl | Trussville | `s-genghis-bowl` | high | [Bham Now](https://bhamnow.com/2026/01/23/new-mongolian-grill-opening-soon-in-trussville/) 2026-01-23<br>[Retail Specialists (leasing agent)](https://www.linkedin.com/posts/retail-specialists_mongolian-grill-and-sushi-restaurant-sets-activity-7448378555312476160-M6hh) 2026-04-10<br>[Bham Burbs Digest](https://bhamburbs.beehiiv.com/p/bham-burbs-digest-issue-37) 2026-10-19<br>[Genghis Bowl (online ordering)](https://genghisbowlal.kwickmenu.com/) | census (interpolated) |
+| 46 | Genghis Bowl | Trussville | `s-genghis-bowl` | high | [Bham Now](https://bhamnow.com/2026/01/23/new-mongolian-grill-opening-soon-in-trussville/) 2026-01-23<br>[Retail Specialists (leasing agent)](https://www.linkedin.com/posts/retail-specialists_mongolian-grill-and-sushi-restaurant-sets-activity-7448378555312476160-M6hh) 2026-04-10<br>[Bham Burbs Digest](https://bhamburbs.beehiiv.com/p/bham-burbs-digest-issue-37) 2026-10-19<br>[Genghis Bowl (online ordering)](https://genghisbowlal.kwickmenu.com/) | census (interpolated) |
 
 ## Staged, with a related existing listing (check before merge)
 
@@ -91,7 +90,6 @@
 - **Mo'Bay Beignets & Burgers** vs `s-waldos-chicken-and-beer-chelsea` Waldo's Chicken & Beer (Chelsea) (1012 Dunnavant Valley Rd, Chelsea, AL 35043): same street address (shared building, plaza or food hall; checked it is not a rebrand), 0 m away.
 - **Mo'Bay Beignets & Burgers** vs `s-saws-bbq-chelsea` SAW's BBQ (Chelsea) (1004 Dunnavant Valley Rd, Chelsea, AL 35043): within 100 m (shared building, plaza or food hall; checked it is not a rebrand), 2 m away.
 - **Billy's Tavern** vs `s-cassanova` Cassanova Restaurant & Bar (616 29th St S, Birmingham, AL 35233): within 100 m (shared building, plaza or food hall; checked it is not a rebrand), 93 m away.
-- **Big John's Buffet** vs `s-the-briary` The Briary (609 Oak Grove Rd, Birmingham, AL 35209): within 100 m (shared building, plaza or food hall; checked it is not a rebrand), 46 m away.
 
 ## Warnings
 
@@ -130,6 +128,7 @@
 | Sunshine's Bakery (Trussville) | coming-soon | coming soon - hold: no confirmed date; bakery | [trussvilletribune.com](https://www.trussvilletribune.com/2026/11/13/popular-irondale-bakery-plans-trussville-location/) |
 | Culver's (Trussville) | coming-soon | coming soon - hold: construction only; no opening date | [trussvilletribune.com](https://www.trussvilletribune.com/2026/11/13/culvers-construction-in-trussville-expected-to-wrap-up-dec-6/) |
 | Foo Hai Handmade Noodles & Dumplings | new | duplicate of s-foo-hai (Foo Hai Handmade Noodles + Dumplings, 1903 29th Ave S, Suite 101, Homewood, AL 35209) | [Bham Now](https://bhamnow.com/2026/09/02/foo-hai-noodles-dumplings-now-open-in-homewood/)<br>[AL.com](https://www.al.com/life/2026/10/inside-foo-hais-long-journey-to-opening-in-homewood.html) |
+| Big John's Buffet | uncertain | parked (uncertain): one dated article (Homewood Star, July 1, 2026: grand opening June 24) plus map and menu listings only; no first-party page with dated activity or second dated independent source found, the same standard used to park La Juanita and Wing Kitchen | [Homewood Star](https://thehomewoodstar.com/businesses/big-johns-buffet-now-open-in-west-homewood-serving-southern-c/)<br>[Apple Maps](https://maps.apple.com/place?place-id=I55C4AF01CE75E2AF) |
 | Due Amici Italian | uncertain | parked (uncertain): open per realtor blogs (Dec 3) and map listings, but no news outlet or first-party page found | [hannahsellsbirmingham.com](https://hannahsellsbirmingham.com/blog/4085-helena-road-is-old-town-helenas-dinner-table-again) |
 | Tacos Don Tacho #2 | uncertain | parked (uncertain): county inspection Oct 16, 2026 and directory listings only; no first-party page or news | [restaurantji.com](https://www.restaurantji.com/al/homewood/tacos-don-tacho-2-/) |
 | Royal Ranch House | uncertain | parked (uncertain): official site live (1810 Crestwood Blvd) but undated; no news coverage found | [royalranchhouse.com](https://royalranchhouse.com/) |
@@ -182,6 +181,5 @@
 - **Mo'Bay Beignets & Burgers** (`s-mobay-beignets-and-burgers`), 1012 Dunnavant Valley Rd, Chelsea, AL 35043. Mobile's Mo'Bay Beignet Company and Bay Town Burger Company under one roof at Valley Post, opened Dec 4, 2026: made-from-scratch beignets, chicory coffee, smash burgers and the Beignet Burger
 - **SanPeggio's Pizza (Medford)** (`s-sanpeggios-pizza-medford`), 5250 Medford Dr, Hoover, AL 35244. Pizza from the local SanPeggio's chain at Crossings of Hoover, its first franchise location, opened Feb 2026 · (205) 701-7920
 - **Billy's Tavern** (`s-billys-tavern`), 2829 6th Ave S, Birmingham, AL 35233. Lakeview dive bar since 1982, in an old gas station, reopened July 2025 under longtime Lou's Pub bartender Jesse Thompson: pool tables and the Coca-Cola Santa mural · (205) 202-3883
-- **Big John's Buffet** (`s-big-johns-buffet`), 162 Oxmoor Rd, Homewood, AL 35209. Southern comfort-food buffet in West Homewood's old Cantina Tortilla Grill space, opened June 2026: fried chicken, mac and cheese and rotating seasonal sides, plus takeout
 - **Genghis Bowl** (`s-genghis-bowl`), 5899 Trussville Crossings Pkwy, Ste 105, Birmingham, AL 35235. Build-your-own Mongolian grill bowls and a sushi counter next to the Regal theater at Trussville Crossings, opened spring 2026. Tue–Thu 11 AM–9 PM, Fri–Sat 11–10, Sun 11–9. Closed Mon · (205) 238-5937 Hours for Open tonight: `Tu-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 11:00-21:00`
 
