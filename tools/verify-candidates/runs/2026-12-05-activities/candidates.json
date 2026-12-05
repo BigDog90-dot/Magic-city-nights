@@ -1,0 +1,836 @@
+{
+ "run": {
+  "label": "Seven-county adult activity spots (bowling, skating, climbing, pool, pickleball, paintball, horseback, ATV), Dec 5, 2026",
+  "date": "2026-12-05",
+  "input": "activities-run-2026-12-05.md (search run Dec 5, 2026)",
+  "notes": [
+   "Sources were opened by hand on Dec 5, 2026 (America/Chicago) with web search and fetches; the script checks the count of independent publishers, geocodes, dedupes and validates.",
+   "Scope widened by Houston to Jefferson, Shelby, Blount, Walker, St. Clair, Tuscaloosa and Cullman counties; the run used a local copy of the tool with MAX_KM_FROM_BHAM raised from 60 to 130 so Tuscaloosa and Cullman spots geocode. The repo copy of the tool is unchanged.",
+   "Standard: open now, shown by at least two dated independent sources; directory listings alone never count. Area is the town or city name.",
+   "Hours go on a card only from an official page or dated local coverage. No price was set. No reservation links were added. ATV parks are tagged atv, separate from horseback riding."
+  ]
+ },
+ "candidates": [
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Lucky Strike Birmingham",
+    "tags": [
+     "bowling",
+     "arcade",
+     "sports"
+    ],
+    "also": [
+     "bar"
+    ],
+    "address": "2908 Riverview Rd, Birmingham, AL 35242",
+    "area": "Birmingham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "40-lane bowling center off Highway 280, called Bowlero until its April 2026 rebrand, with an arcade, a sports bar, private rooms, online lane booking and unlimited Night Strike bowling most weeknights · (205) 991-3900",
+    "website": "https://www.luckystrikeent.com/location/lucky-strike-birmingham"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/04/20/popular-280-bowling-entertainment-center-rebranded-includes-new-amenities/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-04-20",
+     "evidence": "Bowlero on 280 rebranded to Lucky Strike in April 2026; 40 lanes, sports bar, arcade; hours listed"
+    },
+    {
+     "url": "https://www.luckystrikeent.com/location/lucky-strike-birmingham",
+     "kind": "official",
+     "publisher": "Lucky Strike Entertainment",
+     "date": "2026-12-07",
+     "evidence": "Weekly promotions dated Monday 12/7; this week's hours Mon 11-11, Tue-Wed 4-11, Thu 11-11, Fri 4-1, Sat 11-1, Sun 11-11; 40 lanes, arcade, sports bar"
+    }
+   ],
+   "hours": "Mo 11:00-23:00; Tu-We 16:00-23:00; Th 11:00-23:00; Fr 16:00-01:00; Sa 11:00-01:00; Su 11:00-23:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Iron City Billiards",
+    "tags": [
+     "pool hall",
+     "billiards"
+    ],
+    "also": [
+     "bar"
+    ],
+    "address": "800 Gadsden Hwy, Birmingham, AL 35235",
+    "area": "Birmingham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Dedicated pool hall on Gadsden Highway that hosts pro events, including the WPBA Iron City Invitational in January 2026, plus an annual 8-ball state championship and open tables the rest of the week"
+   },
+   "sources": [
+    {
+     "url": "https://www.azbilliards.com/tournament/246440-wpba-iron-city-invitational-vi/",
+     "kind": "news",
+     "publisher": "AZBilliards",
+     "date": "2026-01-15",
+     "evidence": "WPBA Iron City Invitational held at Iron City Billiards Jan 15-18, 2026"
+    },
+    {
+     "url": "https://wpba.com/wpba-2026-events-and-results",
+     "kind": "official",
+     "publisher": "Women's Professional Billiard Association",
+     "date": "2026-01-18",
+     "evidence": "2026 WPBA schedule and results list the Olhausen Iron City Invitational VI"
+    },
+    {
+     "url": "https://propooltour.com/event?e=2026-wpba-olhausen-iron-city-invitational-vi",
+     "kind": "listing",
+     "publisher": "ProPoolTour",
+     "date": "2026-01-18",
+     "evidence": "Results: Kristina Tkach won, Pia Filler second"
+    },
+    {
+     "url": "https://allevents.in/alton/icb-8ball-state-championship/200030469477629",
+     "kind": "listing",
+     "publisher": "AllEvents",
+     "date": "2026-10-09",
+     "evidence": "ICB 8-Ball State Championship at Iron City Billiards, Oct 9, 2026"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "High Point Climbing and Fitness",
+    "tags": [
+     "climbing",
+     "bouldering",
+     "fitness"
+    ],
+    "address": "4766 US-280, Birmingham, AL 35242",
+    "area": "Birmingham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Big climbing gym on Highway 280 with 52-foot rope walls, 100-plus boulder problems, auto belays, lead and top-rope classes, a boulder league and fitness and yoga, with day passes and rental gear · (205) 981-9190",
+    "website": "https://www.highpointclimbing.com/locations/birmingham"
+   },
+   "sources": [
+    {
+     "url": "https://www.highpointclimbing.com/locations/birmingham",
+     "kind": "official",
+     "publisher": "High Point Climbing and Fitness",
+     "date": "2026-10-30",
+     "evidence": "Dated Oct 2026 events: Halloween mini comp Oct 30, shoe demo Oct 22, USA Climbing qualifier Oct 10"
+    },
+    {
+     "url": "https://bhamnow.com/2025/12/22/birmingham-boulders-gym-to-permanently-close-dec-31/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-12-22",
+     "evidence": "Named as a remaining metro climbing gym after Birmingham Boulders closed; hours listed"
+    },
+    {
+     "url": "https://birminghammommy.com/beat-the-heat-2026-the-ultimate-indoor-play-guide-for-birmingham-families/",
+     "kind": "news",
+     "publisher": "Birmingham Mommy",
+     "date": "2026-07-30",
+     "evidence": "2026 indoor guide lists Highpoint rock climbing at 4766 US-280"
+    },
+    {
+     "url": "https://crankclimbing.org/2026/03/on-losing-a-third-place/",
+     "kind": "news",
+     "publisher": "Crank Chronicles",
+     "date": "2026-03-02",
+     "evidence": "Climber's essay refers to the corporate gym as the remaining option after B2 closed"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Vestavia Hills (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Vestavia Bowl",
+    "tags": [
+     "bowling",
+     "leagues"
+    ],
+    "address": "1429 Montgomery Hwy, Vestavia Hills, AL 35216",
+    "area": "Vestavia Hills",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Old-school neighborhood bowling alley on Highway 31 in Vestavia Hills that runs adult league nights through its 2026-2027 season and hosts high school bowling tournaments",
+    "website": "https://www.vestaviabowl.com/"
+   },
+   "sources": [
+    {
+     "url": "https://www.vestaviabowl.com/",
+     "kind": "official",
+     "publisher": "Vestavia Bowl",
+     "date": "2026",
+     "evidence": "Official site posts a 2026-2027 bowling season league schedule PDF (seen via search; site blocks curl)"
+    },
+    {
+     "url": "https://gofan.co/event/6969212",
+     "kind": "listing",
+     "publisher": "GoFan (Hoover High School)",
+     "date": "2026-10-26",
+     "evidence": "2026 Hoover Bowling Invitational at Vestavia Bowl, 1429 Montgomery Hwy, Oct 26, 2026"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Hoover (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Hoover Heights Climbing Center",
+    "tags": [
+     "climbing"
+    ],
+    "address": "5508 Stadium Trace Pkwy, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "City-run climbing center inside the Finley Center at the Hoover Met with 19 themed climbing elements like the Leap of Faith, hourly sessions with harness, shoes and staff belays, no age limit. Hours shift for big events · (205) 739-7364",
+    "website": "https://hoovermetcomplex.com/finley-center/adventure/"
+   },
+   "sources": [
+    {
+     "url": "https://hoovermetcomplex.com/finley-center/adventure/",
+     "kind": "gov",
+     "publisher": "City of Hoover (Hoover Met Complex)",
+     "date": "2026",
+     "evidence": "Official page: 19 elements, 1-hour sessions with gear, hours Mon-Fri 3-7, Sat 10-6, Sun 12-6, subject to events"
+    },
+    {
+     "url": "https://bhamnow.com/2025/12/22/birmingham-boulders-gym-to-permanently-close-dec-31/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-12-22",
+     "evidence": "Listed as a remaining metro climbing spot with address and hours"
+    },
+    {
+     "url": "https://climbmap.life/places/hoover-heights-climbing-center-e2425b1a",
+     "kind": "listing",
+     "publisher": "Climb Map",
+     "date": "2026-09-30",
+     "evidence": "Official information checked 2026-09-30"
+    }
+   ],
+   "hours": "Mo-Fr 15:00-19:00; Sa 10:00-18:00; Su 12:00-18:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Hoover (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Tap Ins",
+    "tags": [
+     "golf simulator",
+     "duckpin",
+     "sports"
+    ],
+    "also": [
+     "bar"
+    ],
+    "address": "5844 Elsie Rd, Hoover, AL 35244",
+    "area": "Hoover",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Golf lounge and sports bar in Knox Square, opened August 2025 by an Army veteran: bookable TrackMan golf bays, mini bowling, shuffleboard and games, plus cocktails, bar food and weekday happy hour 3–6 · (205) 999-6797",
+    "website": "https://tapinsgolflounge.com/"
+   },
+   "sources": [
+    {
+     "url": "https://www.hooversmagazine.com/food-drink/tee-it-off-9d6fcb0a",
+     "kind": "news",
+     "publisher": "Hoover's Magazine",
+     "date": "2026-05-05",
+     "evidence": "Feature on Tap Ins Golf Lounge in Knox Square; opened August 2025"
+    },
+    {
+     "url": "https://enjoyhoover.com/read/business/now-open/",
+     "kind": "news",
+     "publisher": "Enjoy Hoover",
+     "date": "2025-09-01",
+     "evidence": "Now open: Tap Ins Golf Lounge & Bar with TrackMan simulators, duckpin bowling, shuffleboard"
+    },
+    {
+     "url": "https://tapinsgolflounge.com/contact/",
+     "kind": "official",
+     "publisher": "Tap Ins",
+     "date": "2026-12-12",
+     "evidence": "Hours Mon-Tue 11-11, Wed 11-12, Thu 11-11, Fri-Sat 11-12, Sun 11-10; Winter Cup sign-up Dec 12"
+    }
+   ],
+   "hours": "Mo-Tu 11:00-23:00; We 11:00-24:00; Th 11:00-23:00; Fr-Sa 11:00-24:00; Su 11:00-22:00"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Pickle & Pour",
+    "tags": [
+     "pickleball"
+    ],
+    "address": "7001 Crestwood Blvd, Suite 300, Birmingham, AL 35210",
+    "area": "Birmingham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Indoor pickleball club in Crestwood with seven lit courts, booked online by members and pay-to-play guests; the owners say a restaurant and bar are coming but have not opened yet · (205) 842-0519",
+    "website": "https://pickle-and-pour.com/"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2026/02/02/new-pickleball-spot-pickle-pour-now-open-on-crestwood-blvd/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2026-02-02",
+     "evidence": "Now open with seven courts; restaurant and bar planned"
+    },
+    {
+     "url": "https://pickle-and-pour.com/",
+     "kind": "official",
+     "publisher": "Pickle & Pour",
+     "date": "2026",
+     "evidence": "Courts open; full restaurant and bar joining in late 2026"
+    },
+    {
+     "url": "https://www.joinzer.com/courts/pickle-and-pour-courtside-kitchen-and-bar-birmingham-al",
+     "kind": "listing",
+     "publisher": "Joinzer",
+     "date": "2026-08",
+     "evidence": "Listing published Aug 2026 from operator info: 7 indoor courts, reservations, members and pay to play"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Birmingham (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Fun City Adventure Park",
+    "tags": [
+     "trampoline park",
+     "ninja course"
+    ],
+    "address": "7001 Crestwood Blvd, Suite 1100, Birmingham, AL 35210",
+    "area": "Birmingham",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Big indoor adventure park in the former Edge Theater in Crestwood, opened July 2025, with trampolines, climbing walls, ninja courses and bumper cars for kids, teens and grown-ups",
+    "website": "https://funcitybirmingham.com/"
+   },
+   "sources": [
+    {
+     "url": "https://bhamnow.com/2025/07/21/new-adventure-park-opens-at-former-edge-theater-in-birmingham/",
+     "kind": "news",
+     "publisher": "Bham Now",
+     "date": "2025-07-21",
+     "evidence": "New adventure park opens at the former Edge Theater"
+    },
+    {
+     "url": "https://birminghammommy.com/beat-the-heat-2026-the-ultimate-indoor-play-guide-for-birmingham-families/",
+     "kind": "news",
+     "publisher": "Birmingham Mommy",
+     "date": "2026-07-30",
+     "evidence": "NEW in the 2026 guide: Fun City Adventure Park, suitable for all ages including adults"
+    },
+    {
+     "url": "https://funcitybirmingham.com/",
+     "kind": "official",
+     "publisher": "Fun City Adventure Park",
+     "date": "2026",
+     "evidence": "Official site: 7001 Crestwood Blvd #1100; trampolines, climbing walls, ninja courses, bumper cars"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Bessemer (Jefferson County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Roller Motion Skate Center",
+    "tags": [
+     "roller skating"
+    ],
+    "address": "2474 Morgan Rd, Bessemer, AL 35022",
+    "area": "Bessemer",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Family-run roller rink in Bessemer since 1995, recently remodeled, with a 15,000-square-foot neon-lit hardwood floor, public skate sessions, a snack bar and private parties · (205) 424-7000",
+    "website": "https://www.rollermotionskatecenter.com/"
+   },
+   "sources": [
+    {
+     "url": "https://www.wbrc.com/2026/10/16/violence-prevention-skate-event-returns-bessemer/",
+     "kind": "news",
+     "publisher": "WBRC",
+     "date": "2026-10-15",
+     "evidence": "Violence prevention skate event held at Roller Motion Skate Center, Oct 2026"
+    },
+    {
+     "url": "https://www.rollermotionskatecenter.com/page2",
+     "kind": "official",
+     "publisher": "Roller Motion Skate Center",
+     "date": "2026",
+     "evidence": "Built 1995; 15,000 sq ft hardwood floor; recently remodeled; parties; (205) 424-7000"
+    }
+   ],
+   "geocode_address": "2474 Morgan Road, Bessemer, AL 35022"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Pelham (Shelby County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Rockin' K Guided Horseback Rides at Oak Mountain",
+    "tags": [
+     "horseback riding",
+     "trail rides",
+     "outdoors"
+    ],
+    "address": "Oak Mountain State Park, 200 Terrace Dr, Pelham, AL 35124",
+    "area": "Pelham",
+    "dress": "casual",
+    "mood": "lowkey",
+    "setting": "outdoor",
+    "grown": false,
+    "note": "One-hour guided horseback trail rides on Oak Mountain State Park's equestrian trails, run by Rockin' K since October 2026, for riders 8 and up under 230 pounds. Book by call or text · (334) 324-3537",
+    "website": "https://www.alapark.com/parks/oak-mountain-state-park/guided-horseback-rides"
+   },
+   "sources": [
+    {
+     "url": "https://www.alapark.com/parks/oak-mountain-state-park/guided-horseback-rides",
+     "kind": "gov",
+     "publisher": "Alabama State Parks (ADCNR)",
+     "date": "2026",
+     "evidence": "Rockin' K one-hour guided rides on equine trails, ages 8+, 230 lb limit, reservations by call/text 334-324-3537"
+    },
+    {
+     "url": "https://riverstonerg.com/blog/where-does-an-oak-mountain-day-go-when-double-oak-lake-is-low",
+     "kind": "news",
+     "publisher": "Riverstone Realty Group blog",
+     "date": "2026-11",
+     "evidence": "November 2026 Oak Mountain guide: park announced Oct 13 that Rockin' K now offers guided horseback rides"
+    }
+   ],
+   "geocode_address": "200 Terrace Drive, Pelham, AL 35124"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Springville (Blount County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "The Ridge Outdoor Adventure Park",
+    "tags": [
+     "atv",
+     "off-road",
+     "outdoors"
+    ],
+    "address": "8745 Pine Mountain Rd, Springville, AL 35146",
+    "area": "Springville",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "outdoor",
+    "grown": false,
+    "note": "Off-road park on Pine Mountain with about 35 miles of marked ATV and side-by-side trails, motocross tracks, ATV rentals and camping. Open Fri–Sun 9 AM–6 PM (to 5 in winter); rain can close trails, so call first",
+    "website": "https://www.ridgeriding.com/",
+    "closed": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.ridgeriding.com/",
+     "kind": "official",
+     "publisher": "The Ridge",
+     "date": "2026-10-10",
+     "evidence": "New trail post Oct 10, 2026; hours Fri-Sun 9-6 (9-5 winter); ATV rentals"
+    },
+    {
+     "url": "https://allevents.in/springville/ber-memorial-weekend-ridge-ride/200030011717800",
+     "kind": "listing",
+     "publisher": "AllEvents",
+     "date": "2026-05-23",
+     "evidence": "BER Memorial Weekend Ridge Ride at The Ridge, May 23, 2026"
+    },
+    {
+     "url": "https://visitstclairalabama.com/things-to-do/the-ridge-outdoor-adventure-park-ridgeline-airsoft/",
+     "kind": "listing",
+     "publisher": "Visit St. Clair",
+     "date": "",
+     "evidence": "County tourism listing for The Ridge Outdoor Adventure Park"
+    }
+   ],
+   "geocode_address": "8745 Pine Mountain Road, Springville, AL 35146"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Odenville (St. Clair County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Back 40",
+    "tags": [
+     "atv",
+     "off-road",
+     "outdoors"
+    ],
+    "address": "3315 Old Margaret Rd, Odenville, AL 35120",
+    "area": "Odenville",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "outdoor",
+    "grown": false,
+    "note": "Rugged, muddy off-road park in Odenville with ATV trails for riders of all skill levels, plus group rides and charity events. Bring your own machine and call ahead · (205) 601-5308"
+   },
+   "sources": [
+    {
+     "url": "https://allevents.in/odenville/toydrive/200031064068901",
+     "kind": "social",
+     "publisher": "Back 40 (event via AllEvents)",
+     "date": "2026-12-12",
+     "evidence": "Toy drive hosted by Back 40, Dec 12, 2026"
+    },
+    {
+     "url": "https://allevents.in/odenville/adys-off-road-adventure-2026/200029701263615",
+     "kind": "listing",
+     "publisher": "Ady's Off-Road Adventure (via AllEvents)",
+     "date": "2026-05-30",
+     "evidence": "Ady's Off-Road Adventure 2026 held at Back 40, May 30, 2026"
+    },
+    {
+     "url": "https://visitstclairalabama.com/things-to-do/back-40/",
+     "kind": "listing",
+     "publisher": "Visit St. Clair",
+     "date": "",
+     "evidence": "County tourism listing: off-road ATV park, 3315 Old Margaret Road, (205) 601-5308"
+    }
+   ],
+   "geocode_address": "3315 Old Margaret Road, Odenville, AL 35120"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Bremen (Cullman County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Stony Lonesome OHV Park",
+    "tags": [
+     "atv",
+     "off-road",
+     "outdoors"
+    ],
+    "address": "10075 AL-69, Bremen, AL 35033",
+    "area": "Bremen",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "outdoor",
+    "grown": false,
+    "note": "Cullman County-owned off-highway vehicle park near Smith Lake with ATV, side-by-side and dirt bike trails, monthly night rides and 24-hour rides. Open Fri–Mon; call before hauling · (256) 287-1133",
+    "closed": [
+     2,
+     3,
+     4
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.cullmantribune.com/2026/10/20/county-to-consider-stony-lonesome-cabin-storage-building-contracts/",
+     "kind": "news",
+     "publisher": "The Cullman Tribune",
+     "date": "2026-10-20",
+     "evidence": "County considering cabin and storage building contracts for Stony Lonesome OHV Park, 10075 Alabama Highway 69, Bremen"
+    },
+    {
+     "url": "http://stonylonesomeohv.us/",
+     "kind": "official",
+     "publisher": "Stony Lonesome OHV Park",
+     "date": "2026",
+     "evidence": "Hours Sun-Mon 8:30-5, Fri-Sat 8:30-6, closed Tue-Thu; 2026 events incl. night rides and 24-hour rides Jul 25 and Oct 24 (read via search; site did not load by curl)"
+    },
+    {
+     "url": "https://iheartsmithlake.com/blog/stony-lonesomes-real-season-starts-after-sundown",
+     "kind": "news",
+     "publisher": "I Heart Smith Lake (realty blog)",
+     "date": "2026-09",
+     "evidence": "Fall 2026 night-ride calendar at Stony Lonesome"
+    }
+   ],
+   "hours": "Mo 08:30-17:00; Fr-Sa 08:30-18:00; Su 08:30-17:00",
+   "geocode_address": "10075 Alabama Highway 69, Bremen, AL 35033"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Cullman (Cullman County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Cullman Bowling Center",
+    "tags": [
+     "bowling",
+     "leagues",
+     "live music"
+    ],
+    "also": [
+     "bar"
+    ],
+    "address": "1710 Tally Ho St, Cullman, AL 35055",
+    "area": "Cullman",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Family-owned 24-lane bowling center open since 1976, with league nights Monday through Thursday, an arcade and the Valley Tavern and Grille, which has karaoke Wednesdays and live music Tuesday to Saturday nights",
+    "website": "https://www.cullmanbowling.com/"
+   },
+   "sources": [
+    {
+     "url": "https://www.cullmantribune.com/2026/06/28/cullman-bowling-center-celebrates-50-years/",
+     "kind": "news",
+     "publisher": "The Cullman Tribune",
+     "date": "2026-06-28",
+     "evidence": "Celebrated 50 years June 20, 2026; leagues Mon-Thu; Valley Tavern and Grille, karaoke Wednesdays, live music Tue-Sat"
+    },
+    {
+     "url": "https://www.cullmanbowling.com/",
+     "kind": "official",
+     "publisher": "Cullman Bowling Center",
+     "date": "2026",
+     "evidence": "Official site (c) 2024-2026"
+    }
+   ],
+   "geocode_address": "1710 Tallyho St SW, Cullman, AL 35055"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Cullman (Cullman County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Sportsworld Skate Center",
+    "tags": [
+     "roller skating",
+     "escape room"
+    ],
+    "address": "90 County Road 1223, Cullman, AL 35058",
+    "area": "Cullman",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Longtime Cullman roller rink remodeled by new owners, with open skate Thursday 6–9 PM, Friday and Saturday nights 7–11 PM and weekend afternoons, VR escape rooms, an arcade and a snack bar · (256) 739-4050",
+    "website": "https://sportsworldskate.com/",
+    "closed": [
+     1,
+     2,
+     3
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.cullmantribune.com/2026/08/31/sportsworld-tan-shack-undergo-facelifts-with-new-owners/",
+     "kind": "news",
+     "publisher": "The Cullman Tribune",
+     "date": "2026-08-31",
+     "evidence": "Sportsworld Skate Center remodeled under new owners Shae and Valerie Gentry"
+    },
+    {
+     "url": "https://www.cullmantribune.com/2026/10/27/halloween-events-from-oct-27-31/",
+     "kind": "news",
+     "publisher": "The Cullman Tribune",
+     "date": "2026-10-27",
+     "evidence": "Halloween trunk-or-treat at Sportsworld Oct 31, 2026"
+    },
+    {
+     "url": "https://sportsworldskate.com/",
+     "kind": "official",
+     "publisher": "Sportsworld Skate Center",
+     "date": "2026",
+     "evidence": "Open skate Thu 6-9, Fri 7-11, Sat 2-5 and 7-11, Sun 2-5; VR escape rooms; 90 Co Rd 1223"
+    }
+   ],
+   "geocode_address": "90 County Road 1223, Cullman, AL 35058"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Tuscaloosa (Tuscaloosa County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Lucky Strike Tuscaloosa",
+    "tags": [
+     "bowling",
+     "arcade",
+     "sports"
+    ],
+    "also": [
+     "bar"
+    ],
+    "address": "2001 McFarland Blvd E, Tuscaloosa, AL 35404",
+    "area": "Tuscaloosa",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "Tuscaloosa's 40-lane bowling center, renamed from Bowlero in March 2026, with blacklight bowling, a 78-game arcade, a bar and food, and weekend family unlimited bowling · (205) 518-7781",
+    "website": "https://www.luckystrikeent.com/location/lucky-strike-tuscaloosa"
+   },
+   "sources": [
+    {
+     "url": "https://www.tuscaloosanews.com/story/news/2026/03/12/bowlero-bowling-alley-rebrands-as-lucky-strike/88978602007/",
+     "kind": "news",
+     "publisher": "The Tuscaloosa News",
+     "date": "2026-03-12",
+     "evidence": "Bowlero on McFarland Blvd rebrands as Lucky Strike (headline and summary seen in search; page blocks curl)"
+    },
+    {
+     "url": "https://www.luckystrikeent.com/location/lucky-strike-tuscaloosa",
+     "kind": "official",
+     "publisher": "Lucky Strike Entertainment",
+     "date": "2026-12-05",
+     "evidence": "This week's hours posted; holiday party promo valid through 12/30/26; 2001 McFarland Blvd E"
+    }
+   ]
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Tuscaloosa (Tuscaloosa County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Shindig Family Entertainment Center",
+    "tags": [
+     "bowling",
+     "laser tag",
+     "arcade"
+    ],
+    "address": "5800 McFarland Blvd E, Tuscaloosa, AL 35405",
+    "area": "Tuscaloosa",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "All-in-one fun center on McFarland Boulevard with bowling lanes that host school and youth tournaments, an 18-player laser tag arena, an arcade, and a restaurant with a lounge · (205) 650-7777"
+   },
+   "sources": [
+    {
+     "url": "https://allevents.in/tuscaloosa/first-annual-wildcat-invitational/200031168852947",
+     "kind": "listing",
+     "publisher": "Hale County High School Bowling (via AllEvents)",
+     "date": "2026-12-04",
+     "evidence": "First Annual Wildcat Invitational bowling tournament at Shindig, Dec 4, 2026"
+    },
+    {
+     "url": "https://www.tournamentbowl.com/open/TournamentHome.cfm?ID_Tournament=37710",
+     "kind": "listing",
+     "publisher": "Youth of Alabama Tournament Series (TournamentBowl)",
+     "date": "2027-01-17",
+     "evidence": "YATS 3-4 Tuscaloosa tournament at Shindig, Jan 17, 2027"
+    },
+    {
+     "url": "https://visittuscaloosa.com/listing/shindig/",
+     "kind": "listing",
+     "publisher": "Visit Tuscaloosa",
+     "date": "",
+     "evidence": "Tourism listing: bowling, laser tag, arcade, restaurant with lounge; (205) 650-7777"
+    }
+   ],
+   "geocode_address": "5800 McFarland Boulevard East, Tuscaloosa, AL 35405"
+  },
+  {
+   "group": "new",
+   "status": "open",
+   "city": "Northport (Tuscaloosa County)",
+   "chain": false,
+   "card": {
+    "category": "activity",
+    "name": "Crimson Rage",
+    "tags": [
+     "rage room"
+    ],
+    "address": "2403 10th St, Suite B, Northport, AL 35476",
+    "area": "Northport",
+    "dress": "casual",
+    "mood": "social",
+    "setting": "indoor",
+    "grown": false,
+    "note": "West Alabama's first rage room, opened in Northport in March 2026: three rooms where groups smash glass, TVs and car parts, plus neon paint splatter and real-car smashing, booked by session · (205) 442-3160",
+    "website": "https://www.crimsonrage.us/"
+   },
+   "sources": [
+    {
+     "url": "https://thecrimsonwhite.com/129720/culture/crimson-rage-brings-rage-room-therapy-to-tuscaloosa/",
+     "kind": "news",
+     "publisher": "The Crimson White",
+     "date": "2026-08-23",
+     "evidence": "Opened March 2026 in Northport; three rage rooms"
+    },
+    {
+     "url": "https://www.crimsonrage.us/",
+     "kind": "official",
+     "publisher": "Crimson Rage",
+     "date": "2026",
+     "evidence": "Holiday gift cards; 2403 B 10th Street, Northport; 205-442-3160; rage, splatter, car smashing"
+    }
+   ],
+   "geocode_address": "2403 10th Street, Northport, AL 35476"
+  }
+ ]
+}
