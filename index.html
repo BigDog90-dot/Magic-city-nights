@@ -553,6 +553,23 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
   if(off)document.documentElement.classList.add("mcn-thanks-off");
 })();
 </script>
+
+<style>
+/* Investor proof strip: three one-line chips above the date planner. */
+.mcn-proof{margin:0;min-width:0}
+.mcn-proof dl{display:grid;gap:0;margin:0;min-width:0;background:#0B1426;border:1px solid rgba(212,175,55,.45);border-radius:12px}
+.mcn-proof-item{margin:0;min-width:0;padding:4px 10px;display:grid;grid-template-columns:6.7rem minmax(0,1fr);gap:8px;align-items:baseline;border-bottom:1px solid rgba(212,175,55,.22)}
+.mcn-proof-item:last-child{border-bottom:0}
+.mcn-proof-item dt{margin:0;font-family:var(--display);font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#D4AF37;line-height:1.2;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.mcn-proof-item dd{margin:0;font-family:var(--body);font-size:.75rem;font-weight:500;line-height:1.25;color:#F5F1E8;overflow-wrap:anywhere}
+body.shared .mcn-proof{display:none!important}
+@media (min-width:640px){
+  .mcn-proof dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:transparent;border:0;border-radius:0}
+  .mcn-proof-item{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 8px;border:1px solid rgba(212,175,55,.45);border-radius:10px;align-content:start}
+  .mcn-proof-item:last-child{border:1px solid rgba(212,175,55,.45)}
+}
+</style>
+
 </head>
 <body>
 
@@ -584,6 +601,23 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
     })();
     </script>
   </header>
+
+  <section class="mcn-proof" aria-label="Site snapshot">
+    <dl>
+      <div class="mcn-proof-item">
+        <dt>Traction</dt>
+        <dd>106 newsletter subscribers</dd>
+      </div>
+      <div class="mcn-proof-item">
+        <dt>Revenue path</dt>
+        <dd>Ticket affiliate and reservation partnerships, in setup</dd>
+      </div>
+      <div class="mcn-proof-item">
+        <dt>Local lock-in</dt>
+        <dd>Featured local vendors: Candle Cow Bar and Sydney Nicole Candle Co.</dd>
+      </div>
+    </dl>
+  </section>
 
   <section id="shared" hidden aria-live="polite"></section>
 
