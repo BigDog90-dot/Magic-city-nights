@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Magic City Nights | Birmingham Date Planner</title>
 <meta name='impact-site-verification' value='c2ec4ce5-5881-49ae-aca3-ebd6d39daf71'>
-<meta name="description" content="Plan a Birmingham date night or night out. Pick restaurants, lounges, bars, dessert and things to do around the Magic City, or roll a surprise plan and send the invite.">
+<meta name="description" content="Plan a Birmingham date night or night out. Pick restaurants, bars, lounges, dessert and things to do, or roll a surprise plan and send the invite.">
 <meta name="theme-color" content="#0B1426">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,6 +32,64 @@
 <meta name="twitter:description" content="Plan a Birmingham date night or night out. Pick restaurants, lounges, bars, dessert and things to do around the Magic City, or roll a surprise plan and send the invite.">
 <meta name="twitter:image" content="https://magiccitynights.com/images/og-image.jpg">
 <meta name="twitter:image:alt" content="Magic City Nights, Birmingham, AL">
+<!-- Structured data: Organization (shared on every page), WebSite and this page. Add more owned profiles to sameAs. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://magiccitynights.com/#organization",
+   "name": "Magic City Nights",
+   "url": "https://magiccitynights.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://magiccitynights.com/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "description": "Magic City Nights is a free planner for date nights and nights out in Birmingham, AL.",
+   "areaServed": {
+    "@type": "City",
+    "name": "Birmingham, AL"
+   },
+   "sameAs": [
+    "https://www.facebook.com/1401480659723720"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://magiccitynights.com/#website",
+   "name": "Magic City Nights",
+   "url": "https://magiccitynights.com/",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://magiccitynights.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://magiccitynights.com/#webpage",
+   "url": "https://magiccitynights.com/",
+   "name": "Magic City Nights | Birmingham Date Planner",
+   "headline": "Build a Birmingham date",
+   "description": "Plan a Birmingham date night or night out. Pick restaurants, bars, lounges, dessert and things to do, or roll a surprise plan and send the invite.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://magiccitynights.com/#website"
+   },
+   "author": {
+    "@id": "https://magiccitynights.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://magiccitynights.com/#organization"
+   },
+   "datePublished": "2026-11-21",
+   "dateModified": "2026-12-10"
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="images/logo-simple.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,6 +134,9 @@ header h1{font-family:"Playfair Display", Georgia, serif;font-size:clamp(2.1rem,
 h2{font-size:1.25rem;font-weight:800}
 h3{font-size:1rem;font-weight:600}
 .sub{color:var(--muted);margin:6px 0 0}
+.mcn-def{font-size:.95rem}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0}
+.foot-links a{color:var(--accent);font-weight:600}
 .logo{display:block;width:auto;height:clamp(118px,17vh,160px);max-width:100%;margin:0 auto 12px}
 .brand-logo{display:block;width:auto;max-width:100%;margin:0 auto}
 .plan-logo{height:clamp(120px,32vw,170px)}
@@ -400,7 +461,7 @@ button,a,select,label{touch-action:manipulation;-webkit-tap-highlight-color:tran
 }
 /* Shared plan page (opened from an invite link) */
 body.shared .wrap > :not(header):not(#shared){display:none !important}
-body.shared #headline, body.shared #subline{display:none}
+body.shared #headline, body.shared #subline, body.shared #mcn-def{display:none}
 #shared{display:grid;gap:34px}
 .sh-top{display:grid;gap:14px}
 .sh-top h1{font-size:clamp(2rem,8vw,2.6rem);line-height:1.1}
@@ -599,6 +660,7 @@ try { // a Rewards member who is already signed in on this device
   <header>
     <img class="logo" src="images/logo-simple.webp" width="340" height="399" alt="Magic City Nights, Birmingham, AL" fetchpriority="high" decoding="async">
     <h1 id="headline">Build a <em>Birmingham</em> date</h1>
+    <p class="sub mcn-def" id="mcn-def">Magic City Nights is a free planner for date nights and nights out in Birmingham, AL.</p>
     <p class="sub" id="subline">Pick your spots, or let it surprise you.</p>
 
     <!-- THANKSGIVING 2026 START -->
@@ -830,14 +892,18 @@ Lounge name | $$$ | Downtown | low key | grown</pre>
 
   <p class="note" id="status" hidden></p>
   <footer class="site-foot" style="text-align:center;color:var(--muted);font-size:.82rem;line-height:1.5;margin:4px 0 0">
-    <p style="margin:0 0 6px">Magic City Nights may earn a commission from affiliate links and sponsored placements, at no extra cost to you. <a href="privacy.html#affiliate-disclosure" style="color:var(--accent)">Learn more</a></p>
-    <p style="margin:0"><a href="privacy.html" style="color:var(--accent);font-weight:600">Privacy Policy</a></p>
+    <p style="margin:0 0 6px">Magic City Nights may earn a commission from affiliate links and sponsored placements, at no extra cost to you. <a href="privacy.html#affiliate-disclosure" style="color:var(--accent)">Read our affiliate disclosure</a>.</p>
+    <nav class="foot-links" aria-label="More from Magic City Nights">
+      <a href="signin.html">Sign in to Magic City Rewards</a>
+      <a href="privacy.html#accounts">How Rewards accounts handle your email</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
   </footer>
 </div>
 
 <dialog class="invite" id="invite" aria-labelledby="invite-title">
   <form method="dialog" id="invite-form">
-    <img class="brand-logo invite-logo" src="images/logo-main.webp" width="440" height="541" alt="" loading="lazy" decoding="async">
+    <img class="brand-logo invite-logo" src="images/logo-main.webp" width="440" height="541" alt="Magic City Nights logo" loading="lazy" decoding="async">
     <h2 id="invite-title">Send the invite</h2>
     <div class="field"><label for="inv-note">Personal note (optional)</label>
       <textarea id="inv-note" rows="2" placeholder="Wear something nice. Can't wait to see you."></textarea></div>
@@ -3183,7 +3249,7 @@ dialog.mcn-ios::backdrop{background:rgb(5 10 20 / .78)}
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Install Magic City Nights");
     bar.dataset.mode = mode;
-    bar.innerHTML = '<img class="mcn-inst-ico" src="/icons/icon-192.png" width="42" height="42" alt="">' +
+    bar.innerHTML = '<img class="mcn-inst-ico" src="/icons/icon-192.png" width="42" height="42" alt="Magic City Nights app icon">' +
       '<div class="mcn-inst-txt"><b>Get the app</b><span>' + (mode === "ios" ? "Add Magic City Nights to your Home Screen" : "One-tap Magic City Nights plans, full-screen") + '</span></div>' +
       '<button type="button" class="mcn-inst-btn" id="mcn-install-btn" aria-label="Install App' + (mode === "ios" ? ': show Add to Home Screen steps' : '') + '">' + DL + 'Install App</button>' +
       '<button type="button" class="mcn-inst-x" id="mcn-install-x" aria-label="Dismiss install prompt">\u00d7</button>';
@@ -3233,7 +3299,7 @@ dialog.mcn-ios::backdrop{background:rgb(5 10 20 / .78)}
     var where = isIPad ? "at the top right of Safari" : "in Safari\u2019s bottom toolbar";
     modal.innerHTML =
       '<button type="button" class="mcn-ios-close" aria-label="Close install steps">\u00d7</button>' +
-      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt=""><h2 id="mcn-ios-title">Add to your <em>Home Screen</em></h2></div>' +
+      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt="Magic City Nights app icon"><h2 id="mcn-ios-title">Add to your <em>Home Screen</em></h2></div>' +
       '<p class="mcn-ios-lead" id="mcn-ios-lead">Apple doesn\u2019t allow one-tap installs, but it only takes a few taps in Safari to get Magic City Nights full-screen, right next to your other apps.</p>' +
       '<div class="mcn-ios-bar" aria-hidden="true"><span class="mcn-ios-dim">' + BACK + '</span><span class="mcn-ios-dim">' + FWD + '</span><span class="mcn-ios-hit">' + SHARE + '</span><span class="mcn-ios-dim">' + BOOK + '</span><span class="mcn-ios-dim">' + TABS + '</span></div>' +
       '<p class="mcn-ios-cap">Look for the Share button ' + where + '</p>' +
@@ -3496,7 +3562,7 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
     setTimeout(function () { t.classList.add("mcn-out"); setTimeout(function () { t.remove(); }, 300); }, 3200);
   }
 
-  var SAMPLE = '<div class="mcn-push-sample" aria-hidden="true"><img src="/icons/icon-192.png" width="34" height="34" alt=""><span><b>Tonight in Birmingham</b>A Motown Christmas is tonight at the Alabama Theatre \u00b7 7:00 PM</span></div>';
+  var SAMPLE = '<div class="mcn-push-sample" aria-hidden="true"><img src="/icons/icon-192.png" width="34" height="34" alt="Magic City Nights app icon"><span><b>Tonight in Birmingham</b>A Motown Christmas is tonight at the Alabama Theatre \u00b7 7:00 PM</span></div>';
   function showDialog(title, lead, actions) {
     if (!dlg) {
       dlg = document.createElement("dialog");
@@ -3511,7 +3577,7 @@ var PUSH_CONFIG = { workerUrl: "", vapidPublicKey: "" };
       dlg.addEventListener("close", function () { if (pill) pill.focus({ preventScroll: true }); });
     }
     dlg.innerHTML = '<button type="button" class="mcn-ios-close" aria-label="Close">\u00d7</button>' +
-      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt=""><h2 id="mcn-push-title">' + title + '</h2></div>' +
+      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt="Magic City Nights app icon"><h2 id="mcn-push-title">' + title + '</h2></div>' +
       '<p class="mcn-ios-lead" id="mcn-push-lead">' + lead + '</p>' + SAMPLE +
       '<div class="mcn-push-actions">' + (actions || []).map(function (a, i) {
         return '<button type="button" class="' + (i === 0 ? "mcn-ios-done" : "mcn-push-2nd") + '" data-i="' + i + '">' + a.label + '</button>';
@@ -4153,7 +4219,7 @@ var REWARDS_CONFIG = {
         (state.claimStarted ? '<p class="mcn-rw-p" style="margin-top:8px">You started a claim email on ' + fmt(state.claimStarted) + '. Didn\u2019t send it? Tap again.</p>' : "")
       : "";
     dlg.innerHTML = '<button type="button" class="mcn-ios-close" aria-label="Close">\u00d7</button>' +
-      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt=""><h2 id="mcn-rw-title">Magic City <em>Rewards</em></h2></div>' +
+      '<div class="mcn-ios-head"><img src="/icons/icon-192.png" width="48" height="48" alt="Magic City Nights app icon"><h2 id="mcn-rw-title">Magic City <em>Rewards</em></h2></div>' +
       '<div class="mcn-rw-big"><b>' + num(state.points) + '</b><span>of ' + num(C.goal) + ' points this quarter</span></div>' +
       '<div class="mcn-rw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + C.goal + '" aria-valuenow="' + Math.min(state.points, C.goal) + '" aria-label="Progress to a ' + C.reward + '"><span style="width:' + st.pct + '%"></span></div>' +
       '<p class="mcn-rw-status' + (st.ready ? " mcn-rw-ok" : "") + '" id="mcn-rw-lead">' + statusLine(st) + '</p>' + claimBtn +

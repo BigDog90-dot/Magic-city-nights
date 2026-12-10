@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 590" width="360" height="590" role="img" aria-labelledby="t d">
+  <title id="t">Where your information goes on Magic City Nights</title>
+  <desc id="d">Spots, saved nights and points without an account stay on your device. Every visit sends page views to GoatCounter and HeyCatch. Only if you choose: Kit gets your email for the list, Formspree gets sponsor requests, and Cloudflare stores alert subscriptions and Rewards accounts.</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#F5F1E8}
+    .h{font-size:15px;font-weight:700}
+    .l{font-size:13px;fill:#A9B0C2}
+    .g{fill:#D4AF37}
+    .box{fill:#16213A;stroke:#2A3654;stroke-width:1.5}
+    .home{fill:#16213A;stroke:#D4AF37;stroke-width:1.5}
+    .arrow{stroke:#A9B0C2;stroke-width:1.5;fill:none}
+  </style>
+  <rect width="360" height="590" rx="14" fill="#0B1426"/>
+  <text x="180" y="28" text-anchor="middle" class="h g" style="font-size:17px">Where your information goes</text>
+
+  <rect class="home" x="12" y="44" width="336" height="96" rx="10"/>
+  <text x="26" y="68" class="h">Your phone or computer</text>
+  <text x="26" y="90" class="l">Your spots, saved nights, picks and filters</text>
+  <text x="26" y="108" class="l">Rewards points, if you don't sign in</text>
+  <text x="26" y="128" class="l g" style="font-weight:700">Stays on your device. Not sent to us.</text>
+
+  <path class="arrow" d="M180 140 v14 m-5 -6 l5 6 l5 -6"/>
+
+  <rect class="box" x="12" y="156" width="336" height="82" rx="10"/>
+  <text x="26" y="180" class="h">Every visit: GoatCounter, HeyCatch</text>
+  <text x="26" y="202" class="l">Page views, browser, device, referring site</text>
+  <text x="26" y="222" class="l">Counts visits. Not used for ads.</text>
+
+  <text x="180" y="266" text-anchor="middle" class="h g" style="font-size:14px">Sent only if you choose to</text>
+
+  <rect class="box" x="12" y="278" width="336" height="58" rx="10"/>
+  <text x="26" y="301" class="h" style="font-size:14px">Join the email list → Kit</text>
+  <text x="26" y="322" class="l">Your email, and first name if you add it</text>
+
+  <rect class="box" x="12" y="346" width="336" height="58" rx="10"/>
+  <text x="26" y="369" class="h" style="font-size:14px">Sponsor request → Formspree</text>
+  <text x="26" y="390" class="l">Business name, email, category, message</text>
+
+  <rect class="box" x="12" y="414" width="336" height="58" rx="10"/>
+  <text x="26" y="437" class="h" style="font-size:14px">Turn on alerts → Cloudflare</text>
+  <text x="26" y="458" class="l">A push subscription. No name or email.</text>
+
+  <rect class="box" x="12" y="482" width="336" height="58" rx="10"/>
+  <text x="26" y="505" class="h" style="font-size:14px">Rewards account → Cloudflare</text>
+  <text x="26" y="526" class="l">Email, password hash, points history</text>
+
+  <text x="180" y="570" text-anchor="middle" class="h" style="font-size:13px">We don't sell or rent your personal information.</text>
+</svg>
