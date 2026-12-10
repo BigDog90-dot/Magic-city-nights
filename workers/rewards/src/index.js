@@ -6,9 +6,9 @@
                  link; newsletter_open/event_checkin/share_post PROPOSED, admin awards only).
 
    Member routes (JSON; "Authorization: Bearer <session token>" except signup/login):
-     POST /api/accounts/signup  { email, password, quarterId?, ref?, referral_code?, first_name? } -> { ok, email, token, expires, member, rewards, referral }
+     POST /api/accounts/signup  { email, password, quarterId?, ref?, referral_code?, first_name? } -> { ok, email, uid, token, expires, member, rewards, referral }
                                 ref = the referral code from the link they came in on; referral_code = this device's own code to keep
-     POST /api/accounts/login   { email, password, quarterId? }                     -> { ok, email, token, expires, member, rewards }
+     POST /api/accounts/login   { email, password, quarterId? }                     -> { ok, email, uid, token, expires, member, rewards }
      POST /api/accounts/logout
      GET  /api/points/me        ?quarter=YYYY-MM   (aliases: /api/accounts/me, /api/rewards)
      POST /api/points/earn      { quarterId, events:[{ action, ref, day? }] }       (alias: /api/rewards/earn)
@@ -70,7 +70,7 @@ export default {
         const credit = okRef ? await creditReferral(ps, okRef, m, R, sq, day) : { referee: 0, referrer: 0, reason: referrer ? (referrer.email === email ? "self" : "referrer-not-active") : (b.ref ? "unknown-code" : "none") };
         const sess = await acc.createSession(user);
         const v = await memberView(ps, m, R, sq, day);
-        return ok({ email, ...sess, member: v, rewards: v.rewards, referral: { gained: credit.referee, referrer_credited: credit.referrer > 0, reason: credit.reason } }, 201);
+        return ok({ email, uid: user.uid, ...sess, member: v, rewards: v.rewards, referral: { gained: credit.referee, referrer_credited: credit.referrer > 0, reason: credit.reason } }, 201);
       }
       if (request.method === "POST" && path === "/api/accounts/login") {
         const b = await readJson(request), email = normalizeEmail(b.email), slow = { "Retry-After": String(LIMITS.windowLogin) };
@@ -85,7 +85,7 @@ export default {
         const sess = await acc.createSession(user);
         const m = await ensureMember(ps, user);
         const v = await memberView(ps, m, R, pickQuarter(b.quarterId, day), day);
-        return ok({ email, ...sess, member: v, rewards: v.rewards });
+        return ok({ email, uid: user.uid, ...sess, member: v, rewards: v.rewards });
       }
       if (request.method === "POST" && path === "/api/accounts/logout") {
         const s = await acc.sessionUser(request);

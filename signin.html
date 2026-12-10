@@ -69,6 +69,20 @@ h1 em{color:var(--accent);font-style:italic}
 footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
 [hidden]{display:none !important}
 </style>
+<!-- HeyCatch analytics (heycatch.ai). The project key is a public browser key. -->
+<script type="module">
+import { analytics } from "https://esm.sh/@heycatch/sdk@0.8.6";
+analytics.init({
+  projectKey: "hck_pk_uW3OEYbVbnxXKdYF-lWoxVLn-eo6oRwm",
+  requestBatching: false, // every page change is a full page load
+  install: { framework: "web", agent: "claude-code" },
+});
+window.heycatch = analytics; // for the site's regular scripts (sign-in, sign-out, events)
+try { // a Rewards member who is already signed in on this device
+  var s = JSON.parse(localStorage.getItem("mcn-account-v1") || "null");
+  if (s && s.uid && s.email && (!s.expires || Date.parse(s.expires) > Date.now())) analytics.setIdentity(s.uid, { email: s.email });
+} catch (e) {}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -261,7 +275,8 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
           if (j.status === 409) { setMode("in"); email.value = addr; }
           throw new Error(j.error || "Something went wrong. Try again.");
         }
-        lsSet(SESS, JSON.stringify({ email: j.email, token: j.token, expires: j.expires }));
+        lsSet(SESS, JSON.stringify({ email: j.email, token: j.token, expires: j.expires, uid: j.uid }));
+        try { var hc = window.heycatch; if (hc && j.uid) { hc.setIdentity(j.uid, { email: j.email }); if (mode === "up") hc.trackEvent("signup_completed", { method: "rewards_account", referred: !!(refd && refd.from) }); } } catch (e) {}
         if (mode === "up" && refd) {
           refd.member = refd.member || todayStr(); lsSet(REF, JSON.stringify(refd));
           if (j.referral && j.referral.gained > 0) refMsg = "You got " + j.referral.gained + " referral bonus points for joining with a friend\u2019s link.";
@@ -296,6 +311,7 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:18px}
     btn.disabled = true;
     var done = function () {
       lsDel(SESS);
+      try { window.heycatch && window.heycatch.resetIdentity(); } catch (e) {}
       lsDel(RW); // the account keeps the points; this device starts a fresh on-device count
       btn.disabled = false;
       paint(); setMode("in");

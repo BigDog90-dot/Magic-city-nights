@@ -83,6 +83,20 @@ select,textarea{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;
 textarea{min-height:70px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
+<!-- HeyCatch analytics (heycatch.ai). The project key is a public browser key. -->
+<script type="module">
+import { analytics } from "https://esm.sh/@heycatch/sdk@0.8.6";
+analytics.init({
+  projectKey: "hck_pk_uW3OEYbVbnxXKdYF-lWoxVLn-eo6oRwm",
+  requestBatching: false, // every page change is a full page load
+  install: { framework: "web", agent: "claude-code" },
+});
+window.heycatch = analytics; // for the site's regular scripts (sign-in, sign-out, events)
+try { // a Rewards member who is already signed in on this device
+  var s = JSON.parse(localStorage.getItem("mcn-account-v1") || "null");
+  if (s && s.uid && s.email && (!s.expires || Date.parse(s.expires) > Date.now())) analytics.setIdentity(s.uid, { email: s.email });
+} catch (e) {}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -205,7 +219,7 @@ textarea{min-height:70px;resize:vertical}
     fetch(api() + "/api/points/me" + q, { headers: { Authorization: "Bearer " + s.token }, mode: "cors", credentials: "omit", cache: "no-store" })
       .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); })
       .then(function (j) {
-        if (j.status === 401) { lsDel(SESS); lsDel(RW); load(); return; }
+        if (j.status === 401) { lsDel(SESS); lsDel(RW); try { window.heycatch && window.heycatch.resetIdentity(); } catch (e) {} load(); return; }
         if (!j.ok) throw new Error(j.error);
         show(j, j.email, j.created);
         var cur = localRw();
@@ -219,7 +233,7 @@ textarea{min-height:70px;resize:vertical}
   }
 
   $("signout").addEventListener("click", function () {
-    var s = session(), done = function () { lsDel(SESS); lsDel(RW); location.href = "signin.html"; };
+    var s = session(), done = function () { lsDel(SESS); lsDel(RW); try { window.heycatch && window.heycatch.resetIdentity(); } catch (e) {} location.href = "signin.html"; };
     if (s && api()) fetch(api() + "/api/accounts/logout", { method: "POST", headers: { Authorization: "Bearer " + s.token }, mode: "cors", credentials: "omit" }).then(done, done); else done();
   });
   load();
