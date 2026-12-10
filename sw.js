@@ -1,11 +1,11 @@
 /* Magic City Nights service worker: basic offline support.
    - Pages (navigations, incl. ?plan= share links), spots.json and events.json: network-first, cache fallback.
    - Push: shows same-night event alerts; a tap opens the alert's own link (one event or the Events list), else the homepage.
-   - Manifests (manifest.json, manifest.webmanifest): network-first, cache fallback.
+   - Manifests (manifest.json, manifest.webmanifest) and the site's own /css/ and /js/ files: network-first, cache fallback.
    - Same-origin static assets (icons, images): cache-first.
    - Google Fonts: stale-while-revalidate.
    - Everything else cross-origin (Kit, GoatCounter, ticket APIs, etc.) is left alone. */
-const VERSION = "mcn-v5"; // bump to clear old caches when this file changes
+const VERSION = "mcn-v6"; // bump to clear old caches when this file changes
 const CACHE = VERSION + "-core";
 const FONT_CACHE = VERSION + "-fonts";
 
@@ -114,6 +114,12 @@ self.addEventListener("fetch", (event) => {
 
   // Spot data, the manifest and the accounts setting change over time: fresh when online, cached copy when offline.
   if (url.pathname === "/events.json" || url.pathname === "/spots.json" || url.pathname === "/accounts-config.js" || url.pathname === "/manifest.json" || url.pathname === "/manifest.webmanifest") {
+    event.respondWith(networkFirst(request, url.pathname));
+    return;
+  }
+
+  // The site's own page styles and scripts (css/, js/): fresh when online so edits show up right away.
+  if (url.pathname.startsWith("/css/") || url.pathname.startsWith("/js/")) {
     event.respondWith(networkFirst(request, url.pathname));
     return;
   }

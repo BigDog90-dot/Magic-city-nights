@@ -3,6 +3,8 @@
 Plan a Birmingham date or night out. Pick a spot for each stop, or let it roll a surprise plan.
 
 - `index.html` is the whole app.
+- `signin.html` loads its styles and script from `css/signin.css` and `js/signin.js`. The service worker fetches `css/` and `js/` fresh when online.
+- `sitemap.xml` lists the pages search engines should index. After changing a page, run `python3 tools/sitemap/build_sitemap.py` and commit the result.
 - `spots.json` is the starter list of places. A visitor who hasn't changed anything sees this list.
 
 ## How saving works on the website
