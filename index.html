@@ -576,6 +576,20 @@ body.shared .mcn-proof{display:none!important}
 }
 </style>
 
+<!-- HeyCatch analytics (heycatch.ai). The project key is a public browser key. -->
+<script type="module">
+import { analytics } from "https://esm.sh/@heycatch/sdk@0.8.6";
+analytics.init({
+  projectKey: "hck_pk_uW3OEYbVbnxXKdYF-lWoxVLn-eo6oRwm",
+  requestBatching: false, // every page change is a full page load
+  install: { framework: "web", agent: "claude-code" },
+});
+window.heycatch = analytics; // for the site's regular scripts (sign-in, sign-out, events)
+try { // a Rewards member who is already signed in on this device
+  var s = JSON.parse(localStorage.getItem("mcn-account-v1") || "null");
+  if (s && s.uid && s.email && (!s.expires || Date.parse(s.expires) > Date.now())) analytics.setIdentity(s.uid, { email: s.email });
+} catch (e) {}
+</script>
 </head>
 <body>
 
@@ -1272,6 +1286,7 @@ function render(){
       status.textContent = "Got it. We'll email you within a couple of days.";
       status.className = "hint sent";
       try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path:"sponsor-request", title:"Sponsor request", event:true}); } catch (e) {}
+      try { window.heycatch && window.heycatch.trackEvent("sponsor_request_submitted"); } catch (e) {}
     } catch (e) {
       status.textContent = "That didn't go through. Try again, or email magiccitynightsbhm@gmail.com.";
     } finally { btn.disabled = false; }
@@ -3973,6 +3988,7 @@ var REWARDS_CONFIG = {
   }
   // Device mode "member": the site's email signup form (Kit) finished with its success message. The 25 is paid once.
   function onListJoined() {
+    try { window.heycatch && window.heycatch.trackEvent("newsletter_signup", { source: "kit_form" }); } catch (e) {}
     var r = refData();
     if (!r.member) { r.member = today(); refSave(r); }
     if (r.from && !r.bonus && !signedIn()) {

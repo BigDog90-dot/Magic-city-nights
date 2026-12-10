@@ -43,6 +43,20 @@ nav.toc ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 nav.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.92rem}
 footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
 </style>
+<!-- HeyCatch analytics (heycatch.ai). The project key is a public browser key. -->
+<script type="module">
+import { analytics } from "https://esm.sh/@heycatch/sdk@0.8.6";
+analytics.init({
+  projectKey: "hck_pk_uW3OEYbVbnxXKdYF-lWoxVLn-eo6oRwm",
+  requestBatching: false, // every page change is a full page load
+  install: { framework: "web", agent: "claude-code" },
+});
+window.heycatch = analytics; // for the site's regular scripts (sign-in, sign-out, events)
+try { // a Rewards member who is already signed in on this device
+  var s = JSON.parse(localStorage.getItem("mcn-account-v1") || "null");
+  if (s && s.uid && s.email && (!s.expires || Date.parse(s.expires) > Date.now())) analytics.setIdentity(s.uid, { email: s.email });
+} catch (e) {}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -50,7 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
   <header>
     <p class="brand">Magic City Nights</p>
     <h1>Privacy Policy</h1>
-    <p class="sub">Effective November 30, 2026 &#183; Updated November 30, 2026 (added Magic City Rewards, optional Rewards accounts and referrals)</p>
+    <p class="sub">Effective November 30, 2026 &#183; Updated December 10, 2026 (added HeyCatch analytics)</p>
   </header>
 
   <div class="card">
@@ -73,7 +87,8 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
     <h2 id="h-collect">What we collect and why</h2>
     <p>You can browse the whole site without an account. We only get information in these cases:</p>
     <h3>Visit counts (analytics)</h3>
-    <p>We use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, a privacy-friendly analytics service, to count page views. It records things like the page visited, the referring site, browser and screen size, and a rough country based on your IP address. GoatCounter does not set cookies and is not used to identify you or follow you across other sites. We use it only to see which pages and features people use. See <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter&#8217;s privacy policy</a>. We don&#8217;t use Google Analytics, Facebook Pixel or ad-tracking scripts. If we ever add another analytics tool, we&#8217;ll update this page first.</p>
+    <p>We use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, a privacy-friendly analytics service, to count page views. It records things like the page visited, the referring site, browser and screen size, and a rough country based on your IP address. GoatCounter does not set cookies and is not used to identify you or follow you across other sites. We use it only to see which pages and features people use. See <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter&#8217;s privacy policy</a>. We don&#8217;t use Google Analytics, Facebook Pixel or ad-tracking scripts.</p>
+    <p>We also use <a href="https://heycatch.ai/" target="_blank" rel="noopener">HeyCatch</a> to understand how people use the site: which pages and links bring visitors in, how they move through the date planner, and when someone joins the email list, sends a sponsor request or creates a Rewards account. It records page views and those actions along with browser, device and referring-site details, and may keep an anonymous visitor ID in your browser so it can tell one visit from the next. If you sign in to a Rewards account, HeyCatch links that activity to your account&#8217;s internal ID and your email so we can see how members use the site; when you sign out, that link ends on that device. It isn&#8217;t used for ads, and we don&#8217;t sell it.</p>
     <h3>Email list (Kit)</h3>
     <p>If you join the Magic City Nights list, the signup form sends your email address and, if you enter it, your first name to <a href="https://kit.com/privacy" target="_blank" rel="noopener">Kit</a> (formerly ConvertKit), the service that stores our list and sends our newsletter. We use it only to send Magic City Nights emails, and to greet you by name. Every email has an unsubscribe link, and you can ask us to delete your info at any time.</p>
     <h3>Sponsor requests (Formspree)</h3>
@@ -105,7 +120,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
 
   <section class="card" id="cookies" aria-labelledby="h-cookies">
     <h2 id="h-cookies">Cookies</h2>
-    <p>Magic City Nights itself does not set cookies. Some services we load, such as the Kit signup form, may set their own. When you tap a link to a ticket site, restaurant, booking page or affiliate partner, that site can set cookies under its own policy, including cookies that tell the partner the visit came from us (see the affiliate disclosure below). You can block or clear cookies in your browser settings.</p>
+    <p>Magic City Nights itself does not set cookies. Some services we load, such as the Kit signup form and HeyCatch analytics, may store their own cookies or browser data. When you tap a link to a ticket site, restaurant, booking page or affiliate partner, that site can set cookies under its own policy, including cookies that tell the partner the visit came from us (see the affiliate disclosure below). You can block or clear cookies in your browser settings.</p>
   </section>
 
   <section class="card" id="third-parties" aria-labelledby="h-third">
@@ -113,6 +128,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
     <p>Like any website, these services receive your IP address and basic browser info when the site loads content from them:</p>
     <ul>
       <li><b>GitHub Pages</b> hosts the site.</li>
+      <li><b>HeyCatch</b> provides site analytics (see <a href="#collect">What we collect</a>). Its code is loaded from <b>esm.sh</b>, a public code host.</li>
       <li><b>Google Fonts</b> serves the site&#8217;s fonts (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&#8217;s privacy policy</a>).</li>
       <li><b>Maps:</b> the map view loads Leaflet from unpkg and map tiles from <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap</a>.</li>
       <li><b>Event listings:</b> the Events section asks SeatGeek&#8217;s public API for upcoming Birmingham events.</li>
