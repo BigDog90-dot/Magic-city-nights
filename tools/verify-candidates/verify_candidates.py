@@ -35,6 +35,11 @@ REQUIRED = ["id", "name", "category", "address", "area", "dress", "mood", "setti
 MEALS = {"breakfast", "brunch", "lunch", "dinner"}
 HOURS_RE = re.compile(r"^(Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))?(,(Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))?)* "
                       r"\d\d:\d\d-\d\d:\d\d(; (Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))?(,(Mo|Tu|We|Th|Fr|Sa|Su)(-(Mo|Tu|We|Th|Fr|Sa|Su))?)* \d\d:\d\d-\d\d:\d\d)*$")
+# Houston's standing rule (Dec 11, 2026, decisions.md): no strip clubs, adult entertainment or sexually
+# oriented venues, ever. This is a backstop screen; the person who builds the candidates file still judges.
+ADULT_RE = re.compile(r"\b(strip ?clubs?|gentlem[ae]ns?'?s? clubs?|adult entertainment|adult (book|video|novelty|shop|store)s?|"
+                      r"adult (book|video)? ?stores?|sexually oriented|exotic danc\w*|topless|nude|nudity|lap danc\w*|"
+                      r"showgirls?|swingers?|cabaret)\b", re.I)
 STOP = {"the", "restaurant", "and", "co", "company", "llc", "inc", "cafe", "café", "bar", "grill", "kitchen", "eatery", "of"}
 
 # ---------------------------------------------------------------- helpers
@@ -302,6 +307,11 @@ def main():
         # (4) skip rules that need no network
         if c.get("skip"):
             rec["reason"] = c["skip"]; skipped.append(rec); continue
+        adult_text = json.dumps([c.get("card", c).get(k) for k in ("name", "category", "tags", "also", "note")] +
+                                [s.get("evidence", "") for s in c.get("sources", [])], ensure_ascii=False)
+        if ADULT_RE.search(adult_text):
+            rec["reason"] = "adult-venue screen: matched an adult-venue term, needs a human decision (never list adult venues)"
+            skipped.append(rec); continue
         if status == "closed":
             rec["reason"] = "closed"; skipped.append(rec); continue
         if status == "soon" and not (a.allow_soon and c["card"].get("soon") is True):
