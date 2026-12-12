@@ -1168,7 +1168,7 @@ Grounded in the live site on Nov 30, 2026 (events.json, spots.json, and the home
 - **Angle:** Local pride · **Format:** Holo talking-head · **Length:** 25s · **Setting:** Home
 - **Hook** (0-3s, spoken + on-screen text): Black-owned nights, local stages, neighborhood bars. That's us.
 - **Body** (spoken, 2-4 short beats):
-  1. Faces Lounge in Fairfield is listed as a Black-owned adult lounge. Studio 2500 in North Birmingham is listed as a Black-owned fine art gallery with poetry and art nights.
+  1. Faces Lounge in Fairfield is listed as a Black-owned lounge. Studio 2500 in North Birmingham is listed as a Black-owned fine art gallery with poetry and art nights.
   2. The Alabama Jazz Hall of Fame at the Carver, plus Alicia's Coffee at the A.G. Gaston Motel, are on the map too.
   3. Open the listings, read the Details, and go support what's actually here.
   - **B-roll:** Those listing cards. Don't invent hours or a cover. Studio 2500's card has published open hours; show them if you mention them.
