@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your Rewards profile | Magic City Nights</title>
 <meta name="description" content="Your Magic City Rewards balance and recent points.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, noarchive">
+<script src="accounts-config.js"></script>
+<script>
+/* Rewards is hidden while ACCOUNTS_CONFIG.rewardsEnabled is not true (see accounts-config.js): send visitors home. The rest of this page is kept as is. */
+if (!(window.ACCOUNTS_CONFIG && ACCOUNTS_CONFIG.rewardsEnabled === true)) { document.documentElement.hidden = true; location.replace("/"); }
+</script>
 <meta name="theme-color" content="#0B1426">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">

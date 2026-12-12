@@ -3847,6 +3847,11 @@ dialog.mcn-rw-dlg .mcn-rw-refbtn{width:100%}
    Each quarter: points count from start to end; claims are accepted from claimOpen through claimClose; the day after end, points reset to 0.
    After the last quarter listed, quarters keep rolling on the same pattern (end on the 15th of Jan/Apr/Jul/Oct, claims open the 9th). */
 var REWARDS_CONFIG = {
+  /* OFF SWITCH. Rewards is hidden from visitors while this is false (decided Dec 11, 2026; relaunch planned Jan 1 to Feb 14, 2027).
+     When false the code below renders nothing and awards nothing. The code and every value in this config are kept on purpose.
+     TO TURN REWARDS BACK ON: set rewardsEnabled to true in accounts-config.js (it feeds this line and un-hides signin.html and profile.html),
+     then set the new window, caps and prize below. */
+  enabled: !!(window.ACCOUNTS_CONFIG && ACCOUNTS_CONFIG.rewardsEnabled === true),
   goal: 1000,
   reward: "$50 Amazon gift card",
   claimEmail: "magiccitynightsbhm@gmail.com",
@@ -3870,6 +3875,15 @@ var REWARDS_CONFIG = {
 (function () {
   "use strict";
   var C = REWARDS_CONFIG, KEY = "mcn-rewards-v1";
+  if (!C.enabled) {
+    // Rewards is OFF: no header balance, card, toasts, referral prompts or points. Existing localStorage is left untouched.
+    window.mcnRewards = { enabled: false, earn: function () { return 0; }, config: C };
+    try { // still drop a ?ref= link parameter from the address bar, silently
+      var u0 = new URL(location.href);
+      if (u0.searchParams.has("ref")) { u0.searchParams.delete("ref"); history.replaceState(history.state, "", u0.pathname + u0.search + u0.hash); }
+    } catch (e) {}
+    return;
+  }
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function today() {

@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, noarchive">
+<script src="accounts-config.js"></script>
+<script>
+/* Rewards is hidden while ACCOUNTS_CONFIG.rewardsEnabled is not true (see accounts-config.js): send visitors home. The rest of this page is kept as is. */
+if (!(window.ACCOUNTS_CONFIG && ACCOUNTS_CONFIG.rewardsEnabled === true)) { document.documentElement.hidden = true; location.replace("/"); }
+</script>
 <title>Sign in &#38; Join Rewards | Magic City Nights</title>
 <meta name="description" content="Optional Magic City Nights account. Sign in so your Magic City Rewards points follow you to any phone or computer.">
 <meta name="theme-color" content="#0B1426">
