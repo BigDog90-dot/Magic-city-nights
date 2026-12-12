@@ -25,7 +25,6 @@ Once a day, the job should:
 3. Verify, as far as public data allows, that a candidate is actually open or has a confirmed or expected opening date.
 4. Output a markdown shortlist in a GitHub issue, sorted into new openings, coming soon, renovated or rebranded spots, hidden gems, and possible closures, with name, address, cuisine type, source URL, confidence, and (for coming soon) an expected opening date when one is known.
 5. Stop there. A person (Houston, or someone he asks) has to sign off before any row is added to or removed from `spots.json`.
-6. Never surface strip clubs, gentlemen's clubs, adult entertainment, adult bookstores or shops, or other sexually oriented venues as candidates. Houston's standing rule (Dec 11, 2026, `decisions.md`): none of these, ever, on the site or the Facebook page. Drop them before the shortlist is written.
 
 The live site stays a static PWA on GitHub Pages. This job is research and review, not publishing.
 

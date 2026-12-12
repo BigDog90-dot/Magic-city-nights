@@ -4,10 +4,6 @@ A command-line tool for vetting new spots before they go into `spots.json`. Use 
 
 Uses only the Python 3 standard library. Needs no API keys or secrets.
 
-## Never list
-
-Houston's standing rule (Dec 11, 2026, `decisions.md`): no strip clubs, gentlemen's clubs, adult entertainment, adult bookstores or shops, or other sexually oriented venues, ever, on the site or the Facebook page. Do not build a candidate for one. The tool skips any candidate whose name, tags, note or source evidence matches an adult-venue term and lists it in the report with the reason `adult-venue screen`. The screen is a backstop for the person building the candidates file, not a replacement for their judgment. A legit lounge with a "grown and sexy" tag is not excluded by this rule; flag it for review instead.
-
 ## What it checks
 
 1. **Sources.** Each candidate lists its sources (`official`, `social`, `news`, `gov`, `listing`). These are counted by distinct publisher. A spot needs at least 2 independent publishers or it is skipped. Confidence is `high` with 3+ publishers, or with official/government plus news. It is `medium` with 2.
