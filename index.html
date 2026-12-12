@@ -32,6 +32,26 @@
 <meta name="twitter:description" content="Plan a Birmingham date night or night out. Pick restaurants, lounges, bars, dessert and things to do around the Magic City, or roll a surprise plan and send the invite.">
 <meta name="twitter:image" content="https://magiccitynights.com/images/og-image.jpg">
 <meta name="twitter:image:alt" content="Magic City Nights, Birmingham, AL">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<!-- Structured data (audit fix 4): the planner as a free WebApplication. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Magic City Nights",
+ "url": "https://magiccitynights.com/",
+ "description": "A free planner for date nights and nights out in Birmingham, AL. Pick dinner, an activity, dessert and a lounge, then send the plan as an invite.",
+ "applicationCategory": "LifestyleApplication",
+ "operatingSystem": "Any (runs in a web browser)",
+ "browserRequirements": "Requires JavaScript",
+ "inLanguage": "en-US",
+ "isAccessibleForFree": true,
+ "image": "https://magiccitynights.com/images/og-image.jpg",
+ "areaServed": {"@type": "City", "name": "Birmingham, AL"},
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<!-- FLAG (SEO audit, fix 5): the comparison and category pages the SEO finding calls for are flagged, not implemented. They need content decisions only Houston can make. -->
 <link rel="preload" as="image" href="images/logo-simple.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -561,7 +581,7 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
 </script>
 
 <style>
-/* Investor proof strip: three one-line chips above the date planner. */
+/* Investor proof strip: four one-line chips above the date planner. */
 .mcn-proof{margin:0;min-width:0}
 .mcn-proof dl{display:grid;gap:0;margin:0;min-width:0;background:#0B1426;border:1px solid rgba(212,175,55,.45);border-radius:12px}
 .mcn-proof-item{margin:0;min-width:0;padding:4px 10px;display:grid;grid-template-columns:6.7rem minmax(0,1fr);gap:8px;align-items:baseline;border-bottom:1px solid rgba(212,175,55,.22)}
@@ -569,8 +589,28 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
 .mcn-proof-item dt{margin:0;font-family:var(--display);font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#D4AF37;line-height:1.2;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .mcn-proof-item dd{margin:0;font-family:var(--body);font-size:.75rem;font-weight:500;line-height:1.25;color:#F5F1E8;overflow-wrap:anywhere}
 body.shared .mcn-proof{display:none!important}
+/* Example night under the hero (audit fix 1) */
+.mcn-example{gap:10px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));min-width:0}
+.mcn-example .eyebrow{color:var(--accent)}
+.mcn-example h2{margin:0}
+.mcn-ex-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.mcn-ex-list li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:10px;align-items:baseline;min-width:0}
+.mcn-ex-list b{font-family:var(--display);color:var(--accent);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.mcn-ex-list span{min-width:0;overflow-wrap:anywhere}
+body.shared .mcn-example{display:none!important}
+.signup-line{margin:0;color:var(--fg);font-weight:600}
+/* Founder block and testimonial stubs (audit fix 3) */
+.mcn-founder{gap:8px}
+.mcn-founder .eyebrow{color:var(--accent)}
+.mcn-founder h2,.mcn-founder p{margin:0}
+.mcn-quotes{display:grid;gap:12px}
+.mcn-quotes[hidden]{display:none!important}
+.mcn-quote{margin:0}
+.mcn-quote blockquote{margin:0}
+.mcn-quote figcaption{color:var(--muted);font-size:.85rem}
+.mcn-stub[hidden]{display:none!important}
 @media (min-width:640px){
-  .mcn-proof dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:transparent;border:0;border-radius:0}
+  .mcn-proof dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:transparent;border:0;border-radius:0}
   .mcn-proof-item{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 8px;border:1px solid rgba(212,175,55,.45);border-radius:10px;align-content:start}
   .mcn-proof-item:last-child{border:1px solid rgba(212,175,55,.45)}
 }
@@ -599,7 +639,7 @@ try { // a Rewards member who is already signed in on this device
   <header>
     <img class="logo" src="images/logo-simple.webp" width="340" height="399" alt="Magic City Nights, Birmingham, AL" fetchpriority="high" decoding="async">
     <h1 id="headline">Build a <em>Birmingham</em> date</h1>
-    <p class="sub" id="subline">Pick your spots, or let it surprise you.</p>
+    <p class="sub" id="subline">Free to use. Pick your spots, or let it surprise you: food, something to do, dessert, then a lounge. Send the finished plan as an invite.</p>
 
     <!-- THANKSGIVING 2026 START -->
     <aside id="mcn-thanks" class="mcn-thanks" role="note">
@@ -622,6 +662,26 @@ try { // a Rewards member who is already signed in on this device
     </script>
   </header>
 
+  <!-- Audit fix 1: one finished night, so visitors see the output before touching a control. All four are real spots from spots.json. -->
+  <section class="card mcn-example" id="mcn-example" aria-labelledby="mcn-example-h">
+    <span class="eyebrow">Example night</span>
+    <h2 id="mcn-example-h">Here's one finished date night</h2>
+    <ol class="mcn-ex-list">
+      <li><b>Dinner</b><span>Bottega, Southside. Elegant and quiet.</span></li>
+      <li><b>Activity</b><span>Topgolf Birmingham, Downtown. All-weather bays, heated in winter.</span></li>
+      <li><b>Dessert</b><span>Cannella Gelato, Morris Ave. Flavors change weekly.</span></li>
+      <li><b>Lounge</b><span>Moon Shine at the Elyton Hotel, Downtown. 16 floors up, city views.</span></li>
+    </ol>
+    <div class="row"><button type="button" class="btn primary" id="example-send">Send it</button><span class="hint">Opens the invite with this night filled in. Or build your own below.</span></div>
+  </section>
+
+  <!-- Audit fix 2: signup card moved here, directly under the example night (it used to sit after the map and plan). -->
+  <section id="signup" class="card signup" aria-label="Email signup">
+    <span class="eyebrow">&#127769; The Magic City Nights list</span>
+    <p class="signup-line">The list is free. One email every Thursday with this weekend's move in Birmingham.</p>
+    <script async data-uid="1e025ae7f2" src="https://magic-7.kit.com/1e025ae7f2/index.js"></script>
+  </section>
+
   <section class="mcn-proof" aria-label="Site snapshot">
     <dl>
       <div class="mcn-proof-item">
@@ -635,6 +695,10 @@ try { // a Rewards member who is already signed in on this device
       <div class="mcn-proof-item">
         <dt>Local lock-in</dt>
         <dd>Featured local vendors: Candle Cow Bar and Sydney Nicole Candle Co.</dd>
+      </div>
+      <div class="mcn-proof-item">
+        <dt>Price</dt>
+        <dd>Free to use</dd>
       </div>
     </dl>
   </section>
@@ -744,11 +808,6 @@ try { // a Rewards member who is already signed in on this device
 
   <section id="plan" class="plan" aria-live="polite"></section>
 
-  <section id="signup" class="card signup" aria-label="Email signup">
-    <span class="eyebrow">🌙 The Magic City Nights list</span>
-    <script async data-uid="1e025ae7f2" src="https://magic-7.kit.com/1e025ae7f2/index.js"></script>
-  </section>
-
   <div class="social" style="text-align:center;margin:22px 0 8px">
     <a href="https://www.facebook.com/1401480659723720" target="_blank" rel="noopener" aria-label="Follow Magic City Nights on Facebook" style="display:inline-flex;align-items:center;gap:8px;color:#d4af37;text-decoration:none;font-weight:600">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
@@ -762,6 +821,9 @@ try { // a Rewards member who is already signed in on this device
     <span class="eyebrow">🤝 For Birmingham businesses</span>
     <h2 id="sponsor-h">Own a Birmingham spot?</h2>
     <p class="hint">Get your restaurant, lounge, bar or venue in front of people planning their next night out. Ask about featured spots in date plans and the weekly Thursday email.</p>
+    <p class="hint"><b>Reach:</b> 106 people on the Thursday email list, and about 350 Birmingham spots in the planner.</p>
+    <!-- FLAG: rate card stub, hidden on purpose. Houston said not to publish anything about paid spots yet. Fill in and remove "hidden" only after he approves the rates. -->
+    <p class="hint mcn-stub" id="sp-rates" hidden>[RATE CARD &#8212; pending Houston's approval]</p>
     <form id="sponsor-form" class="form-grid" action="https://formspree.io/f/xwlbkwan" method="POST">
       <div class="field full"><label for="sp-biz">Business name</label><input id="sp-biz" name="business" required autocomplete="organization" placeholder="Your spot's name"></div>
       <div class="field"><label for="sp-email">Email</label><input id="sp-email" name="email" type="email" required autocomplete="email" placeholder="you@yourspot.com"></div>
@@ -829,6 +891,20 @@ Lounge name | $$$ | Downtown | low key | grown</pre>
   </section>
 
   <p class="note" id="status" hidden></p>
+  <!-- Audit fix 3: founder block. Facts only, no credentials. -->
+  <section class="card mcn-founder" id="founder" aria-labelledby="founder-h">
+    <span class="eyebrow">Who made this</span>
+    <h2 id="founder-h">Made for Birmingham by Houston Marshall</h2>
+    <p>Houston Marshall built Magic City Nights, a free planner for Birmingham nights out. Pick dinner, something to do, dessert and a lounge, or let it surprise you, then send the plan as an invite.</p>
+  </section>
+
+  <!-- Audit fix 3: testimonial slots. STUBS, hidden until Houston collects real quotes with permission. Replace every [COLLECT] and remove "hidden". Never fill these with made-up quotes. -->
+  <section class="mcn-quotes" id="testimonials" aria-label="What people say" hidden>
+    <figure class="card mcn-quote"><blockquote>[COLLECT: quote 1]</blockquote><figcaption>[COLLECT: first name, neighborhood]</figcaption></figure>
+    <figure class="card mcn-quote"><blockquote>[COLLECT: quote 2]</blockquote><figcaption>[COLLECT: first name, neighborhood]</figcaption></figure>
+    <figure class="card mcn-quote"><blockquote>[COLLECT: quote 3]</blockquote><figcaption>[COLLECT: first name, neighborhood]</figcaption></figure>
+  </section>
+
   <footer class="site-foot" style="text-align:center;color:var(--muted);font-size:.82rem;line-height:1.5;margin:4px 0 0">
     <p style="margin:0 0 6px">Magic City Nights may earn a commission from affiliate links and sponsored placements, at no extra cost to you. <a href="privacy.html#affiliate-disclosure" style="color:var(--accent)">Learn more</a></p>
     <p style="margin:0"><a href="privacy.html" style="color:var(--accent);font-weight:600">Privacy Policy</a></p>
@@ -894,7 +970,7 @@ const CUISINES = {
    "all-vegan" marks a fully vegan kitchen. Diet chips also narrow brunch, coffee and dessert spots. */
 const DIET = ["vegan", "health"], DIET_CATS = ["brunch", "coffee", "dessert"];
 const OUTINGS = {
-  date:{name:"Date night", headline:"Build a <em>Birmingham</em> date", sub:"Pick your spots, or let it surprise you. Food, something to do, dessert, then a lounge.", roll:"Can't decide on a date?", rollText:"Roll the whole night from your spots. Lock the ones you like and roll again to swap the rest.", text:"Date night in Birmingham",
+  date:{name:"Date night", headline:"Build a <em>Birmingham</em> date", sub:"Free to use. Pick your spots, or let it surprise you: food, something to do, dessert, then a lounge. Send the finished plan as an invite.", roll:"Can't decide on a date?", rollText:"Roll the whole night from your spots. Lock the ones you like and roll again to swap the rest.", text:"Date night in Birmingham",
     slots:[{id:"food",label:"Food",cats:["food"]},{id:"activity",label:"Activity",cats:["activity"]},{id:"dessert",label:"Dessert",cats:["dessert"]},{id:"lounge",label:"Lounge",cats:["lounge"]}]},
   girls:{name:"Girls night out", headline:"Plan a <em>Birmingham</em> girls' night", sub:"Pick your spots, or let it surprise you. Dinner, something to do, drinks, then a lounge.", roll:"Can't decide on a girls' night?", rollText:"Roll the whole night from your spots. Lock the ones you like and roll again to swap the rest.", text:"Girls night out in Birmingham",
     slots:[{id:"dinner",label:"Dinner",cats:["food"]},{id:"fun",label:"Activity",cats:["activity"]},{id:"drinks",label:"Drinks",cats:["bar"]},{id:"lounge",label:"Lounge",cats:["lounge"]}]},
@@ -2769,6 +2845,19 @@ function sendInvite(){
     navigator.share({text}).then(() => { closeInvite(); earnShare(); }, e => { if (!e || e.name !== "AbortError") copyInvite(text); });
   } else copyInvite(text);
 }
+/* Example night under the hero (audit fix 1): load it into the date plan, then open the normal invite.
+   If the spot list hasn't loaded yet, share the plain text (share sheet, else clipboard). */
+const EXAMPLE_NIGHT = {food:"s-bottega", activity:"s-topgolf", dessert:"s-cannella-gelato", lounge:"s-moon-shine-at-the-elyton-hotel"};
+function sendExample(){
+  if (Object.values(EXAMPLE_NIGHT).every(id => spotById(id))) {
+    outing = "date"; eventsOn = false; tab = "build";
+    picks.date = {...EXAMPLE_NIGHT}; locks.date = {}; planEvents.date = null;
+    render(); openInvite(); return;
+  }
+  const text = "Date night in Birmingham\n\nDinner \u2014 Bottega\nActivity \u2014 Topgolf Birmingham\nDessert \u2014 Cannella Gelato\nLounge \u2014 Moon Shine at the Elyton Hotel\n\nPlanned with Magic City Nights\n" + SITE_URL;
+  const copy = () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast("Copied. Paste it in a text."), () => toast("Couldn't copy. Try again in a moment.")); else toast("Couldn't copy. Try again in a moment."); };
+  if (navigator.share) navigator.share({text}).catch(e => { if (!e || e.name !== "AbortError") copy(); }); else copy();
+}
 $("#invite-form").addEventListener("input", renderInvite);
 $("#invite-form").addEventListener("submit", e => e.preventDefault());
 $("#invite").addEventListener("click", e => { if (e.target === e.currentTarget) closeInvite(); });
@@ -2886,6 +2975,7 @@ document.addEventListener("click", async e => {
   if (t.id === "detail-add") { addDetailToPlan(); return; }
   if (t.id === "detail-close") { closeSpotDetail(); return; }
   if (t.id === "invite-open") { openInvite(); return; }
+  if (t.id === "example-send") { sendExample(); return; }
   if (t.dataset.inviteMode) { inviteMode = t.dataset.inviteMode; renderInvite(); return; }
   if (t.id === "invite-send") { sendInvite(); return; }
   if (t.id === "invite-cancel") { closeInvite(); return; }
