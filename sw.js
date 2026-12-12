@@ -5,7 +5,7 @@
    - Same-origin static assets (icons, images): cache-first.
    - Google Fonts: stale-while-revalidate.
    - Everything else cross-origin (Kit, GoatCounter, ticket APIs, etc.) is left alone. */
-const VERSION = "mcn-v5"; // bump to clear old caches when this file changes
+const VERSION = "mcn-v6"; // bump to clear old caches when this file changes
 const CACHE = VERSION + "-core";
 const FONT_CACHE = VERSION + "-fonts";
 
