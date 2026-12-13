@@ -555,7 +555,7 @@ dialog#spot-detail{overflow:auto;overscroll-behavior:contain}
 </style>
 
 <style>
-/* Thanksgiving 2026 greeting. Hidden after Nov 30, 2026 (America/Chicago) or when dismissed. */
+/* Holiday 2026 greeting. Hidden after Jan 1, 2027 (America/Chicago) or when dismissed. */
 html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
 .mcn-thanks{position:relative;margin:14px 0 0;padding:14px 44px 15px 16px;background:linear-gradient(180deg,#1A2A48 0%,#141E36 100%);border:1px solid rgba(212,175,55,.5);border-radius:var(--r);box-shadow:0 0 0 1px rgba(212,175,55,.08),inset 0 1px 0 rgba(240,215,122,.12);text-align:center;overflow:hidden;max-width:100%}
 .mcn-thanks:before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,#D4AF37 20%,#F0D77A 50%,#D4AF37 80%,transparent);pointer-events:none}
@@ -568,36 +568,19 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
 <script>
 (function(){
   var off=false;
-  try{off=!!localStorage.getItem("mcn-thanks-2026-dismissed")}catch(e){}
+  try{off=!!localStorage.getItem("mcn-holiday-2026-dismissed")}catch(e){}
   if(!off){
     try{
       var p={}, parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
       for(var i=0;i<parts.length;i++) p[parts[i].type]=parts[i].value;
-      off=(p.year+p.month+p.day)>"20261130";
-    }catch(e){off=Date.now()>=Date.parse("2026-12-01T06:00:00Z")}
+      off=(p.year+p.month+p.day)>"20270101";
+    }catch(e){off=Date.now()>=Date.parse("2027-01-02T06:00:00Z")}
   }
   if(off)document.documentElement.classList.add("mcn-thanks-off");
 })();
 </script>
 
 <style>
-/* Investor proof strip: four one-line chips above the date planner. */
-.mcn-proof{margin:0;min-width:0}
-.mcn-proof dl{display:grid;gap:0;margin:0;min-width:0;background:#0B1426;border:1px solid rgba(212,175,55,.45);border-radius:12px}
-.mcn-proof-item{margin:0;min-width:0;padding:4px 10px;display:grid;grid-template-columns:6.7rem minmax(0,1fr);gap:8px;align-items:baseline;border-bottom:1px solid rgba(212,175,55,.22)}
-.mcn-proof-item:last-child{border-bottom:0}
-.mcn-proof-item dt{margin:0;font-family:var(--display);font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#D4AF37;line-height:1.2;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.mcn-proof-item dd{margin:0;font-family:var(--body);font-size:.75rem;font-weight:500;line-height:1.25;color:#F5F1E8;overflow-wrap:anywhere}
-body.shared .mcn-proof{display:none!important}
-/* Example night under the hero (audit fix 1) */
-.mcn-example{gap:10px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));min-width:0}
-.mcn-example .eyebrow{color:var(--accent)}
-.mcn-example h2{margin:0}
-.mcn-ex-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0}
-.mcn-ex-list li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:10px;align-items:baseline;min-width:0}
-.mcn-ex-list b{font-family:var(--display);color:var(--accent);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
-.mcn-ex-list span{min-width:0;overflow-wrap:anywhere}
-body.shared .mcn-example{display:none!important}
 .signup-line{margin:0;color:var(--fg);font-weight:600}
 /* Founder block and testimonial stubs (audit fix 3) */
 .mcn-founder{gap:8px}
@@ -609,11 +592,6 @@ body.shared .mcn-example{display:none!important}
 .mcn-quote blockquote{margin:0}
 .mcn-quote figcaption{color:var(--muted);font-size:.85rem}
 .mcn-stub[hidden]{display:none!important}
-@media (min-width:640px){
-  .mcn-proof dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:transparent;border:0;border-radius:0}
-  .mcn-proof-item{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 8px;border:1px solid rgba(212,175,55,.45);border-radius:10px;align-content:start}
-  .mcn-proof-item:last-child{border:1px solid rgba(212,175,55,.45)}
-}
 </style>
 
 <!-- HeyCatch analytics (heycatch.ai). The project key is a public browser key. -->
@@ -641,11 +619,11 @@ try { // a Rewards member who is already signed in on this device
     <h1 id="headline">Build a <em>Birmingham</em> date</h1>
     <p class="sub" id="subline">Free to use. Pick your spots, or let it surprise you: food, something to do, dessert, then a lounge. Send the finished plan as an invite.</p>
 
-    <!-- THANKSGIVING 2026 START -->
+    <!-- HOLIDAY 2026 START -->
     <aside id="mcn-thanks" class="mcn-thanks" role="note">
       <button type="button" class="mcn-thanks-x" id="mcn-thanks-x" aria-label="Dismiss">&#215;</button>
-      <h2><span class="mcn-thanks-mark" aria-hidden="true">&#127810;</span> Happy Thanksgiving, Birmingham</h2>
-      <p>Grateful for everyone who keeps the Magic City shining after dark.</p>
+      <h2><span class="mcn-thanks-mark" aria-hidden="true">&#127876;</span> Happy Holidays, Birmingham</h2>
+      <p>Christmas season is date season. Plan a night to remember in the Magic City.</p>
     </aside>
     <script>
     (function(){
@@ -654,7 +632,7 @@ try { // a Rewards member who is already signed in on this device
       if(!el||!btn)return;
       if(document.documentElement.classList.contains("mcn-thanks-off")){el.hidden=true;return;}
       btn.addEventListener("click",function(){
-        try{localStorage.setItem("mcn-thanks-2026-dismissed","1")}catch(e){}
+        try{localStorage.setItem("mcn-holiday-2026-dismissed","1")}catch(e){}
         el.hidden=true;
         document.documentElement.classList.add("mcn-thanks-off");
       });
@@ -662,45 +640,11 @@ try { // a Rewards member who is already signed in on this device
     </script>
   </header>
 
-  <!-- Audit fix 1: one finished night, so visitors see the output before touching a control. All four are real spots from spots.json. -->
-  <section class="card mcn-example" id="mcn-example" aria-labelledby="mcn-example-h">
-    <span class="eyebrow">Example night</span>
-    <h2 id="mcn-example-h">Here's one finished date night</h2>
-    <ol class="mcn-ex-list">
-      <li><b>Dinner</b><span>Bottega, Southside. Elegant and quiet.</span></li>
-      <li><b>Activity</b><span>Topgolf Birmingham, Downtown. All-weather bays, heated in winter.</span></li>
-      <li><b>Dessert</b><span>Cannella Gelato, Morris Ave. Flavors change weekly.</span></li>
-      <li><b>Lounge</b><span>Moon Shine at the Elyton Hotel, Downtown. 16 floors up, city views.</span></li>
-    </ol>
-    <div class="row"><button type="button" class="btn primary" id="example-send">Send it</button><span class="hint">Opens the invite with this night filled in. Or build your own below.</span></div>
-  </section>
-
-  <!-- Audit fix 2: signup card moved here, directly under the example night (it used to sit after the map and plan). -->
+  <!-- Signup card sits right under the header. -->
   <section id="signup" class="card signup" aria-label="Email signup">
     <span class="eyebrow">&#127769; The Magic City Nights list</span>
     <p class="signup-line">The list is free. One email every Thursday with this weekend's move in Birmingham.</p>
     <script async data-uid="1e025ae7f2" src="https://magic-7.kit.com/1e025ae7f2/index.js"></script>
-  </section>
-
-  <section class="mcn-proof" aria-label="Site snapshot">
-    <dl>
-      <div class="mcn-proof-item">
-        <dt>Traction</dt>
-        <dd>106 newsletter subscribers</dd>
-      </div>
-      <div class="mcn-proof-item">
-        <dt>Revenue path</dt>
-        <dd>Ticket affiliate and reservation partnerships, in setup</dd>
-      </div>
-      <div class="mcn-proof-item">
-        <dt>Local lock-in</dt>
-        <dd>Featured local vendors: Candle Cow Bar and Sydney Nicole Candle Co.</dd>
-      </div>
-      <div class="mcn-proof-item">
-        <dt>Price</dt>
-        <dd>Free to use</dd>
-      </div>
-    </dl>
   </section>
 
   <section id="shared" hidden aria-live="polite"></section>
@@ -2845,19 +2789,6 @@ function sendInvite(){
     navigator.share({text}).then(() => { closeInvite(); earnShare(); }, e => { if (!e || e.name !== "AbortError") copyInvite(text); });
   } else copyInvite(text);
 }
-/* Example night under the hero (audit fix 1): load it into the date plan, then open the normal invite.
-   If the spot list hasn't loaded yet, share the plain text (share sheet, else clipboard). */
-const EXAMPLE_NIGHT = {food:"s-bottega", activity:"s-topgolf", dessert:"s-cannella-gelato", lounge:"s-moon-shine-at-the-elyton-hotel"};
-function sendExample(){
-  if (Object.values(EXAMPLE_NIGHT).every(id => spotById(id))) {
-    outing = "date"; eventsOn = false; tab = "build";
-    picks.date = {...EXAMPLE_NIGHT}; locks.date = {}; planEvents.date = null;
-    render(); openInvite(); return;
-  }
-  const text = "Date night in Birmingham\n\nDinner \u2014 Bottega\nActivity \u2014 Topgolf Birmingham\nDessert \u2014 Cannella Gelato\nLounge \u2014 Moon Shine at the Elyton Hotel\n\nPlanned with Magic City Nights\n" + SITE_URL;
-  const copy = () => { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast("Copied. Paste it in a text."), () => toast("Couldn't copy. Try again in a moment.")); else toast("Couldn't copy. Try again in a moment."); };
-  if (navigator.share) navigator.share({text}).catch(e => { if (!e || e.name !== "AbortError") copy(); }); else copy();
-}
 $("#invite-form").addEventListener("input", renderInvite);
 $("#invite-form").addEventListener("submit", e => e.preventDefault());
 $("#invite").addEventListener("click", e => { if (e.target === e.currentTarget) closeInvite(); });
@@ -2975,7 +2906,6 @@ document.addEventListener("click", async e => {
   if (t.id === "detail-add") { addDetailToPlan(); return; }
   if (t.id === "detail-close") { closeSpotDetail(); return; }
   if (t.id === "invite-open") { openInvite(); return; }
-  if (t.id === "example-send") { sendExample(); return; }
   if (t.dataset.inviteMode) { inviteMode = t.dataset.inviteMode; renderInvite(); return; }
   if (t.id === "invite-send") { sendInvite(); return; }
   if (t.id === "invite-cancel") { closeInvite(); return; }
