@@ -294,8 +294,13 @@ body.events-mode .wrap > :is(.mood,.search,.cuisines,.filters,.tabs,#view-build,
 .signup{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(165deg,var(--sel),var(--surface) 65%);gap:6px}
 .signup:not(.ready){display:none}
 /* Sponsor request form (Formspree) */
-.sponsor{margin-top:18px;border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
-.sponsor h2{margin:0}
+.sponsor{margin-top:6px;text-align:center}
+.sponsor summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;cursor:pointer;list-style:none;color:var(--muted);font-size:.88rem}
+.sponsor summary::-webkit-details-marker{display:none}
+.sponsor summary span{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sponsor summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.sponsor[open] summary span{text-decoration:none}
+.sponsor-body{display:grid;gap:10px;margin-top:8px;padding:16px;text-align:left;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:var(--r)}
 .sponsor .hint{margin:0}
 .sponsor .sent{color:var(--accent);font-weight:600}
 @media (max-width:520px){.sponsor .form-grid{grid-template-columns:1fr}}
@@ -582,6 +587,12 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
 
 <style>
 .signup-line{margin:0;color:var(--fg);font-weight:600}
+/* Subscribe popup. The button sits in the feedback row and shows once Kit's form has loaded. */
+body:not(.signup-ready) .fb-subscribe{display:none}
+dialog.signup-dlg{position:relative;padding:22px 18px 18px}
+.signup-x{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;z-index:1}
+.signup-x:hover,.signup-x:focus-visible{color:var(--accent);background:rgba(212,175,55,.1);outline:none}
+#signup .formkit-header,#signup .formkit-header h1,#signup .formkit-header h2,#signup .formkit-header h3{padding-right:36px !important}
 /* Founder block and testimonial stubs (audit fix 3) */
 .mcn-founder{gap:8px}
 .mcn-founder .eyebrow{color:var(--accent)}
@@ -640,12 +651,11 @@ try { // a Rewards member who is already signed in on this device
     </script>
   </header>
 
-  <!-- Signup card sits right under the header. -->
-  <section id="signup" class="card signup" aria-label="Email signup">
-    <span class="eyebrow">&#127769; The Magic City Nights list</span>
-    <p class="signup-line">The list is free. One email every Thursday with this weekend's move in Birmingham.</p>
+  <!-- Signup popup. The Subscribe button next to "Suggest a spot" opens it. -->
+  <dialog id="signup" class="invite signup signup-dlg" aria-label="Subscribe to the Magic City Nights list">
+    <button type="button" class="signup-x" id="signup-close" aria-label="Close">&#215;</button>
     <script async data-uid="1e025ae7f2" src="https://magic-7.kit.com/1e025ae7f2/index.js"></script>
-  </section>
+  </dialog>
 
   <section id="shared" hidden aria-live="polite"></section>
 
@@ -761,11 +771,10 @@ try { // a Rewards member who is already signed in on this device
 
   <section class="feedback" id="feedback-home" data-feedback aria-label="Feedback and suggestions"></section>
 
-  <section id="sponsor" class="card sponsor" aria-labelledby="sponsor-h">
-    <span class="eyebrow">🤝 For Birmingham businesses</span>
-    <h2 id="sponsor-h">Own a Birmingham spot?</h2>
-    <p class="hint">Get your restaurant, lounge, bar or venue in front of people planning their next night out. Ask about featured spots in date plans and the weekly Thursday email.</p>
-    <p class="hint"><b>Reach:</b> 106 people on the Thursday email list, and about 350 Birmingham spots in the planner.</p>
+  <details id="sponsor" class="sponsor">
+    <summary>🤝 Own a Birmingham spot? <span>Get featured</span></summary>
+    <div class="sponsor-body">
+    <p class="hint">Get your restaurant, lounge, bar or venue in front of people planning their next night out.</p>
     <!-- FLAG: rate card stub, hidden on purpose. Houston said not to publish anything about paid spots yet. Fill in and remove "hidden" only after he approves the rates. -->
     <p class="hint mcn-stub" id="sp-rates" hidden>[RATE CARD &#8212; pending Houston's approval]</p>
     <form id="sponsor-form" class="form-grid" action="https://formspree.io/f/xwlbkwan" method="POST">
@@ -778,7 +787,8 @@ try { // a Rewards member who is already signed in on this device
       <input type="hidden" name="_subject" value="Magic City Nights sponsor request">
       <div class="full row"><button class="btn primary" type="submit" id="sp-send">Request sponsorship info</button><span class="hint" id="sp-msg-status" role="status" aria-live="polite"></span></div>
     </form>
-  </section>
+    </div>
+  </details>
 
   <section id="view-spots" hidden style="display:grid;gap:18px">
     <div class="card">
@@ -1261,17 +1271,26 @@ function keepView(fn){
 /* Show the email signup card only once Kit's form is actually on the page (an ad blocker can stop it). */
 (() => {
   const box = $("#signup"); if (!box) return;
-  /* Optional first name, sent to Kit as fields[first_name] so newsletters can greet people by name. Kit's own script posts every field in the form. */
+  /* First name, sent to Kit as fields[first_name] so newsletters can greet people by name. Kit's own script posts every field in the form. */
   const addFirstName = form => {
     if (!form || form.querySelector('[name="fields[first_name]"]')) return;
     const email = form.querySelector('[name="email_address"]'); const emailField = email && email.closest(".formkit-field"); if (!emailField) return;
     const f = document.createElement("div"); f.className = "formkit-field";
     const i = document.createElement("input"); i.className = "formkit-input"; i.name = "fields[first_name]"; i.type = "text";
-    i.autocomplete = "given-name"; i.maxLength = 60; i.placeholder = "First name (optional)"; i.setAttribute("aria-label", "First name (optional)");
+    i.autocomplete = "given-name"; i.maxLength = 60; i.required = true; i.placeholder = "First name"; i.setAttribute("aria-label", "First name");
     f.appendChild(i); emailField.parentNode.insertBefore(f, emailField);
   };
-  const check = () => { const form = box.querySelector(".formkit-form, form"); if (form) { addFirstName(form); box.classList.add("ready"); return true; } return false; };
+  const check = () => { const form = box.querySelector(".formkit-form, form"); if (form) { addFirstName(form); box.classList.add("ready"); document.body.classList.add("signup-ready"); return true; } return false; };
   if (!check()) { const mo = new MutationObserver(() => { if (check()) mo.disconnect(); }); mo.observe(box, {childList:true, subtree:true}); }
+  /* Subscribe button opens the popup; the x, Esc or a tap outside closes it. */
+  const close = () => { if (box.close) box.close(); else box.removeAttribute("open"); };
+  window.openSignup = () => {
+    if (box.showModal) { if (!box.open) box.showModal(); } else box.setAttribute("open", "");
+    setTimeout(() => { const i = box.querySelector('[name="fields[first_name]"]') || box.querySelector('[name="email_address"]'); if (i) try { i.focus({preventScroll:true}); } catch (e) { i.focus(); } }, 60);
+  };
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-signup-open]")) window.openSignup(); });
+  const x = $("#signup-close"); if (x) x.addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
 })();
 
 function render(){
@@ -1281,7 +1300,6 @@ function render(){
       $("#view-"+t).hidden = tab !== t;
     }
     document.body.classList.toggle("events-mode", eventsOn);
-    $("#signup").hidden = tab === "spots";
     $("#feedback-home").hidden = tab === "spots";
     $("#view-events").hidden = !eventsOn;
     renderHeader(); renderCuisines(); renderAreas(); renderBuild(); renderPlan(); renderSpots(); renderSaved();
@@ -1331,18 +1349,19 @@ function setupFeedback(){
     const id = "fb-menu-" + i;
     box.innerHTML = `<p>Help us make Magic City Nights better.</p>
       <div class="fb-row"><a class="fb-btn fb-suggest" href="${esc(feedbackHref(FEEDBACK[0]))}">💡 Suggest a spot</a>
+      <button type="button" class="fb-btn fb-subscribe" data-signup-open aria-haspopup="dialog">🌙 Subscribe</button>
       <button type="button" class="fb-btn" aria-expanded="false" aria-controls="${id}">💬 Feedback &#38; Suggestions</button></div>
       <div class="fb-menu" id="${id}" hidden>${FEEDBACK.map(f =>
         `<a href="${esc(feedbackHref(f))}"><b>${esc(f.title)}</b><span>${esc(f.hint)}</span></a>`).join("")}</div>`;
-    const btn = box.querySelector("button.fb-btn"), menu = box.querySelector(".fb-menu");
+    const btn = box.querySelector("button[aria-controls]"), menu = box.querySelector(".fb-menu");
     btn.addEventListener("click", e => { e.stopPropagation(); const open = menu.hidden; closeFeedback(); menu.hidden = !open; btn.setAttribute("aria-expanded", open); });
     menu.addEventListener("click", e => { if (e.target.closest("a")) setTimeout(closeFeedback, 0); e.stopPropagation(); });
   });
   document.addEventListener("click", closeFeedback);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { const open = document.querySelector(".fb-menu:not([hidden])"); if (open) { closeFeedback(); open.parentElement.querySelector("button.fb-btn").focus(); } } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const open = document.querySelector(".fb-menu:not([hidden])"); if (open) { closeFeedback(); open.parentElement.querySelector("button[aria-controls]").focus(); } } });
 }
 function closeFeedback(){
-  document.querySelectorAll(".fb-menu").forEach(m => { m.hidden = true; m.parentElement.querySelector("button.fb-btn").setAttribute("aria-expanded", "false"); });
+  document.querySelectorAll(".fb-menu").forEach(m => { m.hidden = true; m.parentElement.querySelector("button[aria-controls]").setAttribute("aria-expanded", "false"); });
 }
 setupFeedback();
 
@@ -4054,10 +4073,7 @@ var REWARDS_CONFIG = {
   }
   function goJoinList() {
     if (dlg && dlg.open) dlg.close();
-    var box = document.getElementById("signup");
-    if (!box) return;
-    box.scrollIntoView({ block: "center" });
-    setTimeout(function () { var i = box.querySelector("input[name=\"email_address\"]"); if (i) try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } }, 60); // after the dialog hands focus back
+    if (window.openSignup) setTimeout(window.openSignup, 60); // after the Rewards dialog hands focus back
   }
 
   /* ---- UI ---- */
