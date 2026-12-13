@@ -555,7 +555,7 @@ dialog#spot-detail{overflow:auto;overscroll-behavior:contain}
 </style>
 
 <style>
-/* Holiday 2026 greeting. Hidden after Jan 1, 2027 (America/Chicago) or when dismissed. */
+/* Holiday 2026 greeting. Shown only Dec 25, 2026 to Jan 1, 2027 (America/Chicago), unless dismissed. */
 html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
 .mcn-thanks{position:relative;margin:14px 0 0;padding:14px 44px 15px 16px;background:linear-gradient(180deg,#1A2A48 0%,#141E36 100%);border:1px solid rgba(212,175,55,.5);border-radius:var(--r);box-shadow:0 0 0 1px rgba(212,175,55,.08),inset 0 1px 0 rgba(240,215,122,.12);text-align:center;overflow:hidden;max-width:100%}
 .mcn-thanks:before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,#D4AF37 20%,#F0D77A 50%,#D4AF37 80%,transparent);pointer-events:none}
@@ -573,8 +573,8 @@ html.mcn-thanks-off #mcn-thanks,body.shared #mcn-thanks{display:none!important}
     try{
       var p={}, parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
       for(var i=0;i<parts.length;i++) p[parts[i].type]=parts[i].value;
-      off=(p.year+p.month+p.day)>"20270101";
-    }catch(e){off=Date.now()>=Date.parse("2027-01-02T06:00:00Z")}
+      var d=p.year+p.month+p.day; off=d<"20261225"||d>"20270101";
+    }catch(e){var n=Date.now(); off=n<Date.parse("2026-12-25T06:00:00Z")||n>=Date.parse("2027-01-02T06:00:00Z")}
   }
   if(off)document.documentElement.classList.add("mcn-thanks-off");
 })();
