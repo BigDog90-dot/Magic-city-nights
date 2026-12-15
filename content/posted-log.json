@@ -335,7 +335,7 @@
     {
       "date": "2026-12-14",
       "time_ct": "11:46",
-      "source": "unknown (not a Grok automation email, not the Zap)",
+      "source": "claude:daily-question-post (scheduled task, 11:45 AM CT)",
       "angle_number": null,
       "angle": "stay-in vs go-out",
       "topic": "stay-in-vs-plans",
@@ -346,7 +346,7 @@
       "has_link": true,
       "post_id": "122110720209565933",
       "evidence": "Facebook page read; status_type mobile_status_update",
-      "notes": "Full text not captured, so no hash."
+      "notes": "Full text not captured, so no hash. Source identified Dec 15 by Claude: this was Claude's scheduled daily question post (since moved to 1:52 PM CT as DEEP POST ALERT, no link)."
     },
     {
       "date": "2026-12-14",
