@@ -1,5 +1,5 @@
 {
-  "_readme": "Posted-content log for the Magic City Nights Facebook page. Rules (America/Chicago dates): no angle, topic or named venue within 14 days; no text with a hash match or a close match (word overlap 60% or more) within 30 days; at most 2 posts a day across all sources, at least 4 hours apart. Entries before Dec 5 and any post not seen in a Grok email or the page read are missing. Add an entry for every post. text_hash = FNV-1a 32-bit (hex) of the text lowercased with URLs, #hashtags and punctuation removed.",
+  "_readme": "Posted-content log for the Magic City Nights Facebook page. Rules (America/Chicago dates): no angle, topic or named venue within 14 days; no text with a hash match or a close match (word overlap 60% or more) within 30 days; at most 2 posts a day across all sources, at least 4 hours apart. Entries before Dec 5 and any post not seen in a Grok email or the page read are missing. Add an entry for every post. has_link = the post carried the site link (URL or magiccitynights.com in the text, or a link preview); null = not known, and the rules treat null as a link day. The no-link line \"full list at magiccitynights.com, link in bio\" is has_link false. Link rule (Houston, Dec 15): the link goes on at most 2 days in any 7, never on 2 days in a row, at the bottom just above the hashtags. text_hash = FNV-1a 32-bit (hex) of the text lowercased with URLs, #hashtags and punctuation removed.",
   "window_covered": "2026-12-05 to 2026-12-14 (Dec 1-4 had no Grok engagement emails; the Facebook page read was cut off by the connector, so some posts may be missing)",
   "rules": {
     "angle_days": 14,
@@ -7,7 +7,9 @@
     "venue_days": 14,
     "text_days": 30,
     "max_per_day": 2,
-    "min_gap_hours": 4
+    "min_gap_hours": 4,
+    "link_days_max_per_7": 2,
+    "link_days_consecutive": false
   },
   "entries": [
     {
@@ -21,6 +23,7 @@
       "first_line": "Be real for a second.",
       "text_hash": "68e85b2b",
       "text": "Be real for a second. Your person hits you with \"I want to go to a strip club for my birthday.\" You going or staying home? Drop it in the comments, no judgment (kinda). magiccitynights.com #BhamNightlife #MagicCity #DateNightDebate",
+      "has_link": true,
       "post_id": "122104758105565933",
       "evidence": "Grok automation email 1a248a93096b8f66"
     },
@@ -35,6 +38,7 @@
       "first_line": "Real talk: if your partner said they wanted to go to a strip club for their birthday here in Birmingham, you going or staying home?",
       "text_hash": "b12ceda3",
       "text": "Real talk: if your partner said they wanted to go to a strip club for their birthday here in Birmingham, you going or staying home? Be honest. Drop your answer in the comments. Need better date night ideas? magiccitynights.com #BirminghamNightlife #MagicCity #DateNightDebate",
+      "has_link": true,
       "post_id": "122105794743565933",
       "evidence": "Grok automation email 1a24dd2eebb65b6a"
     },
@@ -49,6 +53,7 @@
       "first_line": "Daily events roundup (text not in the email excerpt)",
       "text_hash": null,
       "text": null,
+      "has_link": true,
       "post_id": null,
       "evidence": "Grok automation email 1a25128b1a14fbe1",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -66,6 +71,7 @@
       "first_line": "Hot take: Sticking to the same three downtown bars every weekend is why people think Birmingham nightlife is boring.",
       "text_hash": "77fd1b81",
       "text": "Hot take: Sticking to the same three downtown bars every weekend is why people think Birmingham nightlife is boring. Digbeth and the loft spots hit different. What's the most overrated bar or club in Bham right now? Don't hold back. magiccitynights.com #BirminghamNightlife #HotTake",
+      "has_link": true,
       "post_id": "122106807903565933",
       "evidence": "Grok automation email 1a252f796c35d3a6"
     },
@@ -80,6 +86,7 @@
       "first_line": "Tuesday night in the Magic City is calling!",
       "text_hash": null,
       "text": null,
+      "has_link": null,
       "post_id": null,
       "evidence": "Grok automation email 1a25648dc7cca98e",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -97,6 +104,7 @@
       "first_line": "Hot take: Downtown Bham after 10pm is either packed with tourists or straight up dead.",
       "text_hash": "1506bfbc",
       "text": "Hot take: Downtown Bham after 10pm is either packed with tourists or straight up dead. The real scene is still in the neighborhoods. If you're still trying to make Five Points the move every single weekend, we need to have a conversation. Where are y'all actually going these days? magiccitynights.com #Birmingham #Nightlife #MagicCityNights",
+      "has_link": true,
       "post_id": "122107906479565933",
       "evidence": "Grok automation email 1a2581ecd886a9a7"
     },
@@ -111,6 +119,7 @@
       "first_line": "Daily events roundup (text not in the email excerpt)",
       "text_hash": null,
       "text": null,
+      "has_link": true,
       "post_id": null,
       "evidence": "Grok automation email 1a25b65e0d74a4ff",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -129,6 +138,7 @@
       "first_line": "Date night dilemma.",
       "text_hash": "e03fe1be",
       "text": "Date night dilemma. Bayonet for that fancy dinner vibe or Adios for tacos and strong drinks? One's gonna make you feel classy, the other's gonna have you laughing till last call. Which one are y'all picking? magiccitynights.com #Birmingham #DateNight #MagicCityNights",
+      "has_link": true,
       "post_id": null,
       "evidence": "Grok automation email 1a25d448e8b7b809",
       "notes": "Post ID not in the email."
@@ -144,6 +154,7 @@
       "first_line": "Daily events roundup (text not in the email excerpt)",
       "text_hash": null,
       "text": null,
+      "has_link": null,
       "post_id": null,
       "evidence": "Grok automation email 1a2608cde6ceadbb",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -159,6 +170,7 @@
       "first_line": "Bham couples, settle this real quick: if your partner said they wanted to hit a strip club for their birthday, you going with them or stayin",
       "text_hash": "f20e3c73",
       "text": "Bham couples, settle this real quick: if your partner said they wanted to hit a strip club for their birthday, you going with them or staying home? Be honest. Drop it in the comments magiccitynights.com #BirminghamNightlife #CoupleTalk",
+      "has_link": true,
       "post_id": "122109099681565933",
       "evidence": "Grok automation email 1a2626a1a781301d"
     },
@@ -173,6 +185,7 @@
       "first_line": "Magic City, Friday night is ON!",
       "text_hash": null,
       "text": null,
+      "has_link": null,
       "post_id": null,
       "evidence": "Grok automation email 1a265b1133989dad",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -188,6 +201,7 @@
       "first_line": "Be honest with me.",
       "text_hash": "575d9aaf",
       "text": "Be honest with me. Your partner says they want to go to a strip club for their birthday here in Birmingham. You going with them or staying home? No judgment, just say it. magiccitynights.com #BirminghamNightlife #MagicCityNights",
+      "has_link": true,
       "post_id": "122109627051565933",
       "evidence": "Grok automation email 1a267902c23de8ba"
     },
@@ -204,6 +218,7 @@
       "first_line": "Y'all, the 2 AM Waffle House test is undefeated.",
       "text_hash": "2c2ecb73",
       "text": "Y'all, the 2 AM Waffle House test is undefeated. Partner shakes you awake and says let's go right quick — you out the door or fake snoring? Magic City nights don't stop, and neither does the hashbrowns. magiccitynights.com for the spots that stay open late. Sign up there for the dates that matter. #BirminghamAL #BhamNightlife #MagicCity You going or staying in bed? Tell me why below",
+      "has_link": true,
       "post_id": "122109662157565933",
       "evidence": "Grok automation email 1a2680116afd4dc0"
     },
@@ -218,6 +233,7 @@
       "first_line": "Saturday TONIGHT post (text not in the email excerpt)",
       "text_hash": null,
       "text": null,
+      "has_link": null,
       "post_id": null,
       "evidence": "Grok automation email 1a26ad46e9c3c2e7",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -233,6 +249,7 @@
       "first_line": "Alright Birmingham, be honest.",
       "text_hash": "b4d68682",
       "text": "Alright Birmingham, be honest. What's your actual go-to drink when you're out? Not the one you order when you're trying to impress somebody — the real one. Lemon drop, whiskey neat, cold beer, or something that would make your mama side-eye you? Team Lemon Drop or Team Whiskey? Drop it below. Get the full list of spots and weekly specials in your inbox at magiccitynights.com #BirminghamAL #BhamNightlife #MagicCity",
+      "has_link": true,
       "post_id": "122110032411565933",
       "evidence": "Grok automation email 1a26cbc60dfbed62"
     },
@@ -247,6 +264,7 @@
       "first_line": "Birmingham, Sunday night is calling and the Magic City is lit for the holidays!",
       "text_hash": null,
       "text": null,
+      "has_link": true,
       "post_id": "122110316091565933",
       "evidence": "Grok automation email 1a26ffb403612dc4",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -262,6 +280,7 @@
       "first_line": "Real talk Birmingham — when the night is popping, are you the one slipping out early with your keys already in your hand, or the last one st",
       "text_hash": null,
       "text": null,
+      "has_link": true,
       "post_id": "122110441125565933",
       "evidence": "Facebook page read (Zapier Facebook Pages) + Grok email 1a271e7dbc3cf2fa (no angle number in email)",
       "notes": "Full text not captured (page read was truncated), so no hash. Angle number unknown."
@@ -277,6 +296,7 @@
       "first_line": "where are we going tonight?",
       "text_hash": null,
       "text": null,
+      "has_link": false,
       "post_id": "122110448697565933",
       "evidence": "Facebook page read; status_type added_photos",
       "notes": "Names Homewood, Avondale and Southside as areas only. Full text not captured."
@@ -292,6 +312,7 @@
       "first_line": "Hot take: brunch was never about the food.",
       "text_hash": "2da04ad5",
       "text": "Hot take: brunch was never about the food. It's about the table, the mimosas, and finally catching up on everything you missed this week. Agree or disagree? Send this to your brunch crew and see who disagrees first. magiccitynights.com #BirminghamAL #MagicCity #BhamBrunch",
+      "has_link": true,
       "post_id": "122110456251565933",
       "evidence": "Facebook page read; status_type mobile_status_update"
     },
@@ -306,6 +327,7 @@
       "first_line": "Monday nights in the Magic City hit different!",
       "text_hash": null,
       "text": null,
+      "has_link": true,
       "post_id": "122110674975565933",
       "evidence": "Grok automation email 1a27532ccfb6c68b",
       "notes": "Lists many event venues; venues not tracked for this recurring format."
@@ -321,6 +343,7 @@
       "first_line": "You planned the whole date.",
       "text_hash": null,
       "text": null,
+      "has_link": true,
       "post_id": "122110720209565933",
       "evidence": "Facebook page read; status_type mobile_status_update",
       "notes": "Full text not captured, so no hash."
@@ -338,6 +361,7 @@
       "first_line": "Alright Birmingham, be honest.",
       "text_hash": "1484dbed",
       "text": "Alright Birmingham, be honest. 2 AM. Your person wakes you up: \"Waffle House. Right now.\" You dragging yourself out of bed or telling them to go back to sleep? magiccitynights.com #BirminghamAL #BhamNightlife #MagicCity",
+      "has_link": true,
       "post_id": "122110817361565933",
       "evidence": "Grok automation email 1a2770926f7222fd",
       "notes": "REPEAT of the Dec 11 8:07 PM angle 12 / Waffle House post."
