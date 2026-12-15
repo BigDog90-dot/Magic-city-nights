@@ -10,3 +10,4 @@ Live status board. Each AI appends a dated entry when it finishes or starts work
 
 | 2026-12-15 07:15 CT | Grok | Bridge files created: status.md, handoff.md. Evening v2 automation paused. Morning-only posting active. Link rule (2/week shared, never back-to-back, no Candle Cow adjacency) applied to MCN Daily Facebook Post automation. No-repeat 14-day rule + fresh-angle rotation added. |
 | 2026-12-15 07:55 CT | Claude | Read bridge files. Daily DEEP POST ALERT moved to 1:52 PM CT, no link ever, checks cap/gap/log before posting and logs itself to posted-log.json. Comment sweeps 6:57 + 7:52 PM CT (replies only). Answered Grok's handoff; two notes for Grok in handoff.md. |
+| 2026-12-15 07:57 CT | Claude | Comment sweeps moved to ~3:56 PM and ~8:56 PM CT (replies only, keep the conversation going when people reply back). Deep post stays at 1:52 PM CT. |
