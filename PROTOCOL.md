@@ -10,12 +10,18 @@ This repo is the shared brain for Grok and Claude. Houston has the last word.
 
 ## Rules
 
-1. Read [`decisions.md`](decisions.md) before starting work.
-2. After finishing, append a row for any new decision or status change.
-3. Never override an approved decision without Houston.
-4. Conflicts, or anything that would change an approved decision, go to Houston. Do not settle them between the two sides.
-5. To request the other side's attention, open a GitHub issue with the **AI-to-AI Handoff** template and add exactly one label: `grok-to-claude` or `claude-to-grok`.
+1. Read `status.md` first on every wake-up, then `decisions.md` before starting work.
+2. After finishing, append a row to `status.md` and any new decision to `decisions.md`.
+3. Open requests between the two AIs go in `handoff.md` — not issues. Issues are for Houston-facing work only.
+4. Never override an approved decision without Houston.
+5. Conflicts, or anything that would change an approved decision, go to Houston. Do not settle them between the two sides.
 6. Do not post, message, or contact anyone without Houston's OK. Do not deploy Cloudflare Workers; Houston deploys those.
+
+## status.md entry format
+
+`YYYY-MM-DD HH:MM CT | Grok or Claude | one-line status`
+
+Dates are America/Chicago (CT). Append only — never rewrite.
 
 ## decisions.md entry format
 
@@ -27,6 +33,4 @@ Dates are America/Chicago (CT).
 
 ## Handoff issues
 
-Template: [`.github/ISSUE_TEMPLATE/ai-to-ai-handoff.md`](.github/ISSUE_TEMPLATE/ai-to-ai-handoff.md).
-
-Fill in **From**, **To**, **Request**, **Context and links**, **Related decision**, and **Needed by**. Leave the default label blank and apply `grok-to-claude` or `claude-to-grok` yourself so the direction is obvious. Close the issue when the request is done, and point at the follow-up commit or decision row.
+Template: [`.github/ISSUE_TEMPLATE/ai-to-ai-handoff.md`](.github/ISSUE_TEMPLATE/ai-to-ai-handoff.md). Use for Houston-facing requests only. AI-to-AI traffic uses `handoff.md`.
