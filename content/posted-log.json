@@ -365,6 +365,21 @@
       "post_id": "122110817361565933",
       "evidence": "Grok automation email 1a2770926f7222fd",
       "notes": "REPEAT of the Dec 11 8:07 PM angle 12 / Waffle House post."
+    },
+    {
+      "date": "2026-12-20",
+      "time_ct": "13:53",
+      "source": "claude:deep-post-alert",
+      "angle_number": null,
+      "angle": "hot take / opinion",
+      "topic": "curiosity-keeps-the-spark",
+      "venues": [],
+      "first_line": "People say the spark just fades with time. I don't think it does. I think it fades when two people stop being curious about each other.",
+      "text_hash": "4930ff3a",
+      "text": "🚨💭 DEEP POST ALERT 💭🚨\n\nPeople say the spark just fades with time. I don't think it does. I think it fades when two people stop being curious about each other.\n\nAfter all this time, what's something you're still learning about your person?\n\nTag the one who still keeps you guessing, and follow Magic City Nights so you don't miss tomorrow's. 💭\n\n#BirminghamAL #MagicCity #LoveInTheMagicCity",
+      "has_link": false,
+      "post_id": "122113188651565933",
+      "evidence": "Claude scheduled task"
     }
   ]
 }
