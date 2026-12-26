@@ -380,6 +380,21 @@
       "has_link": false,
       "post_id": "122113188651565933",
       "evidence": "Claude scheduled task"
+    },
+    {
+      "date": "2026-12-26",
+      "time_ct": "13:53",
+      "source": "claude:deep-post-alert",
+      "angle_number": null,
+      "angle": "one-word answer",
+      "topic": "healthy-love-in-one-word",
+      "venues": [],
+      "first_line": "We talk a lot about what love looks like. We don't talk enough about what it should feel like on an ordinary Tuesday night.",
+      "text_hash": "0db368c4",
+      "text": "🚨💭 DEEP POST ALERT 💭🚨\n\nWe talk a lot about what love looks like. We don't talk enough about what it should feel like on an ordinary Tuesday night.\n\nIn one word: how should a healthy relationship feel?\n\nDrop your word below, then share this so your people can add theirs. Follow Magic City Nights for more questions like this in your feed. 💭\n\n#BirminghamAL #RelationshipTalk #LoveInTheMagicCity",
+      "has_link": false,
+      "post_id": "122115179325565933",
+      "evidence": "Claude scheduled task"
     }
   ]
 }
