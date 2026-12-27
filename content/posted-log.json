@@ -395,6 +395,21 @@
       "has_link": false,
       "post_id": "122115179325565933",
       "evidence": "Claude scheduled task"
+    },
+    {
+      "date": "2026-12-27",
+      "time_ct": "13:56",
+      "source": "claude:deep-post-alert",
+      "angle_number": null,
+      "angle": "trust question (actions vs words)",
+      "topic": "trust-built-by-actions",
+      "venues": [],
+      "first_line": "Anybody can say \"you can trust me.\" The ones who earn it are the people whose actions keep matching their words, even when nobody's watching.",
+      "text_hash": "ae50f33e",
+      "text": "🚨💭 DEEP POST ALERT 💭🚨\n\nAnybody can say \"you can trust me.\" The ones who earn it are the people whose actions keep matching their words, even when nobody's watching.\n\nSo tell me: what's one thing a partner did (or could do) that built your trust more than any promise ever could?\n\nTag the friend who always gives the wisest advice, and follow Magic City Nights for a new question every afternoon. 💭\n\n#BirminghamAL #MagicCity #RelationshipTalk",
+      "has_link": false,
+      "post_id": "122115475791565933",
+      "evidence": "Claude scheduled task"
     }
   ]
 }
