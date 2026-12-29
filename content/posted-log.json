@@ -410,6 +410,21 @@
       "has_link": false,
       "post_id": "122115475791565933",
       "evidence": "Claude scheduled task"
+    },
+    {
+      "date": "2026-12-29",
+      "time_ct": "13:55",
+      "source": "claude:deep-post-alert",
+      "angle_number": null,
+      "angle": "then-vs-now reflection (what you outgrew needing)",
+      "topic": "partner-list-then-vs-now",
+      "venues": [],
+      "first_line": "The list of what you wanted in a partner at 22 and the list you'd write today probably don't look much alike.",
+      "text_hash": "a8760605",
+      "text": "🚨💭 DEEP POST ALERT 💭🚨\n\nThe list of what you wanted in a partner at 22 and the list you'd write today probably don't look much alike.\n\nWhat's one thing you used to think you needed in a person that you've since let go of, and what took its place?\n\nBring a friend into the comments who'd give an honest answer, and follow Magic City Nights for more questions worth sitting with. 💭\n\n#BirminghamAL #MagicCity #RelationshipTalk",
+      "has_link": false,
+      "post_id": "122116072827565933",
+      "evidence": "Claude scheduled task"
     }
   ]
 }
