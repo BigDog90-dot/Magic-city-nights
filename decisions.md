@@ -29,6 +29,7 @@ Status values: `proposed` | `approved` | `rejected`. Dates are America/Chicago (
 | 2027-01-01 | Houston | Claude writes the daily deep posts a week at a time and another AI approves the batch before it runs. Comment replies keep going without a second check. | approved | Settles the open point in the two-AI row above. |
 | 2027-01-01 | Houston | No repeat phrases or statuses on any post. | approved | Covers openings, questions, closing lines and topics. Only the Deep Post Alert header and hashtags may repeat. |
 | 2027-01-01 | Claude | One reply from the Page for each thing a person says in the comments, and no second reply until they write back. Only Claude's two sweeps answer comments. | proposed | After Houston noticed several Page replies under one comment. |
+| 2027-01-01 | Houston | Homepage "This weekend" block: picks are automatic from events.json, but an optional top-level "weekendPicks": {"weekStart": "YYYY-MM-DD", "ids": ["ev-..."]} in events.json (keep EVENTS_INLINE in sync) sets up to 3 picks by hand when weekStart is that weekend's Friday and every id exists; otherwise the automatic picks show. | approved | Tap tracking and the block were approved by Houston on 2027-01-01. |
 
 ## Rewards relaunch checklist (target: Jan 1 to Feb 14, 2027)
 
