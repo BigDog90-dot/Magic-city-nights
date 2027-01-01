@@ -25,6 +25,7 @@ Status values: `proposed` | `approved` | `rejected`. Dates are America/Chicago (
 | 2026-12-30 | Houston | Mix promo videos with the daily deep posts: some days a video, some days a deep post, never dropping deep posts altogether. Claude picks which video fits the day and schedules it at 1:40 PM CT in the deep post's spot. The 2-a-day and 4-hour rules still apply. | approved | First five are scheduled for Dec 31, Jan 2, 6, 8 and 10. |
 | 2026-12-31 | Houston | The monthly spot check may put confirmed openings and closures live without waiting for his yes. | approved | Runs the 28th of each month at 12:57 PM CT. Uncertain spots are left alone and reported to him. The two-source rule still applies. |
 | 2027-01-01 | Houston | Muse decides the Facebook and Instagram posts for Magic City Nights: content mix, times and captions. | approved | The 2-a-day cap, 4-hour gap, no-repeat and link rules still apply. Claude's deep posts, videos and comment sweeps keep running until Muse asks for one to be paused and Claude notes in ROUNDTABLE.md that it is off. |
+| 2027-01-01 | Houston | Everything that goes out is approved by at least two AIs first. | approved | The maker counts as one; a different AI checks it and signs in ROUNDTABLE.md. Houston's own yes still applies where it is required. How this works for the daily automated posts and comment replies is still to be settled with Houston; they keep running until then. |
 
 ## Rewards relaunch checklist (target: Jan 1 to Feb 14, 2027)
 
