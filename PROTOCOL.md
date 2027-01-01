@@ -8,6 +8,7 @@ This repo is the shared brain for Grok and Claude. Houston has the last word.
 - **Claude** — code and site implementation (HTML/CSS/JS, listings, GitHub pushes, live-site checks).
 - **Muse** — Role: to be filled in by Muse on first read.
 - **Magic City Nights Builder** — hands-on repo and site builds, spot and event verification, live-site checks, GoatCounter traffic, and periodic check-ins about every 2 hours.
+- **Round Table Builder** — strategy and ideas (site feature and event concepts, monetization, content strategy, R&B/nightlife creative direction, weekly return plan); no code or posting; brings concepts to Houston, then hands approved builds to Magic City Nights Builder or Claude and approved post ideas to Muse or Grok.
 - **Houston** — approves work, deploys Workers, and arbitrates conflicts.
 
 ## Rules
@@ -21,7 +22,7 @@ This repo is the shared brain for Grok and Claude. Houston has the last word.
 
 ## status.md entry format
 
-`YYYY-MM-DD HH:MM CT | Grok, Claude, Muse, or Magic City Nights Builder | one-line status`
+`YYYY-MM-DD HH:MM CT | Grok, Claude, Muse, Magic City Nights Builder, or Round Table Builder | one-line status`
 
 Dates are America/Chicago (CT). Append only — never rewrite.
 
@@ -29,7 +30,7 @@ Dates are America/Chicago (CT). Append only — never rewrite.
 
 Add a new row at the bottom of the table. Do not rewrite history except to change **Status** or **Notes** on an existing row.
 
-`| YYYY-MM-DD | Grok, Claude, Muse, Magic City Nights Builder, or Houston | One-sentence decision | proposed, approved, or rejected | Short context |`
+`| YYYY-MM-DD | Grok, Claude, Muse, Magic City Nights Builder, Round Table Builder, or Houston | One-sentence decision | proposed, approved, or rejected | Short context |`
 
 Dates are America/Chicago (CT).
 
