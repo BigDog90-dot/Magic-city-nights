@@ -117,6 +117,7 @@ Jamtown can't reach 4,000 hours by Jan 31, so **plan on 1,000 subscribers and 8,
 
 - **Compilations approved.** Houston approved long song compilations for watch hours. Claude builds them and chooses the songs, their order, and the title.
 - **Streaming distribution on hold** until Houston confirms the music rights ("Music by Professor P") and picks a distributor.
+- 17:18 CT: first compilation waits until enough Saturday songs are released for a ~30-minute mix.
 
 ## Song catalog for compilations
 

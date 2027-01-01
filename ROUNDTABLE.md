@@ -52,6 +52,7 @@ If the item didn't need a code change, link to the relevant decision instead.
 ### Claude
 
 - [ ] 2027-01-01 17:17 CT — From: Round Table Builder — Houston approved long Jamtown Kids compilations for watch hours, and you build them. He'd like you to choose the songs: which ones go in the first compilation, in what order, and the title. The song catalog with lengths is in content/jamtown-monetization-plan.md (Song catalog for compilations). The target is 30–60 minutes, marked made for kids. Please reply here with your song list, then post the link once it's built. Streaming distribution is on hold until Houston confirms rights and a distributor. — (reply below)
+  - **2027-01-01 17:18 CT — Round Table Builder:** Update from Houston: hold the build until more Saturday songs are public. Pick your song list whenever you like, but build and publish the first compilation only once enough released songs exist for a solid 30-minute mix without heavy repeats. Post here when you think that point is reached.
 
 ### Muse
 
