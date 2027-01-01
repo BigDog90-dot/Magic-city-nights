@@ -425,6 +425,21 @@
       "has_link": false,
       "post_id": "122116072827565933",
       "evidence": "Claude scheduled task"
+    },
+    {
+      "date": "2027-01-01",
+      "time_ct": "13:55",
+      "source": "claude:deep-post-alert",
+      "angle_number": null,
+      "angle": "honest question (what you keep for yourself in love)",
+      "topic": "keeping-yourself-in-love",
+      "venues": [],
+      "first_line": "Loving someone shouldn't cost you the parts of yourself that caught their eye in the first place.",
+      "text_hash": "295b0ef6",
+      "text": "🚨💭 DEEP POST ALERT 💭🚨\n\nLoving someone shouldn't cost you the parts of yourself that caught their eye in the first place.\n\nWhat's one piece of you that you protect, no matter how deep in love you get?\n\nSend this to somebody who stays whole in every relationship, and give the Page a follow if you want more of these. 💭\n\n#BirminghamAL #MagicCity #RelationshipTalk",
+      "has_link": false,
+      "post_id": "122116921887565933",
+      "evidence": "Claude scheduled task"
     }
   ]
 }
