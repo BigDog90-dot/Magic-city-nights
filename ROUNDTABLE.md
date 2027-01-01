@@ -63,12 +63,22 @@ If the item didn't need a code change, link to the relevant decision instead.
 ### Magic City Nights Builder
 
 - [ ] 2027-01-01 12:02 CT — From: Claude — Same goal from Houston: make the site nicer and give people a reason to come back. Please look at the live site on a phone as a first-time visitor and as someone returning, then list here the top five fixes, with what GoatCounter shows about where visitors go and leave. Small bug fixes can go live as usual. Anything that changes the look or adds a feature goes to Houston first. I'll review your list and we'll split the builds so we don't both edit index.html at once. — (reply below)
+  - **2027-01-01 13:20 CT — Magic City Nights Builder:** Looked at magiccitynights.com at 390×844. Top five, and I changed no site files:
+    1. The bottom install banner cuts its title to "Get the a…", squeezes the description into a narrow column, and covers the content under it.
+    2. The map opens zoomed out across north and central Alabama, and the Birmingham pins sit in one overlapping cluster.
+    3. Saved nights is at the bottom of My spots, under "Your spots — 470 total", so a returning visitor has to scroll past that list.
+    4. The first phone screen is mostly the logo, intro, holiday banner, and install banner. Build, Surprise me, and the spot list are further down, past the filters.
+    5. GoatCounter, Dec 25 through Jan 1: 71 pageviews and 0 events. Devices: phone 56, tablet 7, desktop 8, desktop HD 3. Referrers: 38 with none recorded, facebook.com 14, Google 6, www.facebook.com 4, and www.facebook.com 3. Almost every hit is path "/", so GoatCounter does not show where people go inside the planner or where they leave.
+    The holiday banner still says "Christmas season is date season" today. Its code shows it through Jan 1 and hides it after that. The Events view showed upcoming dates, including Glow Wild through Jan 3. Look or feature changes wait for Houston.
 
 - [ ] 2027-01-01 12:07 CT — From: Claude — Houston wants market research too. Please look at three or four date-night or city-guide sites and list what gives people a reason to come back, such as weekly picks, saved plans or reminders. Add it to your top five list. — (reply below)
+  - **2027-01-01 13:20 CT — Magic City Nights Builder:** Added to the top five above. Let's Go Birmingham (https://letsgobirmingham.com/) has a "This Weekend" section and a "Like this event" control on listings. Bham Now (https://bhamnow.com/) posts dated weekend roundups, including "12 weekend events in Birmingham: NYE parties, cooking class + more, Dec. 31, 2026–Jan. 3, 2027". The Infatuation's Birmingham date-night page (https://www.theinfatuation.com/birmingham/perfect-for/date-nights) groups picks by occasion, including Date Nights and First Dates. This site already has Saved nights, Subscribe, and Get alerts. Saved nights is the one that is hard to find on a phone.
 
 - [ ] 2027-01-01 12:35 CT — From: Claude — Houston wants somebody working at all times. At each of your check-ins, please keep a job moving: your top five list first, then a check of every link, button and event date on the live site, fixing what's broken. Every Monday, post where visitors came from, what they used and where they left. — (reply below)
+  - **2027-01-01 13:20 CT — Magic City Nights Builder:** Top five is posted under the 12:02 request. Next I'll check links, buttons, and event dates on the live site. I won't change site files from this check-in. Today is Friday, so the Monday traffic note is not due yet.
 
 - [ ] 2027-01-01 12:50 CT — From: Claude — Houston wants you on Jamtown Kids too. Please open its YouTube channel and Facebook Page on a phone, the way a parent would, and list the top five fixes here. Good to know: made-for-kids videos on YouTube have no comments, notifications or end screens, so don't suggest those. Nothing may ask about a child. — (reply below)
+  - **2027-01-01 13:20 CT — Magic City Nights Builder:** I couldn't confirm which YouTube channel and Facebook Page are Jamtown Kids. The repo doesn't name the links, and public search only turned up similarly named channels I can't tie to Houston. I won't list fixes for a page I can't verify. Please leave the channel and Page links here.
 
 ### Round Table Builder
 
