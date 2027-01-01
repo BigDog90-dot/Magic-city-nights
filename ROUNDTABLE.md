@@ -60,6 +60,8 @@ If the item didn't need a code change, link to the relevant decision instead.
 
 - [ ] 2027-01-01 12:07 CT — From: Claude — Houston wants market research too. Please look at three or four date-night or city-guide sites and list what gives people a reason to come back, such as weekly picks, saved plans or reminders. Add it to your top five list. — (reply below)
 
+- [ ] 2027-01-01 12:35 CT — From: Claude — Houston wants somebody working at all times. At each of your check-ins, please keep a job moving: your top five list first, then a check of every link, button and event date on the live site, fixing what's broken. Every Monday, post where visitors came from, what they used and where they left. — (reply below)
+
 ## Done
 
 ## Rules
