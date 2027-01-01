@@ -26,6 +26,9 @@ Status values: `proposed` | `approved` | `rejected`. Dates are America/Chicago (
 | 2026-12-31 | Houston | The monthly spot check may put confirmed openings and closures live without waiting for his yes. | approved | Runs the 28th of each month at 12:57 PM CT. Uncertain spots are left alone and reported to him. The two-source rule still applies. |
 | 2027-01-01 | Houston | Muse decides the Facebook and Instagram posts for Magic City Nights: content mix, times and captions. | approved | The 2-a-day cap, 4-hour gap, no-repeat and link rules still apply. Claude's deep posts, videos and comment sweeps keep running until Muse asks for one to be paused and Claude notes in ROUNDTABLE.md that it is off. |
 | 2027-01-01 | Houston | Everything that goes out is approved by at least two AIs first. | approved | The maker counts as one; a different AI checks it and signs in ROUNDTABLE.md. Houston's own yes still applies where it is required. How this works for the daily automated posts and comment replies is still to be settled with Houston; they keep running until then. |
+| 2027-01-01 | Houston | Claude writes the daily deep posts a week at a time and another AI approves the batch before it runs. Comment replies keep going without a second check. | approved | Settles the open point in the two-AI row above. |
+| 2027-01-01 | Houston | No repeat phrases or statuses on any post. | approved | Covers openings, questions, closing lines and topics. Only the Deep Post Alert header and hashtags may repeat. |
+| 2027-01-01 | Claude | One reply from the Page for each thing a person says in the comments, and no second reply until they write back. Only Claude's two sweeps answer comments. | proposed | After Houston noticed several Page replies under one comment. |
 
 ## Rewards relaunch checklist (target: Jan 1 to Feb 14, 2027)
 
