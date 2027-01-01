@@ -376,6 +376,7 @@ dialog.invite::backdrop{background:rgb(5 10 20 / .72)}
 .saved .item{grid-template-columns:1fr auto}
 
 @media (max-width:520px){
+  .logo{height:96px;margin-bottom:8px}
   .outing b{font-size:.92rem}
   .outing span{display:none}
   .outing{padding:11px 8px;text-align:center}
@@ -659,6 +660,12 @@ try { // a Rewards member who is already signed in on this device
 
   <section id="shared" hidden aria-live="polite"></section>
 
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-build" aria-selected="true">Build</button>
+    <button class="tab" role="tab" id="tab-surprise" aria-selected="false">Surprise me</button>
+    <button class="tab" role="tab" id="tab-spots" aria-selected="false">My spots</button>
+  </nav>
+
   <section class="outings" aria-label="Kind of night">
     <button class="outing" data-outing="date" aria-pressed="true"><b>Date night</b><span>Food, activity, dessert, lounge</span></button>
     <button class="outing" data-outing="girls" aria-pressed="false"><b>Girls night out</b><span>Dinner, activity, drinks, lounge</span></button>
@@ -726,12 +733,6 @@ try { // a Rewards member who is already signed in on this device
       <select id="f-dress"><option value="">Any</option><option value="casual">Casual</option><option value="dressy">Dressed up</option></select></div>
   </section>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-build" aria-selected="true">Build</button>
-    <button class="tab" role="tab" id="tab-surprise" aria-selected="false">Surprise me</button>
-    <button class="tab" role="tab" id="tab-spots" aria-selected="false">My spots</button>
-  </nav>
-
   <div class="viewbar" id="viewbar" role="group" aria-label="Show spots as">
     <div class="seg"><button type="button" data-view="list" aria-pressed="true">☰ List</button><button type="button" data-view="map" aria-pressed="false">🗺️ Map</button></div>
     <span class="hint" id="viewbar-count"></span>
@@ -792,6 +793,11 @@ try { // a Rewards member who is already signed in on this device
 
   <section id="view-spots" hidden style="display:grid;gap:18px">
     <div class="card">
+      <h2>Saved nights</h2>
+      <div id="saved-list" class="saved list"></div>
+    </div>
+
+    <div class="card">
       <h2>Add a spot</h2>
       <form id="add-form" class="form-grid">
         <div class="field full"><label for="a-name">Name</label><input id="a-name" required placeholder="Place name"></div>
@@ -836,11 +842,6 @@ Lounge name | $$$ | Downtown | low key | grown</pre>
       <div class="row"><h2>Your spots</h2><span class="hint" id="spot-count"></span></div>
       <div id="spot-list" class="list"></div>
       <section class="feedback" data-feedback aria-label="Feedback and suggestions"></section>
-    </div>
-
-    <div class="card">
-      <h2>Saved nights</h2>
-      <div id="saved-list" class="saved list"></div>
     </div>
   </section>
 
@@ -2538,6 +2539,7 @@ function renderMapView(){
   if (!window.L) mapMsg("Loading the map…");
   loadLeaflet().then(L => drawMap(L, pinned), () => mapMsg("The map couldn't load. Check your connection and try again."));
 }
+const MAP_HOME = [33.5085, -86.798];   // downtown to Five Points, Avondale and Lakeview
 function drawMap(L, pinned){
   if (!mapObj) {
     mapObj = L.map("map", {zoomControl:true, attributionControl:true}).setView([33.5186, -86.8104], 11);
@@ -2570,7 +2572,10 @@ function drawMap(L, pinned){
       .addTo(mapLayer);
   }
   mapMsg(pts.length ? "" : "Nothing here fits your filters.");
-  if (pts.length && !sameSet) mapObj.fitBounds(L.latLngBounds(pts.map(p => p.ll)), {padding:[36, 36], maxZoom:15});
+  // With no area or search picked, open on the city itself instead of zooming out to the farthest spot.
+  const inCity = pts.filter(p => Math.hypot((p.ll[0] - MAP_HOME[0]) * 111, (p.ll[1] - MAP_HOME[1]) * 92.6) < 6).length;
+  if (!sameSet && inCity >= 20 && !$("#f-area").value && !$("#q").value.trim()) mapObj.setView(MAP_HOME, 13);
+  else if (pts.length && !sameSet) mapObj.fitBounds(L.latLngBounds(pts.map(p => p.ll)), {padding:[36, 36], maxZoom:15});
 }
 function setMapFull(on){
   const shell = $("#map-shell"); shell.classList.toggle("full", on);
@@ -2905,7 +2910,13 @@ document.addEventListener("click", async e => {
     render(); return;
   }
   if (t.dataset.editlinks !== undefined) { editing = t.dataset.editlinks || null; keepView(renderSpots); return; }
-  if (t.matches(".tab")) { tab = t.id.replace("tab-",""); render(); return; }
+  if (t.matches(".tab")) {
+    tab = t.id.replace("tab-",""); render();
+    // The tabs sit above the filters, so bring what was picked into view.
+    const to = $(tab === "build" ? "#viewbar" : "#view-" + tab);
+    if (to) to.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    return;
+  }
   if (t.matches(".spot")) { const k = t.dataset.slot; P()[k] = P()[k] === t.dataset.id ? null : t.dataset.id; render(); return; }
   if (t.id === "roll") { roll(); return; }
   if (t.dataset.lock) { const k = t.dataset.lock; if (!spotById(P()[k])) { toast("Roll first, then lock"); return; } L()[k] = !L()[k]; render(); return; }
@@ -3140,7 +3151,7 @@ $("#a-cat").addEventListener("change", syncCuisineField); syncCuisineField();
 .mcn-inst-btn svg{width:16px;height:16px;flex:0 0 auto}
 .mcn-inst-btn:focus-visible,.mcn-inst-x:focus-visible,.mcn-ios button:focus-visible{outline:2px solid #F5F1E8;outline-offset:2px}
 .mcn-inst-x{flex:0 0 auto;width:36px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#A9B0C2;font-size:1.35rem;line-height:1;cursor:pointer;border-radius:10px;padding:0}
-@media (max-width:359px){.mcn-inst-txt span{display:none}}
+@media (max-width:520px){.mcn-inst{gap:8px;padding:5px 4px 5px 8px;border-radius:16px}.mcn-inst-ico{width:32px;height:32px;border-radius:9px}.mcn-inst-txt span,.mcn-inst-btn svg{display:none}.mcn-inst-btn{padding:0 14px}body.mcn-has-inst{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
 body.mcn-has-inst{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body.mcn-has-inst .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body:has(.map-shell.full) .mcn-inst{display:none}
