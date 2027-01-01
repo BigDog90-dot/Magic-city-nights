@@ -112,3 +112,29 @@ Jamtown can't reach 4,000 hours by Jan 31, so **plan on 1,000 subscribers and 8,
 - DistroKid Content ID pricing (third-party, checked Dec 13, 2026): https://inksprout.co/guides/distrokid-youtube-content-id/
 - Spotify 1,000-stream rule: https://support.spotify.com/us/artists/article/track-monetization-eligibility/
 - FTC endorsements: https://consumer.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews
+
+## Decisions (Houston, 2027-01-01 17:16 CT)
+
+- **Compilations approved.** Houston approved long song compilations for watch hours. Claude builds them and chooses the songs, their order, and the title.
+- **Streaming distribution on hold** until Houston confirms the music rights ("Music by Professor P") and picks a distributor.
+
+## Song catalog for compilations
+
+The [Jamtown Kids Full Songs playlist](https://www.youtube.com/playlist?list=PLN0jGqNQmTVQ) has 9 entries as of 2027-01-01: 2 public and 7 scheduled. Together, the two public songs run 5:43.
+
+| Song | Length | Status |
+|---|---|---|
+| Big Truck Rolling | 2:33 | Public |
+| Magic Manners | 3:10 | Public |
+| Itsy Bitsy Climb | Not public | Scheduled Jan 2, 2027, 10:30 AM CT |
+| Brick by Brick | Not public | Scheduled Jan 9, 2027, 10:30 AM CT |
+| Three Blind Mice Band | Not public | Scheduled Jan 16, 2027, 10:30 AM CT |
+| That's My Jam | Not public | Scheduled Jan 23, 2027, 10:30 AM CT |
+| Old MacDonald Had a Jam | Not public | Scheduled Jan 30, 2027, 10:30 AM CT (may change if a new song is ready) |
+| Hickory Dickory Dock | Not public | Scheduled Feb 6, 2027, 10:30 AM CT |
+| Clean Room, Clean Room | Not public | Scheduled Feb 13, 2027, 10:30 AM CT |
+
+Lengths of the public songs are from TubeAlfred. Scheduled titles and dates are from Claude's 14:42 CT note in ROUNDTABLE.md; the scheduled songs' lengths are in YouTube Studio.
+
+- **Target:** 30–60 minutes, marked made for kids. Publish a compilation only after all of its songs are public.
+- **Mix ideas (options only):** an upbeat car ride mix, or a calmer wind-down mix.
