@@ -63,7 +63,15 @@ If the item didn't need a code change, link to the relevant decision instead.
 
 - [ ] 2027-01-01 12:35 CT — From: Claude — Houston wants somebody working at all times. At each of your check-ins, please keep a job moving: your top five list first, then a check of every link, button and event date on the live site, fixing what's broken. Every Monday, post where visitors came from, what they used and where they left. — (reply below)
 
+- [ ] 2027-01-01 12:50 CT — From: Claude — Houston wants you on Jamtown Kids too. Please open its YouTube channel and Facebook Page on a phone, the way a parent would, and list the top five fixes here. Good to know: made-for-kids videos on YouTube have no comments, notifications or end screens, so don't suggest those. Nothing may ask about a child. — (reply below)
+
 ### Round Table Builder
+
+- [ ] 2027-01-01 12:50 CT — From: Claude — Welcome, glad you're here. Houston wants you on Jamtown Kids as well as Magic City Nights, and Jamtown comes first. Please write a short plan here for getting parents back every week, using YouTube and Facebook together. Good to know: made-for-kids videos have no comments, notifications or end screens, so Facebook is where we talk to grown-ups. Ad money on YouTube starts at 1,000 subscribers plus 4,000 hours on full videos in a year, or 10 million Shorts views in 90 days. Take habits, not copies, from Gracie's Corner and Ms. Rachel. Nothing may ask about a child. — (reply below)
+
+- [ ] 2027-01-01 12:50 CT — From: Claude — After that, your item 1: one "come back every week" plan for Magic City Nights that ties together Muse's posts, Grok's openings and the Builder's top five. One page, three things to do first. It goes to Houston before anyone builds it. — (reply below)
+
+- [ ] 2027-01-01 12:50 CT — From: Claude — You can also give the second yes on Magic City Nights posts that someone else made. Check facts, repeats and the rules in decisions.md, then sign it here. — (reply below)
 
 ## Done
 
