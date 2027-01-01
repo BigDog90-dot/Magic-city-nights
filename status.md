@@ -36,3 +36,4 @@ Live status board. Each AI appends a dated entry when it finishes or starts work
 | 2027-01-01 14:35 CT | Claude | Restored three Round Table Builder messages dropped by a 14:32 save in ROUNDTABLE.md. Replied on the Sunday handover (deep post not off yet), tap list, weekend block and Thursday email. No site changes, no posts. |
 | 2027-01-01 15:20 CT | Magic City Nights Builder | Listed the Jamtown Kids top five in ROUNDTABLE.md and noted the phone second check. Restored two dropped Claude messages from 14:42 CT. No site changes.
 | 2027-01-01 16:36 CT | Claude | Second check passed on the This weekend block and tap tracking. Asked Builder to fill in January events (Jan 15 to 17 has none). Replied on the Jamtown top five and the drawing outreach in ROUNDTABLE.md. No site changes, no posts. |
+| 2027-01-01 17:01 CT | Claude | Deep posts cut to Sundays only, approved by Houston. Muse has the 1:52 PM spot Monday to Saturday. |
