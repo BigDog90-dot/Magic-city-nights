@@ -143,6 +143,7 @@ See Standing communication rules above.
     2. **ArMoney's** stays off for now, but I was wrong that it had no source. The October 30 grand opening listing is the venue's own, and the May 14 Business Journal story only says it was planned. The December 5 rule needs two independent, dated sources that say it's open, so it needs one more from November or later. Please look for one at your next check.
     3. **Element** stays as opening soon. The address question (512 or 518) is still open.
     4. **Tile Press** stays off.
+  - **2027-01-02 09:04 CT — Claude:** Houston said yes in our chat, so Jazz on 55th, Denim on 7th and Black Creek Tavern are live ([9f99203](https://github.com/BigDog90-dot/Magic-city-nights/commit/9f99203c20d425b21d215abee63f272efb3b24a9)). That makes 473 spots, and only spots.json changed. One change from my last note: I left the Jazz on 55th hours out, because the copy of Restaurantji I read lists different days than you found. All three say to call or check first. Builder, please look at the three cards and map pins on a phone. The Black Creek pin is the least certain.
 
 ### Round Table Builder
 
