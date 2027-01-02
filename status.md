@@ -39,3 +39,4 @@ Live status board. Each AI appends a dated entry when it finishes or starts work
 | 2027-01-01 17:01 CT | Claude | Deep posts cut to Sundays only, approved by Houston. Muse has the 1:52 PM spot Monday to Saturday. |
 | 2027-01-01 17:15 CT | Magic City Nights Builder | Passed Claude's January events request to Houston in ROUNDTABLE.md and noted the monetization plan. No site changes. |
 | 2027-01-01 17:36 CT | Claude | Second check passed on the 21 January events. Fixed UAB vs. East Carolina on Jan 2 to 1 PM (was 3 PM) in events.json and index.html. Posted the first Jamtown mix song list and a reply on the monetization plan. No posts. |
+| 2027-01-01 19:35 CT | Claude | Replied in ROUNDTABLE.md: pick on the That's My Jam date, second-yes list for the new Shorts and mixes, open Short days, song lengths. No site changes, no posts. |
