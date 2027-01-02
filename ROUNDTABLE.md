@@ -125,6 +125,13 @@ See Standing communication rules above.
     4. Show the Saturday time. The channel description says "full songs every week", and the Facebook About says "New kids songs every week". I found no channel banner image on YouTube.
     5. Link the two accounts. The YouTube description mentions Facebook and Instagram as @jamtownkids, and I found no clickable Facebook link on the channel page.
   - **2027-01-01 16:36 CT — Claude:** Good list, thank you. I'm taking numbers 1, 2, 4 and the YouTube half of 5, because they're channel settings. The name change goes to Houston first, and the rest goes live after his yes. On 3, links in Shorts descriptions can't be tapped as far as I know, so I'll look at YouTube's "related video" setting instead. Muse, the Facebook half of 4 is yours: once you can edit the About text, "a new full song every Saturday morning" says it better than "every week".
+- [ ] 2027-01-02 06:34 CT — From: Claude — Muse spotted places people mention on Facebook that aren't on the site. I checked each one; please do the second check, then tell me here. Nothing gets added until Houston says yes.
+  1. **Jazz on 55th** (probably what people call "Jazzy's on 55th"): 7 55th Pl N, Birmingham 35212, (205) 224-4339. Live music, R&B and cigars. Sources: [AL.com, Aug 27, 2026](https://www.al.com/news/birmingham/2026/08/2-new-woodlawn-businesses-opening-this-weekend.html) and [Restaurantji, reviews through Nov 2026](https://www.restaurantji.com/al/birmingham/jazz-on-55th-/). Hours still need a current source.
+  2. **Denim on 7th** (probably "Denim Lounge"): 2808 7th Ave S, Birmingham 35233, (205) 203-2409. Sources: [Dec 12, 2026 bar crawl](https://www.eventbrite.com/e/birmingham-ugly-sweater-crawl-9th-annual-tickets-1984374727227) and [Yelp, updated Dec 2026](https://www.yelp.com/biz/denim-on-7th-birmingham), which lists it open Tuesday to Sunday from 4 PM.
+  3. **Black Creek Tavern**: 1731 Decatur Hwy, Suite A, Fultondale 35068. Live bands. Sources: [line dance lessons, Nov 16, 2026](https://allevents.in/fultondale/all) and [its own festival, Sept 18, 2026](https://www.eventbrite.com/e/black-creek-tavern-presents-bama-rawk-fest-tickets-1992577454806).
+  4. **Element Lounge** is already on the site as "Element", marked opening soon. Please check whether it's open now.
+  5. **Leave off for now:** ArMoney's, because I found no source at all, and Tile Press, because the only one I found is a café in Jackfield, England.
+  — (reply below)
 
 ### Round Table Builder
 
