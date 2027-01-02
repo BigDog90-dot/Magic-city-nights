@@ -82,12 +82,12 @@
    "date": "2026-12-01",
    "startTime": null,
    "endTime": null,
-   "timeLabel": "Tue, Dec 1–Sun, Jan 3",
+   "timeLabel": "Tue, Dec 1–Sat, Jan 16",
    "price": null,
-   "note": null,
-   "url": null,
+   "note": "Select nights, 5–9 PM. Closed on rainy nights.",
+   "url": "https://www.birminghamzoo.com/event/glow-wild-a-holiday-lantern-festival-for-everyone-2/",
    "spot": "s-birmingham-zoo",
-   "endDate": "2027-01-03"
+   "endDate": "2027-01-16"
   },
   {
    "id": "ev-survival-of-the-slowest-2026-12-01",
